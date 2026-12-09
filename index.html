@@ -287,7 +287,7 @@
         Инженерная 3D-модель: 3420 × 2000 × 750 мм (0 коллизий)
       </div>
       <div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4;" id="overlay-desc">
-        Сращенная столешница 32 мм (16+16), каркас ЛДСП 16 мм со свесом 25 мм под плинтусы и кабели, сварная стальная Т-рама приставки М-1 и съемный блок С2 на 4 П-карманах К-2.
+        Цельная Г-столешница 2000×1050×32 мм (ЧПУ, внутренний радиус R50 мм), цельная левая боковина 1955×708 мм, сварная рама М-1 и съемный блок С2 на 4 П-карманах К-2.
       </div>
       <div class="legend-row">
         <span><i class="dot" style="background:#0284c7;"></i>Сварная сталь 40×20</span>
@@ -357,21 +357,21 @@
 
         <div class="joint-item" onclick="focusNode(2, this)">
           <div class="joint-item-header">
-            <span>Узел 2: Замкнутая сварная рама М-1 (угол без ноги)</span>
-            <span style="color:#34d399;">Совпадение 0.0 мм</span>
+            <span>Узел 2: Цельная Г-столешница R50 + сварная рама М-1</span>
+            <span style="color:#34d399;">Монолит ЧПУ</span>
           </div>
           <div class="joint-item-desc">
-            Траверса 993 мм стоит строго заподлицо с торцом боковины 6-Л, а две продольные балки 1184 мм образуют замкнутый контур заподлицо с опорой №8. Стык стянут 2 стяжками Maxifix Ø35.
+            Единая Г-столешница 2000×1050×32 мм без единого шва с плавным радиусом R50 мм опирается на замкнутую сварную стальную раму М-1.
           </div>
         </div>
 
         <div class="joint-item" onclick="focusNode(3, this)">
           <div class="joint-item-header">
-            <span>Узел 3: Разборный левый фланг (шины 4 мм)</span>
-            <span style="color:#34d399;">Стальные шины</span>
+            <span>Узел 3: Цельная левая боковина 1955 × 708 мм</span>
+            <span style="color:#34d399;">Без швов</span>
           </div>
           <div class="joint-item-desc">
-            Щиты 3 (775 мм) и 3а (1180 мм) сцентрированы на 4 шкантах, сверху связаны левой балкой рамы М-1, а снизу стянуты 2 плоскими стальными шинами 180×40×4 мм на винтах М6.
+            Единый монолитный щит из листа 2800×2070 на 4 регулируемых опорах М8 без стыков и накладок, со свесом 25 мм под левый плинтус.
           </div>
         </div>
 
@@ -429,16 +429,14 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>1, 3т</td><td>Столешницы боковые (32 мм)</td><td>1050 × 800</td><td>2</td></tr>
+            <tr><td>1</td><td>Г-столешница цельная ЧПУ (32)</td><td>2000 × 1050 (R50)</td><td>1</td></tr>
             <tr><td>2</td><td>Столешница центр съемная (32)</td><td>1316 × 800</td><td>1</td></tr>
-            <tr><td>7</td><td>Столешница приставки (32 мм)</td><td>1200 × 500</td><td>1</td></tr>
-            <tr><td>3</td><td>Боковина левая стола 1 (16 мм)</td><td>775 × 708</td><td>1</td></tr>
-            <tr><td>3а</td><td>Боковина левая приставки (16)</td><td>1180 × 708</td><td>1</td></tr>
+            <tr><td>3т</td><td>Столешница правая (32 мм)</td><td>1050 × 800</td><td>1</td></tr>
+            <tr><td>3</td><td>Боковина левая цельная (16 мм)</td><td>1955 × 708</td><td>1</td></tr>
             <tr><td>6, 3б</td><td>Боковины столов (16 мм)</td><td>755 × 708</td><td>3</td></tr>
-            <tr><td>8</td><td>Опора передняя приставки (16)</td><td>439 × 708</td><td>1</td></tr>
+            <tr><td>8</td><td>Опора передняя крыла (16 мм)</td><td>439 × 708</td><td>1</td></tr>
             <tr><td>4</td><td>Царги задние двойные (16 мм)</td><td>993 × 160</td><td>4</td></tr>
-            <tr class="steel-row"><td>М-1</td><td>Сварная рама стола 1 и крыла</td><td>993 × 1224 (40×20)</td><td>1</td></tr>
-            <tr class="steel-row"><td>Ш-1</td><td>Шины стыка левого бока (t=4)</td><td>180 × 40 × 4</td><td>2</td></tr>
+            <tr class="steel-row"><td>М-1</td><td>Сварная рама левого Г-стола</td><td>993 × 1224 (40×20)</td><td>1</td></tr>
             <tr class="steel-row"><td>М-2</td><td>Балки съемного блока С2</td><td>1306 (труба 40×20)</td><td>2</td></tr>
             <tr class="steel-row"><td>М-3</td><td>Траверса передняя стола 3</td><td>993 (труба 40×20)</td><td>1</td></tr>
             <tr class="steel-row"><td>К-2</td><td>Сварные П-карманы ловители</td><td>70 × 74 × 40 (t=4)</td><td>4</td></tr>
@@ -668,42 +666,69 @@
     addAABB(-1730, -1710, 0, 1150, -400, 1650, wallMat, wallsGroup, 0x334155, 0.2);
     addAABB(-1710, -1690, 0, 70, -380, 1650, baseboardMat, wallsGroup, 0x94a3b8, 0.5);
 
+    // Monolithic L-shaped 32mm CNC Tabletop (2000 × 1050 mm with smooth R50 inner ergonomic fillet!)
+    function addMonolithicLTop(explodeVec) {
+      // Shape in (x, y_shape) where world X = x, world Z = -y_shape (after rotateX(-PI/2))
+      // Wait: rotateX(PI/2) maps local (x, y, z_extrude) -> world (x, -z_extrude, y)!
+      // So if we define 2D shape in (X, Z) directly and extrude depth=32, then rotateX(PI/2) puts local z in [0..32] to world Y in [0..-32], shifted to Y=750 -> Y in [718..750] and world Z = local y!
+      const R = 50;
+      const sh = new THREE.Shape();
+      sh.moveTo(-1710, -400);
+      sh.lineTo( -660, -400);
+      sh.lineTo( -660,  400);
+      sh.lineTo(-1210 + R, 400);
+      // Concave inner fillet R=50 centered at (-1210 + R, 400 + R) = (-1160, 450), from angle -PI/2 to -PI (clockwise = true)
+      sh.absarc(-1210 + R, 400 + R, R, -Math.PI / 2, -Math.PI, true);
+      sh.lineTo(-1210, 1600);
+      sh.lineTo(-1710, 1600);
+      sh.closePath();
+
+      const geom = new THREE.ExtrudeGeometry(sh, { depth: 32, bevelEnabled: false, curveSegments: 24 });
+      geom.rotateX(Math.PI / 2); // local (x, y, z) -> (x, -z, y); so y=[0..32] becomes world Y=[-32..0]
+      geom.translate(0, 750, 0); // world Y = [718..750]!
+
+      const mesh = new THREE.Mesh(geom, topMat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+
+      const edges = new THREE.EdgesGeometry(geom, 15);
+      mesh.add(new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 })
+      ));
+
+      // Mid-thickness 16+16 mm bonding line at Y = 734
+      const pts = sh.getPoints(32).map(p => new THREE.Vector3(p.x, 734, p.y));
+      pts.push(pts[0].clone());
+      const seamLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.45 })
+      );
+      mesh.add(seamLine);
+
+      scene.add(mesh);
+      stationaryTopsMeshes.push(mesh);
+      if (explodeVec) {
+        explodeItems.push({ mesh, base: { x: 0, y: 0, z: 0 }, vec: explodeVec });
+      }
+      return mesh;
+    }
+
     // =========================================================
     // 1. TABLETOPS (32 mm = 16 + 16 mm, finished with 2 mm PVC)
     // =========================================================
-    addBondedTop(-1710, -660, -400, 400, scene, false, { x: -80, y: 220, z: -40 });   // Поз. 1: 1050 × 800
-    addBondedTop(-658,   658, -400, 400, section2Assembly, true, { x: 0, y: 260, z: 0 }); // Поз. 2: 1316 × 800
-    addBondedTop(660,   1710, -400, 400, scene, false, { x: 80, y: 220, z: -40 });    // Поз. 3т: 1050 × 800
-    addBondedTop(-1710, -1210, 400, 1600, scene, false, { x: -80, y: 220, z: 120 });  // Поз. 7: 1200 × 500
-
-    // 2 силовые эксцентриковые стяжки Maxifix Ø35 на стыке Z = 400 (чашки со стороны приставки Z = 455)
-    for (const xCam of [-1530, -1390]) {
-      const camCup = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 17.5, 4, 20), metalFastenerMat);
-      camCup.position.set(xCam, 718, 455);
-      scene.add(camCup);
-      addAABB(xCam - 4, xCam + 4, 717, 720, 400, 455, metalFastenerMat, scene, 0xffffff, 0.4);
-    }
+    addMonolithicLTop({ x: -80, y: 220, z: 40 });                                      // Поз. 1: Цельная Г-столешница 2000×1050 (R50)
+    addBondedTop(-658,   658, -400, 400, section2Assembly, true, { x: 0, y: 260, z: 0 }); // Поз. 2: Съемная 1316 × 800
+    addBondedTop( 660,  1710, -400, 400, scene, false, { x: 80, y: 220, z: -40 });        // Поз. 3т: Правая 1050 × 800
 
     // =========================================================
     // 2. LDSP 16 mm CARCASS PANELS (Y = 10..718, H = 708 mm)
     // Overhangs: 25 mm at back & left walls (clears 20mm baseboard!), 20 mm front/room
     // =========================================================
-    // Поз. 3: Боковина левая стола 1 (775 × 708 × 16)
-    addAABB(-1685, -1669, 10, 718, -375, 400, carcassMat, scene, 0x94a3b8, 0.4, { x: -160, y: 0, z: -40 });
-    addLevelingFoot(-1677, -280, { x: -160, y: 0, z: -40 });
-    addLevelingFoot(-1677,  300, { x: -160, y: 0, z: -40 });
-
-    // Поз. 3а: Боковина левая приставки (1180 × 708 × 16) — в одной плоскости с Поз. 3!
-    addAABB(-1685, -1669, 10, 718, 400, 1580, carcassMat, scene, 0x94a3b8, 0.4, { x: -160, y: 0, z: 100 });
-    addLevelingFoot(-1677,  680, { x: -160, y: 0, z: 100 });
-    addLevelingFoot(-1677, 1450, { x: -160, y: 0, z: 100 });
-
-    // Ш-1: Две плоские стальные соединительные шины 180 × 40 × 4 мм на стыке левых щитов 3 и 3а (вместо громоздкой доски!)
-    addAABB(-1669, -1665, 430, 470, 310, 490, joinColMat, scene, 0x38bdf8, 0.75, { x: -50, y: 0, z: 20 });
-    addAABB(-1669, -1665, 110, 150, 310, 490, joinColMat, scene, 0x38bdf8, 0.75, { x: -50, y: 0, z: 20 });
-    for (const zBolt of [335, 375, 425, 465]) {
-      addBoltDot(-1664, 450, zBolt, 'x');
-      addBoltDot(-1664, 130, zBolt, 'x');
+    // Поз. 3: ЦЕЛЬНАЯ левая боковина 1955 × 708 × 16 мм (Z = -375..+1580, вообще без швов и накладок!)
+    addAABB(-1685, -1669, 10, 718, -375, 1580, carcassMat, scene, 0x94a3b8, 0.4, { x: -160, y: 0, z: 20 });
+    for (const zFoot of [-280, 320, 920, 1480]) {
+      addLevelingFoot(-1677, zFoot, { x: -160, y: 0, z: 20 });
     }
 
     // Поз. 8: Передняя торцевая опора приставки (439 × 708 × 16, свес 20 мм спереди и 20 мм справа)
@@ -956,17 +981,17 @@
         xray: true
       },
       2: {
-        title: "Узел 2: Замкнутая сварная рама М-1 (совпадение всех граней 0.0 мм)",
-        desc: "Вид снизу: траверса 993 мм стоит строго заподлицо с передним краем боковины 6-Л (Z=380), левая и правая балки (1184 мм) образуют замкнутый контур заподлицо с опорой №8 (X=-1230), косынка 80×80 спрятана внутри. Стык стянут 2 стяжками Maxifix Ø35.",
-        pos: [-820, -120, 1050],
-        target: [-1380, 705, 750],
-        xray: false
+        title: "Узел 2: Цельная Г-столешница (R50) и замкнутая сварная рама М-1",
+        desc: "Столешница левого угла вырезана на ЧПУ единым Г-монолитом 2000×1050×32 мм с плавным внутренним радиусом R50 мм — ни одного шва на рабочей зоне. Снизу её поддерживает замкнутая стальная рама М-1.",
+        pos: [-780, 1100, 1350],
+        target: [-1250, 720, 480],
+        xray: true
       },
       3: {
-        title: "Узел 3: Разборный левый фланг на стальных шинах 4 мм",
-        desc: "Боковина стола 3 (775 мм) и боковина приставки 3а (1180 мм) сцентрированы на 4 шкантах, сверху стянуты левой балкой рамы М-1, а ниже скреплены двумя плоскими стальными шинами 180×40×4 мм без громоздких накладных досок.",
-        pos: [-1100, 420, 760],
-        target: [-1665, 420, 400],
+        title: "Узел 3: Цельная левая боковина 1955 × 708 × 16 мм",
+        desc: "Левый фланг выполнен из единого цельного листа ЛДСП длиной 1955 мм на 4 регулируемых опорах М8 — идеально гладкая монолитная стенка без стыков и соединительных шин.",
+        pos: [-950, 480, 880],
+        target: [-1675, 420, 550],
         xray: true
       },
       4: {
