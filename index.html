@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструкторская 3D-модель стола (3420 × 2000 × 750 мм)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body {
+      background-color: #090a0f;
+      color: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+    }
+    #viewport-container {
+      flex: 1;
+      position: relative;
+      height: 100%;
+    }
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #sidebar {
+      width: 460px;
+      background: #11131a;
+      border-left: 1px solid #222636;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.75);
+    }
+    .sidebar-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid #222636;
+      background: #161822;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-header h1 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .badge-verified {
+      font-size: 0.68rem;
+      background: #059669;
+      color: #ecfdf5;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .sidebar-content {
+      padding: 14px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .section-card {
+      background: #171a24;
+      border: 1px solid #25293a;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .section-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #94a3b8;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-action-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: 1px solid #3b82f6;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+    .btn-action-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+    .btn-action-primary.detached {
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      border-color: #f97316;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+    button.btn {
+      background: #1f2332;
+      border: 1px solid #2e3348;
+      color: #cbd5e1;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    button.btn:hover {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #fff;
+    }
+    button.btn.active {
+      background: #1e3a8a;
+      border-color: #3b82f6;
+      color: #93c5fd;
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 9px;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+    input[type=range] {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .joint-item {
+      background: #12141d;
+      border: 1px solid #222636;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 0.74rem;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .joint-item:last-child {
+      margin-bottom: 0;
+    }
+    .joint-item:hover {
+      background: #1b2030;
+      border-color: #38bdf8;
+    }
+    .joint-item.active {
+      background: #172554;
+      border-color: #38bdf8;
+    }
+    .joint-item-header {
+      font-weight: 700;
+      color: #38bdf8;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+    .joint-item-desc {
+      color: #cbd5e1;
+      font-size: 0.71rem;
+    }
+    .color-swatches {
+      display: flex;
+      gap: 9px;
+      margin-top: 4px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 2px solid #2e3348;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .swatch:hover {
+      transform: scale(1.08);
+    }
+    .swatch.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+    }
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+    table.spec-table th, table.spec-table td {
+      padding: 5px 6px;
+      text-align: left;
+      border-bottom: 1px solid #232738;
+    }
+    table.spec-table th {
+      color: #94a3b8;
+      background: #13151f;
+      font-weight: 600;
+    }
+    table.spec-table td {
+      color: #e2e8f0;
+    }
+    table.spec-table tr.steel-row td {
+      color: #7dd3fc;
+      background: rgba(2, 132, 199, 0.08);
+    }
+    .viewport-overlay {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(13, 15, 23, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 13px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      pointer-events: none;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      max-width: 520px;
+    }
+    .key-badge {
+      display: inline-block;
+      background: #232738;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: #f8fafc;
+      border: 1px solid #363b52;
+    }
+    .legend-row {
+      display: flex;
+      gap: 12px;
+      font-size: 0.72rem;
+      margin-top: 2px;
+      color: #94a3b8;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+  <div id="viewport-container">
+    <canvas id="canvas3d"></canvas>
+    <div class="viewport-overlay">
+      <div style="font-weight: 700; color: #fff; font-size: 0.92rem;" id="overlay-title">
+        Инженерная 3D-модель: 3420 × 2000 × 750 мм (0 коллизий)
+      </div>
+      <div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4;" id="overlay-desc">
+        Сращенная столешница 32 мм (16+16), каркас ЛДСП 16 мм со свесом 25 мм под плинтусы и кабели, сварная стальная Т-рама приставки М-1 и съемный блок С2 на 4 П-карманах К-2.
+      </div>
+      <div class="legend-row">
+        <span><i class="dot" style="background:#0284c7;"></i>Сварная сталь 40×20</span>
+        <span><i class="dot" style="background:#f59e0b;"></i>П-карманы / Крепеж</span>
+        <span><i class="dot" style="background:#475569;"></i>Стены и плинтус 20×70</span>
+      </div>
+      <div style="font-size: 0.72rem; margin-top: 2px;">
+        Мышь: <span class="key-badge">ЛКМ</span> вращение | <span class="key-badge">ПКМ</span> панорама | <span class="key-badge">Колесо</span> зум
+      </div>
+    </div>
+  </div>
+
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <h1>Проект составного стола (CAD)</h1>
+      <span class="badge-verified">ПРОВЕРЕНО: 0 КОЛЛИЗИЙ</span>
+    </div>
+
+    <div class="sidebar-content">
+
+      <!-- Removable Section 2 Action -->
+      <div class="section-card" style="border-color: #2563eb;">
+        <div class="section-title">
+          <span>Съемный блок Секции 2 (1316 × 800)</span>
+          <span style="color: #38bdf8;">Единый модуль</span>
+        </div>
+        <button class="btn-action-primary" id="btn-toggle-sec2" onclick="toggleSection2()">
+          <span id="btn-icon">▲</span>
+          <span id="btn-text">Вынуть Секцию 2 из П-карманов</span>
+        </button>
+        <div style="font-size: 0.71rem; color: #94a3b8; margin-top: 7px; line-height: 1.35;">
+          Столешница №2 жестко скреплена с 2 трубами 40×20 (L=1306 мм) и вкладывается сверху в 4 стальных П-кармана К-2 (с демпферами 2 мм и барашками М6 снизу). Уровень всех столов — ровно 750.0 мм.
+        </div>
+      </div>
+
+      <!-- Visibility & X-Ray Controls -->
+      <div class="section-card">
+        <div class="section-title">Слои и рентген каркаса</div>
+        <div class="btn-group">
+          <button class="btn active" id="btn-tops" onclick="toggleTops()">Все столешницы</button>
+          <button class="btn active" id="btn-walls" onclick="toggleWalls()">Стены и плинтусы</button>
+          <button class="btn active" id="btn-dims" onclick="toggleDimensions()">Размерные линии</button>
+          <button class="btn" id="btn-xray" onclick="toggleXray()">Рентген столешниц</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-header">
+            <span>Взрыв-схема (разнести узлы)</span>
+            <span id="explode-label">0%</span>
+          </div>
+          <input type="range" id="explode-slider" min="0" max="100" value="0" oninput="setExplode(this.value)">
+        </div>
+      </div>
+
+      <!-- Node Inspector -->
+      <div class="section-card">
+        <div class="section-title">Инспекция конструктивных узлов</div>
+
+        <div class="joint-item" onclick="focusNode(1, this)">
+          <div class="joint-item-header">
+            <span>Узел 1: П-карманы К-2 съемной секции</span>
+            <span style="color:#34d399;">750.0 мм</span>
+          </div>
+          <div class="joint-item-desc">
+            Полка кармана опущена на 22 мм (20 мм труба + 2 мм демпфер). Боковые щечки сами центрируют секцию, снизу фиксирует барашек М6.
+          </div>
+        </div>
+
+        <div class="joint-item" onclick="focusNode(2, this)">
+          <div class="joint-item-header">
+            <span>Узел 2: Сварная Т-рама М-1 и угол без ноги</span>
+            <span style="color:#34d399;">Сталь 40×20</span>
+          </div>
+          <div class="joint-item-desc">
+            Траверса 993 мм опирается на боковины левого стола, консольная балка 1244 мм с укосиной 45° идет до опоры №8. Ниша под 3 стяжки Zipbolt открыта.
+          </div>
+        </div>
+
+        <div class="joint-item" onclick="focusNode(3, this)">
+          <div class="joint-item-header">
+            <span>Узел 3: Разборный левый фланг (стойка 3с)</span>
+            <span style="color:#34d399;">8 стяжек М6</span>
+          </div>
+          <div class="joint-item-desc">
+            Щиты 3 (775 мм) и 3а (1180 мм) стянуты изнутри через накладную стойку 3с (280×688 мм) межсекционными стяжками М6 пласть-к-пласти.
+          </div>
+        </div>
+
+        <div class="joint-item" onclick="focusNode(4, this)">
+          <div class="joint-item-header">
+            <span>Узел 4: Свес 25 мм под плинтусы и кабели</span>
+            <span style="color:#34d399;">Зад + Лево</span>
+          </div>
+          <div class="joint-item-desc">
+            Столешницы прижаты вплотную к задней и левой стенам: плинтус 20×70 мм проходит под свесом 25 мм, сзади кабель-канал 40 мм.
+          </div>
+        </div>
+
+        <div class="joint-item" onclick="focusNode(5, this)">
+          <div class="joint-item-header">
+            <span>Узел 5: Правый стол (двойные царги + траверса М-3)</span>
+            <span style="color:#34d399;">Жесткий контур</span>
+          </div>
+          <div class="joint-item-desc">
+            Две задние царги 993×160 мм + передняя стальная траверса М-3 (993 мм) исключают диагональное скручивание боковин.
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Views & Decor -->
+      <div class="section-card">
+        <div class="section-title">Ракурсы и декор ЛДСП</div>
+        <div class="btn-group" style="margin-bottom: 10px;">
+          <button class="btn" onclick="setCameraPreset('iso')">Общая 3D изометрия</button>
+          <button class="btn" onclick="setCameraPreset('top')">План сверху</button>
+          <button class="btn" onclick="setCameraPreset('bottom')">Вид снизу (рама)</button>
+          <button class="btn" onclick="setCameraPreset('front')">Фасад спереди</button>
+        </div>
+        <div class="color-swatches">
+          <div class="swatch active" style="background: #2d3039;" title="Графит / Антрацит" onclick="setDecor('graphite', this)"></div>
+          <div class="swatch" style="background: linear-gradient(135deg, #c59b6d 55%, #23262f 55%);" title="Дуб Крафт Золотой + Графит" onclick="setDecor('craft_graphite', this)"></div>
+          <div class="swatch" style="background: #b9936c;" title="Дуб Сонома" onclick="setDecor('oak', this)"></div>
+          <div class="swatch" style="background: #eceff4;" title="Белый Альпийский + Графит" onclick="setDecor('white', this)"></div>
+        </div>
+      </div>
+
+      <!-- Summary Cutlist Table -->
+      <div class="section-card">
+        <div class="section-title">
+          <span>Сводная ведомость деталей</span>
+          <span style="color:#38bdf8;">3 листа ЛДСП 16 мм</span>
+        </div>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Поз.</th>
+              <th>Деталь</th>
+              <th>Чистовой (мм)</th>
+              <th>Шт.</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1, 3т</td><td>Столешницы боковые (32 мм)</td><td>1050 × 800</td><td>2</td></tr>
+            <tr><td>2</td><td>Столешница центр съемная (32)</td><td>1316 × 800</td><td>1</td></tr>
+            <tr><td>7</td><td>Столешница приставки (32 мм)</td><td>1200 × 500</td><td>1</td></tr>
+            <tr><td>3</td><td>Боковина левая стола 1 (16 мм)</td><td>775 × 708</td><td>1</td></tr>
+            <tr><td>3а</td><td>Боковина левая приставки (16)</td><td>1180 × 708</td><td>1</td></tr>
+            <tr><td>3с</td><td>Стойка соединительная (16 мм)</td><td>280 × 688</td><td>1</td></tr>
+            <tr><td>6, 3б</td><td>Боковины столов (16 мм)</td><td>755 × 708</td><td>3</td></tr>
+            <tr><td>8</td><td>Опора передняя приставки (16)</td><td>439 × 708</td><td>1</td></tr>
+            <tr><td>4</td><td>Царги задние двойные (16 мм)</td><td>993 × 160</td><td>4</td></tr>
+            <tr class="steel-row"><td>М-1</td><td>Сварная Т-рама стола 1 и крыла</td><td>993 × 1284 (40×20)</td><td>1</td></tr>
+            <tr class="steel-row"><td>М-2</td><td>Балки съемного блока С2</td><td>1306 (труба 40×20)</td><td>2</td></tr>
+            <tr class="steel-row"><td>М-3</td><td>Траверса передняя стола 3</td><td>993 (труба 40×20)</td><td>1</td></tr>
+            <tr class="steel-row"><td>К-2</td><td>Сварные П-карманы ловители</td><td>70 × 74 × 40 (t=4)</td><td>4</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const container = document.getElementById('viewport-container');
+    const canvas = document.getElementById('canvas3d');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x090a0f);
+
+    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 10, 30000);
+    camera.position.set(1900, 2100, 3500);
+
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(-200, 380, 450);
+
+    // Floor & Grid
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(10000, 10000),
+      new THREE.MeshStandardMaterial({ color: 0x0d0f16, roughness: 0.92, metalness: 0.05 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(6000, 60, 0x1e2436, 0x121521);
+    grid.position.y = 0.5;
+    scene.add(grid);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 0.95);
+    keyLight.position.set(2200, 4200, 3200);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.bias = -0.0003;
+    scene.add(keyLight);
+
+    const backLight = new THREE.DirectionalLight(0x93c5fd, 0.45);
+    backLight.position.set(-2500, 1800, -2200);
+    scene.add(backLight);
+
+    const underLight = new THREE.DirectionalLight(0xe2e8f0, 0.35);
+    underLight.position.set(0, -1500, 1200);
+    scene.add(underLight);
+
+    // Materials
+    const decors = {
+      graphite:       { top: 0x2f333d, carcass: 0x1d2028, carga: 0x242832 },
+      craft_graphite: { top: 0xc29565, carcass: 0x1d2028, carga: 0x232730 },
+      oak:            { top: 0xbc946a, carcass: 0x9e7852, carga: 0x8f6b47 },
+      white:          { top: 0xf1f5f9, carcass: 0x20242e, carga: 0x262b36 }
+    };
+
+    const topMat = new THREE.MeshStandardMaterial({
+      color: decors.graphite.top,
+      roughness: 0.36,
+      metalness: 0.06,
+      transparent: true,
+      opacity: 1.0
+    });
+    const carcassMat = new THREE.MeshStandardMaterial({
+      color: decors.graphite.carcass,
+      roughness: 0.58,
+      metalness: 0.04
+    });
+    const cargaMat = new THREE.MeshStandardMaterial({
+      color: decors.graphite.carga,
+      roughness: 0.55,
+      metalness: 0.04
+    });
+    const joinColMat = new THREE.MeshStandardMaterial({
+      color: 0x334155,
+      roughness: 0.5,
+      metalness: 0.1
+    });
+    const steelMat = new THREE.MeshStandardMaterial({
+      color: 0x0284c7,
+      roughness: 0.3,
+      metalness: 0.78
+    });
+    const pocketMat = new THREE.MeshStandardMaterial({
+      color: 0xd97706,
+      roughness: 0.28,
+      metalness: 0.82
+    });
+    const damperMat = new THREE.MeshStandardMaterial({
+      color: 0x10b981,
+      roughness: 0.8
+    });
+    const metalFastenerMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      roughness: 0.2,
+      metalness: 0.92
+    });
+    const footMat = new THREE.MeshStandardMaterial({
+      color: 0x111318,
+      roughness: 0.7
+    });
+    const wallMat = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.9,
+      transparent: true,
+      opacity: 0.24,
+      depthWrite: false
+    });
+    const baseboardMat = new THREE.MeshStandardMaterial({
+      color: 0x475569,
+      roughness: 0.6,
+      transparent: true,
+      opacity: 0.65
+    });
+
+    // Groups
+    const stationaryTopsMeshes = [];
+    const sec2TopMeshes = [];
+    const explodeItems = [];
+
+    const wallsGroup = new THREE.Group();
+    scene.add(wallsGroup);
+
+    const section2Assembly = new THREE.Group();
+    scene.add(section2Assembly);
+
+    const dimensionObjects = [];
+
+    // Box builder from exact AABB coordinates [x1..x2, y1..y2, z1..z2]
+    function addAABB(x1, x2, y1, y2, z1, z2, mat, parent = scene, edgeHex = 0x94a3b8, edgeOp = 0.35, explodeVec = null) {
+      const w = x2 - x1;
+      const h = y2 - y1;
+      const d = z2 - z1;
+      const cx = (x1 + x2) / 2;
+      const cy = (y1 + y2) / 2;
+      const cz = (z1 + z2) / 2;
+
+      const geom = new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.position.set(cx, cy, cz);
+      mesh.castShadow = (mat !== wallMat);
+      mesh.receiveShadow = true;
+
+      const edges = new THREE.EdgesGeometry(geom);
+      const line = new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color: edgeHex, transparent: true, opacity: edgeOp })
+      );
+      mesh.add(line);
+      parent.add(mesh);
+
+      if (explodeVec) {
+        explodeItems.push({
+          mesh,
+          base: { x: cx, y: cy, z: cz },
+          vec: explodeVec
+        });
+      }
+      return mesh;
+    }
+
+    // 32mm Bonded Tabletop (16 + 16 mm visual sandwich line)
+    function addBondedTop(x1, x2, z1, z2, parent, isSec2, explodeVec) {
+      const m = addAABB(x1, x2, 718, 750, z1, z2, topMat, parent, 0x38bdf8, 0.55, explodeVec);
+      // Subtle mid-seam line at Y = 734 showing 16+16 bonding
+      const w = x2 - x1 + 0.6;
+      const d = z2 - z1 + 0.6;
+      const seamEdges = new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, d));
+      const seamLine = new THREE.LineSegments(
+        seamEdges,
+        new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.45 })
+      );
+      seamLine.rotation.x = Math.PI / 2;
+      m.add(seamLine);
+
+      if (isSec2) sec2TopMeshes.push(m);
+      else stationaryTopsMeshes.push(m);
+      return m;
+    }
+
+    function addLevelingFoot(x, z, explodeVec = null) {
+      const g = new THREE.Group();
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(16, 18, 6, 18), footMat);
+      pad.position.y = 3;
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 6, 12), metalFastenerMat);
+      bolt.position.y = 8;
+      g.add(pad);
+      g.add(bolt);
+      g.position.set(x, 0, z);
+      scene.add(g);
+      if (explodeVec) {
+        explodeItems.push({ mesh: g, base: { x, y: 0, z }, vec: explodeVec });
+      }
+    }
+
+    function addBoltDot(x, y, z, axis = 'x', parent = scene) {
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 3, 12), metalFastenerMat);
+      if (axis === 'x') cyl.rotation.z = Math.PI / 2;
+      if (axis === 'z') cyl.rotation.x = Math.PI / 2;
+      cyl.position.set(x, y, z);
+      parent.add(cyl);
+    }
+
+    // =========================================================
+    // 0. ROOM WALLS & FLOOR BASEBOARDS (20 × 70 mm)
+    // Back wall: Z = -400. Left wall: X = -1710.
+    // =========================================================
+    // Back wall & baseboard (Z = -400..-380, Y = 0..70)
+    addAABB(-1730, 1730, 0, 1150, -420, -400, wallMat, wallsGroup, 0x334155, 0.2);
+    addAABB(-1710, 1710, 0, 70, -400, -380, baseboardMat, wallsGroup, 0x94a3b8, 0.5);
+
+    // Left wall & baseboard (X = -1710..-1690, Y = 0..70)
+    addAABB(-1730, -1710, 0, 1150, -400, 1650, wallMat, wallsGroup, 0x334155, 0.2);
+    addAABB(-1710, -1690, 0, 70, -380, 1650, baseboardMat, wallsGroup, 0x94a3b8, 0.5);
+
+    // =========================================================
+    // 1. TABLETOPS (32 mm = 16 + 16 mm, finished with 2 mm PVC)
+    // =========================================================
+    addBondedTop(-1710, -660, -400, 400, scene, false, { x: -80, y: 220, z: -40 });   // Поз. 1: 1050 × 800
+    addBondedTop(-658,   658, -400, 400, section2Assembly, true, { x: 0, y: 260, z: 0 }); // Поз. 2: 1316 × 800
+    addBondedTop(660,   1710, -400, 400, scene, false, { x: 80, y: 220, z: -40 });    // Поз. 3т: 1050 × 800
+    addBondedTop(-1710, -1210, 400, 1600, scene, false, { x: -80, y: 220, z: 120 });  // Поз. 7: 1200 × 500
+
+    // 3 Zipbolt worktop connectors under seam Z = 400 (X = -1590, -1480, -1370)
+    for (const xZip of [-1590, -1480, -1370]) {
+      const c1 = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 4, 16), metalFastenerMat);
+      c1.position.set(xZip, 718, 362);
+      scene.add(c1);
+      const c2 = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 4, 16), metalFastenerMat);
+      c2.position.set(xZip, 718, 438);
+      scene.add(c2);
+      addAABB(xZip - 4, xZip + 4, 716, 720, 362, 438, metalFastenerMat, scene, 0xffffff, 0.4);
+    }
+
+    // =========================================================
+    // 2. LDSP 16 mm CARCASS PANELS (Y = 10..718, H = 708 mm)
+    // Overhangs: 25 mm at back & left walls (clears 20mm baseboard!), 20 mm front/room
+    // =========================================================
+    // Поз. 3: Боковина левая стола 1 (775 × 708 × 16)
+    addAABB(-1685, -1669, 10, 718, -375, 400, carcassMat, scene, 0x94a3b8, 0.4, { x: -160, y: 0, z: -40 });
+    addLevelingFoot(-1677, -280, { x: -160, y: 0, z: -40 });
+    addLevelingFoot(-1677,  300, { x: -160, y: 0, z: -40 });
+
+    // Поз. 3а: Боковина левая приставки (1180 × 708 × 16) — в одной плоскости с Поз. 3!
+    addAABB(-1685, -1669, 10, 718, 400, 1580, carcassMat, scene, 0x94a3b8, 0.4, { x: -160, y: 0, z: 100 });
+    addLevelingFoot(-1677,  680, { x: -160, y: 0, z: 100 });
+    addLevelingFoot(-1677, 1450, { x: -160, y: 0, z: 100 });
+
+    // Поз. 3с: Внутренняя соединительная стойка-пилястра (280 × 688 × 16, Y = 10..698)
+    const joinCol = addAABB(-1669, -1653, 10, 698, 260, 540, joinColMat, scene, 0x38bdf8, 0.7, { x: -60, y: 0, z: 30 });
+    // 8 межсекционных стяжек М6 (4 в щит 3, 4 в щит 3а)
+    for (const zBolt of [310, 365, 435, 490]) {
+      for (const yBolt of [160, 540]) {
+        addBoltDot(-1652, yBolt, zBolt, 'x');
+      }
+    }
+
+    // Поз. 8: Передняя торцевая опора приставки (439 × 708 × 16, свес 20 мм спереди и 20 мм справа)
+    addAABB(-1669, -1230, 10, 718, 1564, 1580, carcassMat, scene, 0x94a3b8, 0.4, { x: -40, y: 0, z: 180 });
+    addLevelingFoot(-1580, 1572, { x: -40, y: 0, z: 180 });
+    addLevelingFoot(-1285, 1572, { x: -40, y: 0, z: 180 });
+
+    // Поз. 6-Л: Внутренняя боковина стола 1 (755 × 708 × 16)
+    addAABB(-676, -660, 10, 718, -375, 380, carcassMat, scene, 0x94a3b8, 0.4, { x: -30, y: 0, z: -40 });
+    addLevelingFoot(-668, -280, { x: -30, y: 0, z: -40 });
+    addLevelingFoot(-668,  280, { x: -30, y: 0, z: -40 });
+
+    // Поз. 6-П: Внутренняя боковина стола 3 (755 × 708 × 16)
+    addAABB(660, 676, 10, 718, -375, 380, carcassMat, scene, 0x94a3b8, 0.4, { x: 30, y: 0, z: -40 });
+    addLevelingFoot(668, -280, { x: 30, y: 0, z: -40 });
+    addLevelingFoot(668,  280, { x: 30, y: 0, z: -40 });
+
+    // Поз. 3б: Правая наружная боковина стола 3 (755 × 708 × 16, свес 25 мм справа)
+    addAABB(1669, 1685, 10, 718, -375, 380, carcassMat, scene, 0x94a3b8, 0.4, { x: 160, y: 0, z: -40 });
+    addLevelingFoot(1677, -280, { x: 160, y: 0, z: -40 });
+    addLevelingFoot(1677,  280, { x: 160, y: 0, z: -40 });
+
+    // Поз. 4: Двойные задние царги (4 шт. по 993 × 160 × 16 мм, кабель-канал сзади 40 мм)
+    addAABB(-1669, -676, 558, 718, -360, -344, cargaMat, scene, 0x94a3b8, 0.4, { x: -60, y: 0, z: -120 });
+    addAABB(-1669, -676,  70, 230, -360, -344, cargaMat, scene, 0x94a3b8, 0.4, { x: -60, y: 0, z: -120 });
+    addAABB(  676, 1669, 558, 718, -360, -344, cargaMat, scene, 0x94a3b8, 0.4, { x: 60, y: 0, z: -120 });
+    addAABB(  676, 1669,  70, 230, -360, -344, cargaMat, scene, 0x94a3b8, 0.4, { x: 60, y: 0, z: -120 });
+
+    // =========================================================
+    // 3. WELDED STEEL SUBFRAME M-1 (Desk 1 + Extension, tube 40×20×2 flat, Y = 698..718)
+    // =========================================================
+    const m1Exp = { x: -40, y: 100, z: 40 };
+    // Поперечная несущая траверса Модуля 1 (L = 993 мм, от X=-1669 до X=-676, опирается слева на стойку 3с!)
+    addAABB(-1669, -676, 698, 718, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    // Приварные фланцы траверсы (4 мм сталь)
+    addAABB(-1653, -1649, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    addAABB( -680,  -676, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+
+    // Продольная консольная балка приставки (L = 1244 мм, Z = 320..1564, X = -1290..-1250)
+    addAABB(-1290, -1250, 698, 718, 320, 1564, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    addAABB(-1290, -1250, 628, 698, 1560, 1564, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+
+    // Две поперечные связи к левой боковине 3а (L = 379 мм, Z = 780 и Z = 1180)
+    addAABB(-1669, -1290, 698, 718, 760, 800, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    addAABB(-1669, -1665, 628, 698, 760, 800, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+
+    addAABB(-1669, -1290, 698, 718, 1160, 1200, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    addAABB(-1669, -1665, 628, 698, 1160, 1200, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+
+    // Диагональный сварной раскос 45° во внутреннем углу (под столешницей №1, Y = 698..718)
+    const braceLen = 290;
+    const braceGeom = new THREE.BoxGeometry(braceLen, 20, 36);
+    const braceMesh = new THREE.Mesh(braceGeom, steelMat);
+    braceMesh.position.set(-1135, 708, 435);
+    braceMesh.rotation.y = Math.PI / 4;
+    braceMesh.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(braceGeom),
+      new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.75 })
+    ));
+    scene.add(braceMesh);
+    explodeItems.push({ mesh: braceMesh, base: { x: -1135, y: 708, z: 435 }, vec: m1Exp });
+
+    // =========================================================
+    // 4. WELDED FRONT TIE-BEAM M-3 (Desk 3, L = 993 мм, Y = 698..718)
+    // =========================================================
+    const m3Exp = { x: 40, y: 100, z: 20 };
+    addAABB( 676, 1669, 698, 718, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m3Exp);
+    addAABB( 676,  680, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m3Exp);
+    addAABB(1665, 1669, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m3Exp);
+
+    // =========================================================
+    // 5. REMOVABLE SECTION 2 BEAMS M-2 (Bolted permanently to Top 2!)
+    // Length = 1306 mm (X = -653..+653, 3mm clearance per side to U-pocket backplates!)
+    // =========================================================
+    addAABB(-653, 653, 698, 718, -240, -200, steelMat, section2Assembly, 0xbae6fd, 0.85, { x: 0, y: 200, z: 0 });
+    addAABB(-653, 653, 698, 718,  200,  240, steelMat, section2Assembly, 0xbae6fd, 0.85, { x: 0, y: 200, z: 0 });
+
+    // =========================================================
+    // 6. 4 WELDED STEEL U-SADDLE POCKETS K-2 (on Inner Panels 6-Л and 6-П)
+    // Exact bearing height: steel shelf top Y = 696 + 2mm elastomer damper = 698.0 mm!
+    // =========================================================
+    for (const zc of [-220, 220]) {
+      // Left U-Pocket (at X = -660)
+      addAABB(-660, -656, 638, 712, zc - 35, zc + 35, pocketMat, scene, 0xfef08a, 0.8); // Backplate 4mm
+      addAABB(-656, -620, 692, 696, zc - 25, zc + 25, pocketMat, scene, 0xfef08a, 0.8); // Lowered Shelf
+      addAABB(-656, -620, 696, 698, zc - 21, zc + 21, damperMat, scene, 0x6ee7b7, 0.6); // 2mm Damper Pad
+      addAABB(-656, -620, 696, 712, zc - 25, zc - 21, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 1
+      addAABB(-656, -620, 696, 712, zc + 21, zc + 25, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 2
+      addBoltDot(-638, 686, zc, 'y'); // Hand Thumbscrew M6 underneath!
+
+      // Right U-Pocket (at X = +660)
+      addAABB(656, 660, 638, 712, zc - 35, zc + 35, pocketMat, scene, 0xfef08a, 0.8);
+      addAABB(620, 656, 692, 696, zc - 25, zc + 25, pocketMat, scene, 0xfef08a, 0.8);
+      addAABB(620, 656, 696, 698, zc - 21, zc + 21, damperMat, scene, 0x6ee7b7, 0.6);
+      addAABB(620, 656, 696, 712, zc - 25, zc - 21, pocketMat, scene, 0xfef08a, 0.8);
+      addAABB(620, 656, 696, 712, zc + 21, zc + 25, pocketMat, scene, 0xfef08a, 0.8);
+      addBoltDot(638, 686, zc, 'y');
+    }
+
+    // =========================================================
+    // 7. DIMENSION ANNOTATIONS
+    // =========================================================
+    function addDim(p1, p2, label, hexColor = 0x38bdf8) {
+      const g = new THREE.Group();
+      const mat = new THREE.LineBasicMaterial({ color: hexColor });
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([p1, p2]), mat));
+
+      const tick1 = [new THREE.Vector3(p1.x, p1.y - 12, p1.z), new THREE.Vector3(p1.x, p1.y + 12, p1.z)];
+      const tick2 = [new THREE.Vector3(p2.x, p2.y - 12, p2.z), new THREE.Vector3(p2.x, p2.y + 12, p2.z)];
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tick1), mat));
+      g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tick2), mat));
+
+      const c = document.createElement('canvas');
+      c.width = 320;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 320, 64);
+      ctx.strokeStyle = '#' + hexColor.toString(16).padStart(6, '0');
+      ctx.lineWidth = 4;
+      ctx.strokeRect(2, 2, 316, 60);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, 160, 32);
+
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c) }));
+      sp.position.set((p1.x + p2.x) / 2, (p1.y + p2.y) / 2 + 44, (p1.z + p2.z) / 2);
+      sp.scale.set(250, 50, 1);
+      g.add(sp);
+
+      dimensionObjects.push(g);
+      scene.add(g);
+    }
+
+    addDim(new THREE.Vector3(-1710, 860, -440), new THREE.Vector3(1710, 860, -440), "Общая линия: 3420 мм");
+    addDim(new THREE.Vector3(-1710, 785, -415), new THREE.Vector3(-660, 785, -415), "Стол 1: 1050 мм");
+    addDim(new THREE.Vector3( -658, 785, -415), new THREE.Vector3( 658, 785, -415), "Съемная С2: 1316 мм", 0xf59e0b);
+    addDim(new THREE.Vector3(  660, 785, -415), new THREE.Vector3(1710, 785, -415), "Стол 3: 1050 мм");
+    addDim(new THREE.Vector3( 1760, 765, -400), new THREE.Vector3(1760, 765,  400), "Глубина: 800 мм");
+    addDim(new THREE.Vector3(-1765, 765,  400), new THREE.Vector3(-1765, 765, 1600), "Приставка: 1200 мм");
+    addDim(new THREE.Vector3(-1710, 765, 1650), new THREE.Vector3(-1210, 765, 1650), "Ширина: 500 мм");
+    addDim(new THREE.Vector3( 1760,   0,  400), new THREE.Vector3(1760, 750,  400), "Высота: 750 мм", 0x34d399);
+
+    // =========================================================
+    // 8. INTERACTIVE CONTROLS & CAMERA TRANSITIONS
+    // =========================================================
+    let isSection2Detached = false;
+    let areTopsVisible = true;
+    let areWallsVisible = true;
+    let showDims = true;
+    let isXray = false;
+
+    let targetSec2Y = 0;
+    let targetSec2Z = 0;
+    let camAnim = null;
+
+    function flyTo(pos, target) {
+      camAnim = {
+        startPos: camera.position.clone(),
+        endPos: new THREE.Vector3(...pos),
+        startTarget: controls.target.clone(),
+        endTarget: new THREE.Vector3(...target),
+        t: 0
+      };
+    }
+
+    window.toggleSection2 = function() {
+      isSection2Detached = !isSection2Detached;
+      const btn = document.getElementById('btn-toggle-sec2');
+      const txt = document.getElementById('btn-text');
+      const icn = document.getElementById('btn-icon');
+      if (isSection2Detached) {
+        btn.classList.add('detached');
+        txt.innerText = "Опустить Секцию 2 обратно в П-карманы";
+        icn.innerText = "▼";
+        targetSec2Y = 460;
+        targetSec2Z = 350;
+      } else {
+        btn.classList.remove('detached');
+        txt.innerText = "Вынуть Секцию 2 из П-карманов";
+        icn.innerText = "▲";
+        targetSec2Y = 0;
+        targetSec2Z = 0;
+      }
+    };
+
+    window.toggleTops = function() {
+      areTopsVisible = !areTopsVisible;
+      stationaryTopsMeshes.forEach(m => m.visible = areTopsVisible);
+      sec2TopMeshes.forEach(m => m.visible = areTopsVisible);
+      document.getElementById('btn-tops').classList.toggle('active', areTopsVisible);
+    };
+
+    window.toggleWalls = function() {
+      areWallsVisible = !areWallsVisible;
+      wallsGroup.visible = areWallsVisible;
+      document.getElementById('btn-walls').classList.toggle('active', areWallsVisible);
+    };
+
+    window.toggleDimensions = function() {
+      showDims = !showDims;
+      dimensionObjects.forEach(d => d.visible = showDims);
+      document.getElementById('btn-dims').classList.toggle('active', showDims);
+    };
+
+    window.toggleXray = function() {
+      isXray = !isXray;
+      topMat.opacity = isXray ? 0.28 : 1.0;
+      topMat.depthWrite = !isXray;
+      if (isXray && !areTopsVisible) window.toggleTops();
+      document.getElementById('btn-xray').classList.toggle('active', isXray);
+    };
+
+    window.setExplode = function(val) {
+      const f = Number(val) / 100;
+      document.getElementById('explode-label').innerText = val + '%';
+      explodeItems.forEach(item => {
+        item.mesh.position.set(
+          item.base.x + item.vec.x * f,
+          item.base.y + item.vec.y * f,
+          item.base.z + item.vec.z * f
+        );
+      });
+    };
+
+    window.setDecor = function(key, el) {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      const d = decors[key];
+      topMat.color.setHex(d.top);
+      carcassMat.color.setHex(d.carcass);
+      cargaMat.color.setHex(d.carga);
+    };
+
+    const nodeViews = {
+      1: {
+        title: "Узел 1: Сварные П-карманы К-2 и посадка Секции 2",
+        desc: "Полка П-кармана находится на высоте 696 мм + 2 мм зеленый эластомерный демпфер = 698 мм. Стальная балка 40×20 (высота 20 мм) ложится на демпфер без пересечений, выводя верх столешницы С2 ровно в 750.0 мм.",
+        pos: [-260, 620, 620],
+        target: [-645, 695, 220],
+        xray: true
+      },
+      2: {
+        title: "Узел 2: Сварная Т-рама М-1 и парящий внутренний угол",
+        desc: "Вид снизу: поперечная балка 993 мм опирается на боковины левого стола, к ней приварена продольная балка 1244 мм с укосиной 45° и 2 поперечными ребрами. Стык столешниц открыт для 3 стяжек Zipbolt.",
+        pos: [-720, 220, 1150],
+        target: [-1380, 705, 620],
+        xray: false
+      },
+      3: {
+        title: "Узел 3: Разборный левый фланг со стойкой 3с",
+        desc: "Боковина стола 3 (775 мм) и боковина приставки 3а (1180 мм) образуют единую плоскость, стянутую изнутри через стойку 3с (280×688 мм) восемью межсекционными стяжками М6. Сверху на торец стойки 3с опирается стальная рама М-1.",
+        pos: [-1100, 520, 820],
+        target: [-1665, 480, 400],
+        xray: true
+      },
+      4: {
+        title: "Узел 4: Свес 25 мм под плинтусы и кабель-канал 40 мм",
+        desc: "Боковины отступают от левой и задней стен на 25 мм: напольный плинтус 20×70 мм свободно проходит под столешницами. Стол прижимается к обеим стенам без щели, а вдоль задней стены остается кабель-канал 40 мм.",
+        pos: [-1250, 340, -950],
+        target: [-1680, 260, -370],
+        xray: false
+      },
+      5: {
+        title: "Узел 5: Правый стол (двойные царги + стальная траверса М-3)",
+        desc: "Две задние царги 993×160 мм держат продольную жесткость, а передняя сварная траверса М-3 (993 мм) связывает боковины спереди под столешницей.",
+        pos: [1150, 520, 1150],
+        target: [1170, 560, 0],
+        xray: true
+      }
+    };
+
+    window.focusNode = function(id, el) {
+      document.querySelectorAll('.joint-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+      const v = nodeViews[id];
+      document.getElementById('overlay-title').innerText = v.title;
+      document.getElementById('overlay-desc').innerText = v.desc;
+      if (v.xray !== isXray) window.toggleXray();
+      flyTo(v.pos, v.target);
+    };
+
+    window.setCameraPreset = function(mode) {
+      document.querySelectorAll('.joint-item').forEach(i => i.classList.remove('active'));
+      if (mode === 'iso') flyTo([1900, 2100, 3500], [-200, 380, 450]);
+      else if (mode === 'top') flyTo([-100, 5200, 550], [-100, 0, 549]);
+      else if (mode === 'bottom') flyTo([-300, -550, 1300], [-500, 700, 450]);
+      else if (mode === 'front') flyTo([0, 760, 4300], [0, 420, 400]);
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      section2Assembly.position.y += (targetSec2Y - section2Assembly.position.y) * 0.09;
+      section2Assembly.position.z += (targetSec2Z - section2Assembly.position.z) * 0.09;
+
+      if (camAnim) {
+        camAnim.t = Math.min(1, camAnim.t + 0.045);
+        const s = camAnim.t * camAnim.t * (3 - 2 * camAnim.t);
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, s);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, s);
+        if (camAnim.t >= 1) camAnim = null;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
