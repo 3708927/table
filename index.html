@@ -357,21 +357,21 @@
 
         <div class="joint-item" onclick="focusNode(2, this)">
           <div class="joint-item-header">
-            <span>Узел 2: Сварная Т-рама М-1 и угол без ноги</span>
-            <span style="color:#34d399;">Сталь 40×20</span>
+            <span>Узел 2: Замкнутая сварная рама М-1 (угол без ноги)</span>
+            <span style="color:#34d399;">Совпадение 0.0 мм</span>
           </div>
           <div class="joint-item-desc">
-            Траверса 993 мм опирается на боковины левого стола, консольная балка 1244 мм с укосиной 45° идет до опоры №8. Ниша под 3 стяжки Zipbolt открыта.
+            Траверса 993 мм стоит строго заподлицо с торцом боковины 6-Л, а две продольные балки 1184 мм образуют замкнутый контур заподлицо с опорой №8. Стык стянут 2 стяжками Maxifix Ø35.
           </div>
         </div>
 
         <div class="joint-item" onclick="focusNode(3, this)">
           <div class="joint-item-header">
-            <span>Узел 3: Разборный левый фланг (стойка 3с)</span>
-            <span style="color:#34d399;">8 стяжек М6</span>
+            <span>Узел 3: Разборный левый фланг (шины 4 мм)</span>
+            <span style="color:#34d399;">Стальные шины</span>
           </div>
           <div class="joint-item-desc">
-            Щиты 3 (775 мм) и 3а (1180 мм) стянуты изнутри через накладную стойку 3с (280×688 мм) межсекционными стяжками М6 пласть-к-пласти.
+            Щиты 3 (775 мм) и 3а (1180 мм) сцентрированы на 4 шкантах, сверху связаны левой балкой рамы М-1, а снизу стянуты 2 плоскими стальными шинами 180×40×4 мм на винтах М6.
           </div>
         </div>
 
@@ -434,11 +434,11 @@
             <tr><td>7</td><td>Столешница приставки (32 мм)</td><td>1200 × 500</td><td>1</td></tr>
             <tr><td>3</td><td>Боковина левая стола 1 (16 мм)</td><td>775 × 708</td><td>1</td></tr>
             <tr><td>3а</td><td>Боковина левая приставки (16)</td><td>1180 × 708</td><td>1</td></tr>
-            <tr><td>3с</td><td>Стойка соединительная (16 мм)</td><td>280 × 688</td><td>1</td></tr>
             <tr><td>6, 3б</td><td>Боковины столов (16 мм)</td><td>755 × 708</td><td>3</td></tr>
             <tr><td>8</td><td>Опора передняя приставки (16)</td><td>439 × 708</td><td>1</td></tr>
             <tr><td>4</td><td>Царги задние двойные (16 мм)</td><td>993 × 160</td><td>4</td></tr>
-            <tr class="steel-row"><td>М-1</td><td>Сварная Т-рама стола 1 и крыла</td><td>993 × 1284 (40×20)</td><td>1</td></tr>
+            <tr class="steel-row"><td>М-1</td><td>Сварная рама стола 1 и крыла</td><td>993 × 1224 (40×20)</td><td>1</td></tr>
+            <tr class="steel-row"><td>Ш-1</td><td>Шины стыка левого бока (t=4)</td><td>180 × 40 × 4</td><td>2</td></tr>
             <tr class="steel-row"><td>М-2</td><td>Балки съемного блока С2</td><td>1306 (труба 40×20)</td><td>2</td></tr>
             <tr class="steel-row"><td>М-3</td><td>Траверса передняя стола 3</td><td>993 (труба 40×20)</td><td>1</td></tr>
             <tr class="steel-row"><td>К-2</td><td>Сварные П-карманы ловители</td><td>70 × 74 × 40 (t=4)</td><td>4</td></tr>
@@ -676,15 +676,12 @@
     addBondedTop(660,   1710, -400, 400, scene, false, { x: 80, y: 220, z: -40 });    // Поз. 3т: 1050 × 800
     addBondedTop(-1710, -1210, 400, 1600, scene, false, { x: -80, y: 220, z: 120 });  // Поз. 7: 1200 × 500
 
-    // 3 Zipbolt worktop connectors under seam Z = 400 (X = -1590, -1480, -1370)
-    for (const xZip of [-1590, -1480, -1370]) {
-      const c1 = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 4, 16), metalFastenerMat);
-      c1.position.set(xZip, 718, 362);
-      scene.add(c1);
-      const c2 = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 4, 16), metalFastenerMat);
-      c2.position.set(xZip, 718, 438);
-      scene.add(c2);
-      addAABB(xZip - 4, xZip + 4, 716, 720, 362, 438, metalFastenerMat, scene, 0xffffff, 0.4);
+    // 2 силовые эксцентриковые стяжки Maxifix Ø35 на стыке Z = 400 (чашки со стороны приставки Z = 455)
+    for (const xCam of [-1530, -1390]) {
+      const camCup = new THREE.Mesh(new THREE.CylinderGeometry(17.5, 17.5, 4, 20), metalFastenerMat);
+      camCup.position.set(xCam, 718, 455);
+      scene.add(camCup);
+      addAABB(xCam - 4, xCam + 4, 717, 720, 400, 455, metalFastenerMat, scene, 0xffffff, 0.4);
     }
 
     // =========================================================
@@ -701,13 +698,12 @@
     addLevelingFoot(-1677,  680, { x: -160, y: 0, z: 100 });
     addLevelingFoot(-1677, 1450, { x: -160, y: 0, z: 100 });
 
-    // Поз. 3с: Внутренняя соединительная стойка-пилястра (280 × 688 × 16, Y = 10..698)
-    const joinCol = addAABB(-1669, -1653, 10, 698, 260, 540, joinColMat, scene, 0x38bdf8, 0.7, { x: -60, y: 0, z: 30 });
-    // 8 межсекционных стяжек М6 (4 в щит 3, 4 в щит 3а)
-    for (const zBolt of [310, 365, 435, 490]) {
-      for (const yBolt of [160, 540]) {
-        addBoltDot(-1652, yBolt, zBolt, 'x');
-      }
+    // Ш-1: Две плоские стальные соединительные шины 180 × 40 × 4 мм на стыке левых щитов 3 и 3а (вместо громоздкой доски!)
+    addAABB(-1669, -1665, 430, 470, 310, 490, joinColMat, scene, 0x38bdf8, 0.75, { x: -50, y: 0, z: 20 });
+    addAABB(-1669, -1665, 110, 150, 310, 490, joinColMat, scene, 0x38bdf8, 0.75, { x: -50, y: 0, z: 20 });
+    for (const zBolt of [335, 375, 425, 465]) {
+      addBoltDot(-1664, 450, zBolt, 'x');
+      addBoltDot(-1664, 130, zBolt, 'x');
     }
 
     // Поз. 8: Передняя торцевая опора приставки (439 × 708 × 16, свес 20 мм спереди и 20 мм справа)
@@ -737,46 +733,53 @@
     addAABB(  676, 1669,  70, 230, -360, -344, cargaMat, scene, 0x94a3b8, 0.4, { x: 60, y: 0, z: -120 });
 
     // =========================================================
-    // 3. WELDED STEEL SUBFRAME M-1 (Desk 1 + Extension, tube 40×20×2 flat, Y = 698..718)
+    // 3. WELDED STEEL SUBFRAME M-1 (Concentric Flush Design, tube 40×20×2 flat, Y = 698..718)
+    // All outer faces align 0.0 mm flush with wood panels (Z=380, X=-1669, X=-1230, Z=1564)!
     // =========================================================
     const m1Exp = { x: -40, y: 100, z: 40 };
-    // Поперечная несущая траверса Модуля 1 (L = 993 мм, от X=-1669 до X=-676, опирается слева на стойку 3с!)
-    addAABB(-1669, -676, 698, 718, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
-    // Приварные фланцы траверсы (4 мм сталь)
-    addAABB(-1653, -1649, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
-    addAABB( -680,  -676, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    // 1) Главная поперечная траверса стола 1 (L = 993 мм, X = -1669..-676, Z = 340..380 — заподлицо с боковиной 6-Л!)
+    addAABB(-1669, -676, 698, 718, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
+    addAABB(-1669, -1665, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
+    addAABB( -680,  -676, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
 
-    // Продольная консольная балка приставки (L = 1244 мм, Z = 320..1564, X = -1290..-1250)
-    addAABB(-1290, -1250, 698, 718, 320, 1564, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
-    addAABB(-1290, -1250, 628, 698, 1560, 1564, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    // 2) Левая продольная балка приставки вдоль стенки 3а (L = 1184 мм, X = -1669..-1629, Z = 380..1564)
+    addAABB(-1669, -1629, 698, 718, 380, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
 
-    // Две поперечные связи к левой боковине 3а (L = 379 мм, Z = 780 и Z = 1180)
-    addAABB(-1669, -1290, 698, 718, 760, 800, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
-    addAABB(-1669, -1665, 628, 698, 760, 800, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    // 3) Правая продольная консольная балка приставки ЗАПОДЛИЦО с торцом опоры №8 (L = 1184 мм, X = -1270..-1230, Z = 380..1564)
+    addAABB(-1270, -1230, 698, 718, 380, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
 
-    addAABB(-1669, -1290, 698, 718, 1160, 1200, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
-    addAABB(-1669, -1665, 628, 698, 1160, 1200, steelMat, scene, 0xbae6fd, 0.75, m1Exp);
+    // 4) Передняя замыкающая поперечина вдоль опоры №8 (L = 359 мм, X = -1629..-1270, Z = 1524..1564)
+    addAABB(-1629, -1270, 698, 718, 1524, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
+    addAABB(-1629, -1589, 668, 698, 1560, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
+    addAABB(-1310, -1270, 668, 698, 1560, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
 
-    // Диагональный сварной раскос 45° во внутреннем углу (под столешницей №1, Y = 698..718)
-    const braceLen = 290;
-    const braceGeom = new THREE.BoxGeometry(braceLen, 20, 36);
-    const braceMesh = new THREE.Mesh(braceGeom, steelMat);
-    braceMesh.position.set(-1135, 708, 435);
-    braceMesh.rotation.y = Math.PI / 4;
-    braceMesh.add(new THREE.LineSegments(
-      new THREE.EdgesGeometry(braceGeom),
-      new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.75 })
+    // 5) Средняя поперечная связь внутри рамки (L = 359 мм, X = -1629..-1270, Z = 952..992)
+    addAABB(-1629, -1270, 698, 718, 952, 992, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
+
+    // 6) Внутренняя треугольная стальная косынка 80×80×4 мм строго ВНУТРИ рамки (не выступает наружу!)
+    const gussetShape = new THREE.Shape();
+    gussetShape.moveTo(0, 0);
+    gussetShape.lineTo(-80, 0);
+    gussetShape.lineTo(0, 80);
+    gussetShape.closePath();
+    const gussetGeom = new THREE.ExtrudeGeometry(gussetShape, { depth: 4, bevelEnabled: false });
+    gussetGeom.rotateX(Math.PI / 2);
+    const gussetMesh = new THREE.Mesh(gussetGeom, steelMat);
+    gussetMesh.position.set(-1270, 702, 380);
+    gussetMesh.add(new THREE.LineSegments(
+      new THREE.EdgesGeometry(gussetGeom),
+      new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.8 })
     ));
-    scene.add(braceMesh);
-    explodeItems.push({ mesh: braceMesh, base: { x: -1135, y: 708, z: 435 }, vec: m1Exp });
+    scene.add(gussetMesh);
+    explodeItems.push({ mesh: gussetMesh, base: { x: -1270, y: 702, z: 380 }, vec: m1Exp });
 
     // =========================================================
-    // 4. WELDED FRONT TIE-BEAM M-3 (Desk 3, L = 993 мм, Y = 698..718)
+    // 4. WELDED FRONT TIE-BEAM M-3 (Desk 3, L = 993 мм, Z = 340..380 — заподлицо с боковинами!)
     // =========================================================
     const m3Exp = { x: 40, y: 100, z: 20 };
-    addAABB( 676, 1669, 698, 718, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m3Exp);
-    addAABB( 676,  680, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m3Exp);
-    addAABB(1665, 1669, 628, 698, 280, 320, steelMat, scene, 0xbae6fd, 0.75, m3Exp);
+    addAABB( 676, 1669, 698, 718, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
+    addAABB( 676,  680, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
+    addAABB(1665, 1669, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
 
     // =========================================================
     // 5. REMOVABLE SECTION 2 BEAMS M-2 (Bolted permanently to Top 2!)
@@ -953,17 +956,17 @@
         xray: true
       },
       2: {
-        title: "Узел 2: Сварная Т-рама М-1 и парящий внутренний угол",
-        desc: "Вид снизу: поперечная балка 993 мм опирается на боковины левого стола, к ней приварена продольная балка 1244 мм с укосиной 45° и 2 поперечными ребрами. Стык столешниц открыт для 3 стяжек Zipbolt.",
-        pos: [-720, 220, 1150],
-        target: [-1380, 705, 620],
+        title: "Узел 2: Замкнутая сварная рама М-1 (совпадение всех граней 0.0 мм)",
+        desc: "Вид снизу: траверса 993 мм стоит строго заподлицо с передним краем боковины 6-Л (Z=380), левая и правая балки (1184 мм) образуют замкнутый контур заподлицо с опорой №8 (X=-1230), косынка 80×80 спрятана внутри. Стык стянут 2 стяжками Maxifix Ø35.",
+        pos: [-820, -120, 1050],
+        target: [-1380, 705, 750],
         xray: false
       },
       3: {
-        title: "Узел 3: Разборный левый фланг со стойкой 3с",
-        desc: "Боковина стола 3 (775 мм) и боковина приставки 3а (1180 мм) образуют единую плоскость, стянутую изнутри через стойку 3с (280×688 мм) восемью межсекционными стяжками М6. Сверху на торец стойки 3с опирается стальная рама М-1.",
-        pos: [-1100, 520, 820],
-        target: [-1665, 480, 400],
+        title: "Узел 3: Разборный левый фланг на стальных шинах 4 мм",
+        desc: "Боковина стола 3 (775 мм) и боковина приставки 3а (1180 мм) сцентрированы на 4 шкантах, сверху стянуты левой балкой рамы М-1, а ниже скреплены двумя плоскими стальными шинами 180×40×4 мм без громоздких накладных досок.",
+        pos: [-1100, 420, 760],
+        target: [-1665, 420, 400],
         xray: true
       },
       4: {
