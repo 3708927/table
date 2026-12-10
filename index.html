@@ -326,8 +326,12 @@
           <span id="btn-doors-icon">◫</span>
           <span id="btn-doors-text">Открыть двери правой тумбы (Tip-On)</span>
         </button>
+        <button class="btn-action-primary" id="btn-toggle-lids" style="margin-top: 8px;" onclick="toggleLids()">
+          <span id="btn-lids-icon">⏏</span>
+          <span id="btn-lids-text">Приподнять крышку короба (доступ к электрике)</span>
+        </button>
         <div style="font-size: 0.71rem; color: #94a3b8; margin-top: 7px; line-height: 1.35;">
-          Модульная конструкция из ЛДСП 16 мм: подстолье С2 висит внутри проема 6-У, ребра ЛДСП 80 мм имеют единый отступ 100 мм от краев, слева тумба на 4 ящика Tip-On (+X), справа — тумба с полками.
+          Модульная конструкция из ЛДСП 16 мм: подстолье С2 висит внутри проема 6-У, ребра ЛДСП 80 мм имеют единый отступ 100 мм от краев, сверху по 3 стенам — короб 150 мм со съемной полочкой, розетками и LED.
         </div>
       </div>
 
@@ -340,6 +344,7 @@
           <button class="btn active" id="btn-dims" onclick="toggleDimensions()">Размерные линии</button>
           <button class="btn" id="btn-xray" onclick="toggleXray()">Рентген столешниц</button>
           <button class="btn active" id="btn-fronts" onclick="toggleFronts()">Фасады и ящики</button>
+          <button class="btn active" id="btn-backsplash" onclick="toggleBacksplash()">Короб с полочкой 150 мм</button>
           <button class="btn" id="btn-drilling" onclick="toggleDrilling()">Присадка и крепежи</button>
         </div>
         <div id="drilling-legend" style="display: none; flex-wrap: wrap; gap: 6px 10px; font-size: 0.68rem; color: #cbd5e1; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border);">
@@ -412,6 +417,16 @@
             Сплошная задняя стенка на всю высоту 708 мм, перегородка до самой столешницы, 4 полки с шагом 200 мм и Tip-On снизу столешницы.
           </div>
         </div>
+
+        <div class="joint-item" onclick="focusNode(6, this)">
+          <div class="joint-item-header">
+            <span>Узел 6: П-короб 150 мм (розетки, LED, съемная полка)</span>
+            <span style="color:#fbbf24;">3 стены</span>
+          </div>
+          <div class="joint-item-desc">
+            Короб 70×150 мм по левой, задней и правой стенам со съемной полочкой 90 мм на шкантах. Полость 54 мм под врезные розетки, выключатели света и LED-ленту под козырьком 20 мм.
+          </div>
+        </div>
       </div>
 
       <!-- Camera Views & Decor -->
@@ -435,7 +450,7 @@
       <div class="section-card">
         <div class="section-title">
           <span>Сводная ведомость деталей</span>
-          <span style="color:#38bdf8;">4 листа ЛДСП 16 мм</span>
+          <span style="color:#38bdf8;">5 листов ЛДСП 16 мм</span>
         </div>
         <table class="spec-table">
           <thead>
@@ -464,6 +479,9 @@
             <tr><td>15</td><td>Фасады дверей Tip-On (право, 16)</td><td>644 × 509</td><td>2</td></tr>
             <tr class="rib-row"><td>16–18</td><td>Ребра на излом левого угла (80 мм, 100 мм)</td><td>993 / 932 / 343 × 80</td><td>3</td></tr>
             <tr class="rib-row"><td>19–20</td><td>Подвесное подстолье Секции 2 (80 мм)</td><td>1282 / 568 × 80</td><td>4</td></tr>
+            <tr><td>21</td><td>Стенки П-короба 150 мм (бок / зад)</td><td>1930 / 1316 / 980 / 730 × 134</td><td>5</td></tr>
+            <tr><td>22</td><td>Съемная крышка-полочка короба (90 мм)</td><td>2000 / 1316 / 960 / 800 × 90</td><td>5</td></tr>
+            <tr><td>23</td><td>Торцы (23-Т) и опоры короба (23-В)</td><td>70 / 54 × 134</td><td>12</td></tr>
           </tbody>
         </table>
         <button class="btn" id="btn-export-csv" style="width:100%; margin-top:10px;" onclick="exportSpecCSV()">Скачать ведомость (CSV для Excel)</button>
@@ -596,11 +614,15 @@
     const shelfPinMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, roughness: 0.3, metalness: 0.45 });
     const hingeDrillMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28, metalness: 0.72 });
     const damperStripMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.65, transparent: true, opacity: 0.85 });
+    const ledMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 1.35, roughness: 0.3 });
+    const outletMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45, metalness: 0.15 });
+    const outletFrameMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
 
     // Groups
     const stationaryTopsMeshes = [];
     const sec2TopMeshes = [];
     const frontElements = [];
+    const lidGroups = [];
     const explodeItems = [];
 
     const wallsGroup = new THREE.Group();
@@ -608,6 +630,12 @@
 
     const section2Assembly = new THREE.Group();
     scene.add(section2Assembly);
+
+    const backsplashGroup = new THREE.Group();
+    scene.add(backsplashGroup);
+
+    const sec2BacksplashGroup = new THREE.Group();
+    section2Assembly.add(sec2BacksplashGroup);
 
     const drillingGroup = new THREE.Group();
     drillingGroup.visible = false;
@@ -711,6 +739,10 @@
     // Left wall & baseboard (X = -1710..-1690, Y = 0..70)
     addAABB(-1730, -1710, 0, 1150, -400, 1650, wallMat, wallsGroup, 0x334155, 0.2);
     addAABB(-1710, -1690, 0, 70, -380, 1650, baseboardMat, wallsGroup, 0x94a3b8, 0.5);
+
+    // Right wall & baseboard (X = 1690..1710, Y = 0..70)
+    addAABB(1710, 1730, 0, 1150, -400, 520, wallMat, wallsGroup, 0x334155, 0.2);
+    addAABB(1690, 1710, 0, 70, -380, 520, baseboardMat, wallsGroup, 0x94a3b8, 0.5);
 
     // Monolithic L-shaped 32mm CNC Tabletop (2000 × 1050 mm with smooth R50 inner ergonomic fillet!)
     function addMonolithicLTop(explodeVec) {
@@ -1132,6 +1164,100 @@
     }
 
     // =========================================================
+    // 6B. PERIMETER ELECTRICAL BOX & REMOVABLE MINI-SHELF (Поз. 21–23, Y = 750..900)
+    // Depth = 70 mm (cavity = 54 mm), top lid = 90 mm (20 mm LED overhang)
+    // =========================================================
+    function addOutletUnit(cx, cz, axis) {
+      if (axis === 'z') {
+        addAABB(cx - 85, cx + 85, 775, 859, -330, -326, outletFrameMat, backsplashGroup, 0x64748b, 0.7);
+        addAABB(cx - 72, cx - 18, 792, 842, -326, -323, outletMat, backsplashGroup, 0x94a3b8, 0.6);
+        addAABB(cx + 18, cx + 72, 792, 842, -326, -323, outletMat, backsplashGroup, 0x94a3b8, 0.6);
+      } else {
+        addAABB(-1640, -1636, 775, 859, cz - 85, cz + 85, outletFrameMat, backsplashGroup, 0x64748b, 0.7);
+        addAABB(-1636, -1633, 792, 842, cz - 72, cz - 18, outletMat, backsplashGroup, 0x94a3b8, 0.6);
+        addAABB(-1636, -1633, 792, 842, cz + 18, cz + 72, outletMat, backsplashGroup, 0x94a3b8, 0.6);
+      }
+    }
+
+    // Модуль 1 (левая + задняя): Поз. 21-К, 21-Л, 23-Т #1, 4 × 23-В
+    addAABB(-1656, -1640, 750, 884, -346, 1584, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
+    addAABB(-1640,  -660, 750, 884, -346, -330, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
+    addAABB(-1710, -1640, 750, 884, 1584, 1600, carcassMat, backsplashGroup, 0x38bdf8, 0.55);
+    addAABB( -676,  -660, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
+    addAABB(-1158, -1142, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
+    addAABB(-1710, -1656, 750, 884,  200,  216, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
+    addAABB(-1710, -1656, 750, 884,  900,  916, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
+
+    // Модуль 3 (задняя + правая): Поз. 21-П, 21-Б, 23-Т #2, 3 × 23-В
+    addAABB( 660, 1640, 750, 884, -346, -330, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
+    addAABB(1640, 1656, 750, 884, -346,  384, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
+    addAABB(1640, 1710, 750, 884,  384,  400, carcassMat, backsplashGroup, 0x38bdf8, 0.55);
+    addAABB( 660,  676, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
+    addAABB(1142, 1158, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
+    addAABB(1656, 1710, 750, 884,   12,   28, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
+
+    // Секция 2 (съемный центр): Поз. 21-Ц + 3 × 23-В
+    addAABB(-658,  658, 750, 884, -346, -330, carcassMat, sec2BacksplashGroup, 0xfbbf24, 0.55);
+    addAABB(-658, -642, 750, 884, -400, -346, cargaMat, sec2BacksplashGroup, 0x94a3b8, 0.4);
+    addAABB(  -8,    8, 750, 884, -400, -346, cargaMat, sec2BacksplashGroup, 0x94a3b8, 0.4);
+    addAABB( 642,  658, 750, 884, -400, -346, cargaMat, sec2BacksplashGroup, 0x94a3b8, 0.4);
+
+    // Съемные крышки-полочки Поз. 22 (Y = 884..900, выступ +20 мм под LED)
+    function addBacksplashLid(x1, x2, z1, z2, parent, edgeHex = 0x38bdf8) {
+      const g = new THREE.Group();
+      addAABB(x1, x2, 884, 900, z1, z2, topMat, g, edgeHex, 0.65);
+      parent.add(g);
+      lidGroups.push(g);
+    }
+    addBacksplashLid(-1710, -1620, -400, 1600, backsplashGroup);
+    addBacksplashLid(-1620,  -660, -400, -310, backsplashGroup);
+    addBacksplashLid( -658,   658, -400, -310, sec2BacksplashGroup, 0xfbbf24);
+    addBacksplashLid(  660,  1620, -400, -310, backsplashGroup);
+    addBacksplashLid( 1620,  1710, -400,  400, backsplashGroup);
+
+    // Розетки/выключатели, кабель-заглушки Ø60 и LED-лента под козырьком
+    addOutletUnit(-1265, 0, 'z');
+    addOutletUnit(1265, 0, 'z');
+    addOutletUnit(0, 625, 'x');
+    for (const gx of [-1050, 1050]) {
+      addCylAxis(gx, 751.5, -275, 30, 3, 'y', outletMat, backsplashGroup);
+    }
+    addAABB(-1638, -1632, 880, 884, -326, 1590, ledMat, backsplashGroup, 0xfef08a, 0.5);
+    addAABB(-1632,  -662, 880, 884, -328, -322, ledMat, backsplashGroup, 0xfef08a, 0.5);
+    addAABB( -656,   656, 880, 884, -328, -322, ledMat, sec2BacksplashGroup, 0xfef08a, 0.5);
+    addAABB(  662,  1632, 880, 884, -328, -322, ledMat, backsplashGroup, 0xfef08a, 0.5);
+    addAABB( 1632,  1638, 880, 884, -326,  390, ledMat, backsplashGroup, 0xfef08a, 0.5);
+
+    // Присадка короба (18 уголков 30×30 внутри полости 54 мм + 16 шкантов крышки 22)
+    function addBoxBracket(bx, bz, axis, dir, parent = drillingGroup) {
+      const w = 24, arm = 30, t = 3.2;
+      if (axis === 'x') {
+        const vx1 = dir > 0 ? bx : bx - t, vx2 = dir > 0 ? bx + t : bx;
+        const hx1 = dir > 0 ? bx : bx - arm, hx2 = dir > 0 ? bx + arm : bx;
+        addAABB(vx1, vx2, 750, 780, bz - w / 2, bz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.7);
+        addAABB(hx1, hx2, 750, 753.2, bz - w / 2, bz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.7);
+      } else {
+        const vz1 = dir > 0 ? bz : bz - t, vz2 = dir > 0 ? bz + t : bz;
+        const hz1 = dir > 0 ? bz : bz - arm, hz2 = dir > 0 ? bz + arm : bz;
+        addAABB(bx - w / 2, bx + w / 2, 750, 780, vz1, vz2, bracketDrillMat, parent, 0xfef08a, 0.7);
+        addAABB(bx - w / 2, bx + w / 2, 750, 753.2, hz1, hz2, bracketDrillMat, parent, 0xfef08a, 0.7);
+      }
+    }
+    for (const zb of [0, 420, 820, 1280]) addBoxBracket(-1656, zb, 'x', -1);
+    for (const xb of [-1480, -1080, -760]) addBoxBracket(xb, -346, 'z', -1);
+    for (const xb of [-540, 0, 540]) addBoxBracket(xb, -346, 'z', -1, sec2DrillingGroup);
+    for (const xb of [760, 1080, 1480]) addBoxBracket(xb, -346, 'z', -1);
+    for (const zb of [-140, 220]) addBoxBracket(1656, zb, 'x', -1);
+    addBoxBracket(-1656, 1584, 'z', -1);
+    addBoxBracket( 1656,  384, 'z', -1);
+    addBoxBracket(-1656, -346, 'z', -1);
+    for (const zd of [-250, 250, 800, 1450]) addDowel(-1648, 884, zd, 'y');
+    for (const xd of [-1500, -1150, -800]) addDowel(xd, 884, -338, 'y');
+    for (const xd of [-480, 0, 480]) addDowel(xd, 884, -338, 'y', sec2DrillingGroup);
+    for (const xd of [800, 1150, 1500]) addDowel(xd, 884, -338, 'y');
+    for (const zd of [-220, 40, 280]) addDowel(1648, 884, zd, 'y');
+
+    // =========================================================
     // 7. DIMENSION ANNOTATIONS
     // =========================================================
     function addDim(p1, p2, label, hexColor = 0x38bdf8) {
@@ -1168,10 +1294,10 @@
       scene.add(g);
     }
 
-    addDim(new THREE.Vector3(-1710, 860, -440), new THREE.Vector3(1710, 860, -440), "Общая линия: 3420 мм");
-    addDim(new THREE.Vector3(-1710, 785, -415), new THREE.Vector3(-660, 785, -415), "Стол 1: 1050 мм");
-    addDim(new THREE.Vector3( -658, 785, -415), new THREE.Vector3( 658, 785, -415), "Съемная С2: 1316 мм", 0xf59e0b);
-    addDim(new THREE.Vector3(  660, 785, -415), new THREE.Vector3(1710, 785, -415), "Стол 3: 1050 мм");
+    addDim(new THREE.Vector3(-1710, 975, -440), new THREE.Vector3(1710, 975, -440), "Общая линия: 3420 мм");
+    addDim(new THREE.Vector3(-1710, 925, -415), new THREE.Vector3(-660, 925, -415), "Стол 1: 1050 мм");
+    addDim(new THREE.Vector3( -658, 925, -415), new THREE.Vector3( 658, 925, -415), "Съемная С2: 1316 мм", 0xf59e0b);
+    addDim(new THREE.Vector3(  660, 925, -415), new THREE.Vector3(1710, 925, -415), "Стол 3: 1050 мм");
     addDim(new THREE.Vector3( 1760, 765, -400), new THREE.Vector3(1760, 765,  400), "Глубина: 800 мм");
     addDim(new THREE.Vector3(-1765, 765,  400), new THREE.Vector3(-1765, 765, 1600), "Приставка: 1200 мм");
     addDim(new THREE.Vector3(-1710, 765, 1650), new THREE.Vector3(-1210, 765, 1650), "Ширина: 500 мм");
@@ -1188,11 +1314,14 @@
     let showDims = true;
     let isXray = false;
     let areFrontsVisible = true;
+    let isBacksplashVisible = true;
+    let areLidsOpen = false;
     let showDrilling = false;
 
     let targetSec2Y = 0;
     let targetSec2Z = 0;
     let targetDoorAngle = 0;
+    let targetLidY = 0;
     let camAnim = null;
 
     function flyTo(pos, target) {
@@ -1292,6 +1421,32 @@
       document.getElementById('btn-fronts').classList.toggle('active', areFrontsVisible);
     };
 
+    window.toggleBacksplash = function() {
+      isBacksplashVisible = !isBacksplashVisible;
+      backsplashGroup.visible = isBacksplashVisible;
+      sec2BacksplashGroup.visible = isBacksplashVisible;
+      document.getElementById('btn-backsplash').classList.toggle('active', isBacksplashVisible);
+    };
+
+    window.toggleLids = function() {
+      areLidsOpen = !areLidsOpen;
+      const btn = document.getElementById('btn-toggle-lids');
+      const txt = document.getElementById('btn-lids-text');
+      const icn = document.getElementById('btn-lids-icon');
+      if (areLidsOpen) {
+        if (!isBacksplashVisible) window.toggleBacksplash();
+        btn.classList.add('detached');
+        txt.innerText = "Опустить крышку короба на место";
+        icn.innerText = "⏷";
+        targetLidY = 120;
+      } else {
+        btn.classList.remove('detached');
+        txt.innerText = "Приподнять крышку короба (доступ к электрике)";
+        icn.innerText = "⏏";
+        targetLidY = 0;
+      }
+    };
+
     window.toggleDrilling = function() {
       showDrilling = !showDrilling;
       drillingGroup.visible = showDrilling;
@@ -1365,6 +1520,14 @@
         target: [1172, 390, 40],
         xray: true,
         openDoors: true
+      },
+      6: {
+        title: "Узел 6: П-короб 150 мм (розетки, LED, съемная полочка)",
+        desc: "Короб глубиной 70 мм по левой, задней и правой стенам (внутри 54 мм под врезные розетки и выключатели). Съемная крышка 90 мм на шкантах с козырьком 20 мм под LED-подсветку.",
+        pos: [-820, 1180, 420],
+        target: [-1480, 820, -180],
+        xray: false,
+        openLids: true
       }
     };
 
@@ -1377,6 +1540,7 @@
       if (v.xray !== isXray) window.toggleXray();
       if (v.openDoors && !areDoorsOpen) window.toggleDoors();
       if (v.openDrawers && !areDrawersOpen) window.toggleDrawers();
+      if (v.openLids && !areLidsOpen) window.toggleLids();
       flyTo(v.pos, v.target);
     };
 
@@ -1418,7 +1582,17 @@
         ['Ребра ЛДСП 16мм', '17', 'Продольное ребро крыла Модуля 1 (отступ 100 мм)', '932 x 80 x 16', '932 x 79', '1 шт.', 'Низ 932 — ПВХ 1мм (X=-1326..-1310)'],
         ['Ребра ЛДСП 16мм', '18', 'Поперечная перемычка крыла (стоя)', '343 x 80 x 16', '343 x 79', '1 шт.', 'Низ 343 — ПВХ 1мм (Z=+758..+774)'],
         ['Ребра ЛДСП 16мм', '19', 'Продольные ребра подвесного подстолья С2 (100 мм)', '1282 x 80 x 16', '1282 x 79', '2 шт.', 'Низ 1282 — ПВХ 1мм; висят внутри проема 6-У'],
-        ['Ребра ЛДСП 16мм', '20', 'Торцевые ребра подвесного подстолья С2', '568 x 80 x 16', '568 x 79', '2 шт.', 'Низ 568 — ПВХ 1мм; 4 барашка М6x30 в футорки 6-У']
+        ['Ребра ЛДСП 16мм', '20', 'Торцевые ребра подвесного подстолья С2', '568 x 80 x 16', '568 x 79', '2 шт.', 'Низ 568 — ПВХ 1мм; 4 барашка М6x30 в футорки 6-У'],
+        ['Короб с полочкой 150мм', '21-К', 'Лицевая стенка короба левая (Z=-346..+1584)', '1930 x 134 x 16', '1930 x 133', '1 шт.', 'Верх 1930 — ПВХ 1мм; врезка розеток/выключателей Ø68'],
+        ['Короб с полочкой 150мм', '21-Л, 21-П', 'Лицевые стенки короба задние (М1 и М3)', '980 x 134 x 16', '979 x 133', '2 шт.', 'Верх и стык — ПВХ 1мм; врезка розеток/выключателей Ø68'],
+        ['Короб с полочкой 150мм', '21-Ц', 'Лицевая стенка короба центр (Съемная С2)', '1316 x 134 x 16', '1314 x 133', '1 шт.', 'Верх и оба стыка — ПВХ 1мм; без электрики'],
+        ['Короб с полочкой 150мм', '21-Б', 'Лицевая стенка короба правая (Z=-346..+384)', '730 x 134 x 16', '730 x 133', '1 шт.', 'Верх 730 — ПВХ 1мм'],
+        ['Короб с полочкой 150мм', '22-К', 'Крышка-полочка съемная левая', '2000 x 90 x 16', '1997 x 87', '1 шт.', 'Перед и оба торца — ПВХ 2мм; съемная на шкантах 8x30'],
+        ['Короб с полочкой 150мм', '22-Л, 22-П', 'Крышки-полочки съемные задние (М1 и М3)', '960 x 90 x 16', '959 x 87', '2 шт.', 'Перед 960 — ПВХ 2мм; стык С2 — ПВХ 1мм'],
+        ['Короб с полочкой 150мм', '22-Ц', 'Крышка-полочка съемная центр (С2)', '1316 x 90 x 16', '1314 x 87', '1 шт.', 'Перед 1316 — ПВХ 2мм; оба торца — ПВХ 1мм'],
+        ['Короб с полочкой 150мм', '22-Б', 'Крышка-полочка съемная правая', '800 x 90 x 16', '797 x 87', '1 шт.', 'Перед 800 и торец 90 — ПВХ 2мм'],
+        ['Короб с полочкой 150мм', '23-Т', 'Видовые торцы короба (левое крыло и право)', '70 x 134 x 16', '67 x 133', '2 шт.', 'Лицевой торец 134 — ПВХ 2мм; верх 70 — ПВХ 1мм'],
+        ['Короб с полочкой 150мм', '23-В', 'Внутренние опоры-заглушки полости короба', '54 x 134 x 16', '54 x 133', '10 шт.', 'Верх/перед 54 — ПВХ 1мм; вырезы под пропуск кабеля']
       ];
       const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -1443,6 +1617,9 @@
 
       section2Assembly.position.y += (targetSec2Y - section2Assembly.position.y) * 0.09;
       section2Assembly.position.z += (targetSec2Z - section2Assembly.position.z) * 0.09;
+      for (const lg of lidGroups) {
+        lg.position.y += (targetLidY - lg.position.y) * 0.1;
+      }
       leftDoorPivot.rotation.y += (-targetDoorAngle - leftDoorPivot.rotation.y) * 0.1;
       rightDoorPivot.rotation.y += (targetDoorAngle - rightDoorPivot.rotation.y) * 0.1;
       for (const d of leftDrawerGroups) {
