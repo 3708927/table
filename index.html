@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Конструкторская 3D-модель стола (3420 × 2000 × 750 мм)</title>
+  <title>Конструкторская 3D-модель стола — Вариант Б с тумбой (3420 × 2000 × 750 мм)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -284,10 +284,10 @@
     <canvas id="canvas3d"></canvas>
     <div class="viewport-overlay">
       <div style="font-weight: 700; color: #fff; font-size: 0.92rem;" id="overlay-title">
-        Инженерная 3D-модель: 3420 × 2000 × 750 мм (0 коллизий)
+        Инженерная 3D-модель (Вариант Б): 3420 × 2000 × 750 мм (0 коллизий)
       </div>
       <div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4;" id="overlay-desc">
-        Цельная Г-столешница 2000×1050×32 мм (ЧПУ, внутренний радиус R50 мм), цельная левая боковина 1955×708 мм, сварная рама М-1 и съемный блок С2 на 4 П-карманах К-2.
+        Цельная Г-столешница R50, съемный блок С2 на П-карманах К-2 и правая тумба хранения (2 двери Tip-On, центральная перегородка, 4 полки, тех-ниша 180 мм сзади).
       </div>
       <div class="legend-row">
         <span><i class="dot" style="background:#0284c7;"></i>Сварная сталь 40×20</span>
@@ -302,7 +302,7 @@
 
   <div id="sidebar">
     <div class="sidebar-header">
-      <h1>Проект составного стола (CAD)</h1>
+      <h1>Проект стола — Вариант Б</h1>
       <span class="badge-verified">ПРОВЕРЕНО: 0 КОЛЛИЗИЙ</span>
     </div>
 
@@ -311,15 +311,19 @@
       <!-- Removable Section 2 Action -->
       <div class="section-card" style="border-color: #2563eb;">
         <div class="section-title">
-          <span>Съемный блок Секции 2 (1316 × 800)</span>
-          <span style="color: #38bdf8;">Единый модуль</span>
+          <span>Интерактивные модули стола</span>
+          <span style="color: #38bdf8;">С2 + Тумба</span>
         </div>
         <button class="btn-action-primary" id="btn-toggle-sec2" onclick="toggleSection2()">
           <span id="btn-icon">▲</span>
           <span id="btn-text">Вынуть Секцию 2 из П-карманов</span>
         </button>
+        <button class="btn-action-primary" id="btn-toggle-doors" style="margin-top: 8px;" onclick="toggleDoors()">
+          <span id="btn-doors-icon">◫</span>
+          <span id="btn-doors-text">Открыть двери тумбы (Tip-On)</span>
+        </button>
         <div style="font-size: 0.71rem; color: #94a3b8; margin-top: 7px; line-height: 1.35;">
-          Столешница №2 жестко скреплена с 2 трубами 40×20 (L=1306 мм) и вкладывается сверху в 4 стальных П-кармана К-2 (с демпферами 2 мм и барашками М6 снизу). Уровень всех столов — ровно 750.0 мм.
+          Секция 2 (1316×800) вкладывается в 4 П-кармана К-2 в уровень 750.0 мм. Правый модуль — тумба с 2 распашными дверями без ручек (Tip-On), перегородкой и 4 полками.
         </div>
       </div>
 
@@ -387,11 +391,11 @@
 
         <div class="joint-item" onclick="focusNode(5, this)">
           <div class="joint-item-header">
-            <span>Узел 5: Правый стол (двойные царги + траверса М-3)</span>
-            <span style="color:#34d399;">Жесткий контур</span>
+            <span>Узел 5: Правая тумба (двери Tip-On, 4 полки, тех-ниша)</span>
+            <span style="color:#34d399;">Вариант Б</span>
           </div>
           <div class="joint-item-desc">
-            Две задние царги 993×160 мм + передняя стальная траверса М-3 (993 мм, фланцы 40×70 мм) исключают диагональное скручивание боковин.
+            Короб с центральной перегородкой (2×488.5 мм), 4 полками, утопленным цоколем 60 мм и тех-нишей 180 мм сзади (обходит задний К-2). Траверса М-3 не нужна.
           </div>
         </div>
       </div>
@@ -417,7 +421,7 @@
       <div class="section-card">
         <div class="section-title">
           <span>Сводная ведомость деталей</span>
-          <span style="color:#38bdf8;">3 листа ЛДСП 16 мм</span>
+          <span style="color:#38bdf8;">4 листа ЛДСП 16 мм</span>
         </div>
         <table class="spec-table">
           <thead>
@@ -436,9 +440,15 @@
             <tr><td>6, 3б</td><td>Боковины столов (16 мм)</td><td>755 × 708</td><td>3</td></tr>
             <tr><td>8</td><td>Опора передняя крыла (16 мм)</td><td>439 × 708</td><td>1</td></tr>
             <tr><td>4</td><td>Царги задние двойные (16 мм)</td><td>993 × 160</td><td>4</td></tr>
+            <tr><td>9</td><td>Задняя стенка тумбы (16 мм)</td><td>993 × 632</td><td>1</td></tr>
+            <tr><td>10</td><td>Дно тумбы вкладное (16 мм)</td><td>993 × 560</td><td>1</td></tr>
+            <tr><td>11</td><td>Цоколь утопленный (16 мм)</td><td>993 × 60</td><td>2</td></tr>
+            <tr><td>12</td><td>Верхние стяжки тумбы (16 мм)</td><td>993 × 100</td><td>2</td></tr>
+            <tr><td>13</td><td>Перегородка центральная (16 мм)</td><td>544 × 616</td><td>1</td></tr>
+            <tr><td>14</td><td>Полки съемные тумбы (16 мм)</td><td>530 × 487</td><td>4</td></tr>
+            <tr><td>15</td><td>Фасады дверей Tip-On (16 мм)</td><td>644 × 509</td><td>2</td></tr>
             <tr class="steel-row"><td>М-1</td><td>Сварная рама левого Г-стола</td><td>993 × 1224 (40×20)</td><td>1</td></tr>
             <tr class="steel-row"><td>М-2</td><td>Балки съемного блока С2</td><td>1306 (труба 40×20)</td><td>2</td></tr>
-            <tr class="steel-row"><td>М-3</td><td>Траверса передняя стола 3</td><td>993 (труба 40×20)</td><td>1</td></tr>
             <tr class="steel-row"><td>К-2</td><td>Сварные П-карманы ловители</td><td>70 × 74 × 40 (просвет 44, t=4)</td><td>4</td></tr>
           </tbody>
         </table>
@@ -502,10 +512,10 @@
 
     // Materials
     const decors = {
-      graphite:       { top: 0x2f333d, carcass: 0x1d2028, carga: 0x242832 },
-      craft_graphite: { top: 0xc29565, carcass: 0x1d2028, carga: 0x232730 },
-      oak:            { top: 0xbc946a, carcass: 0x9e7852, carga: 0x8f6b47 },
-      white:          { top: 0xf1f5f9, carcass: 0x20242e, carga: 0x262b36 }
+      graphite:       { top: 0x2f333d, carcass: 0x1d2028, carga: 0x242832, door: 0x353a46 },
+      craft_graphite: { top: 0xc29565, carcass: 0x1d2028, carga: 0x232730, door: 0xc29565 },
+      oak:            { top: 0xbc946a, carcass: 0x9e7852, carga: 0x8f6b47, door: 0xb58d64 },
+      white:          { top: 0xf1f5f9, carcass: 0x20242e, carga: 0x262b36, door: 0xe2e8f0 }
     };
 
     const topMat = new THREE.MeshStandardMaterial({
@@ -524,6 +534,11 @@
       color: decors.graphite.carga,
       roughness: 0.55,
       metalness: 0.04
+    });
+    const doorMat = new THREE.MeshStandardMaterial({
+      color: decors.graphite.door,
+      roughness: 0.4,
+      metalness: 0.05
     });
     const joinColMat = new THREE.MeshStandardMaterial({
       color: 0x334155,
@@ -800,13 +815,45 @@
     explodeItems.push({ mesh: gussetMesh, base: { x: -1270, y: 702, z: 380 }, vec: m1Exp });
 
     // =========================================================
-    // 4. WELDED FRONT TIE-BEAM M-3 (Desk 3, L = 993 мм, Z = 340..380 — заподлицо с боковинами!)
-    // Flanges: 40 × 70 × 4 мм (Y = 628..698)
+    // 4. MODULE 3 STORAGE CABINET (Variant B: 2 Tip-On doors, divider, 4 shelves, 180mm rear bay)
+    // Replaces steel beam M-3! Clears rear K-2 pocket (Z = -255..-185) at Z = -180..-164.
     // =========================================================
-    const m3Exp = { x: 40, y: 100, z: 20 };
-    addAABB( 676, 1669, 698, 718, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
-    addAABB( 676,  680, 628, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
-    addAABB(1665, 1669, 628, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
+    const cabExp = { x: 40, y: 0, z: 40 };
+    // Поз. 9: Задняя стенка тумбы (993 × 632 × 16, Z = -180..-164, Y = 86..718)
+    addAABB(676, 1669, 86, 718, -180, -164, carcassMat, scene, 0x94a3b8, 0.4, { x: 40, y: 0, z: -60 });
+    // Поз. 10: Дно тумбы вкладное (993 × 560 × 16, Z = -180..+380, Y = 70..86)
+    addAABB(676, 1669, 70, 86, -180, 380, carcassMat, scene, 0x94a3b8, 0.4, { x: 40, y: -40, z: 20 });
+    // Поз. 11: Утопленные цоколи передний и задний (993 × 60 × 16, Y = 10..70) + 2 опоры М8 по центру
+    addAABB(676, 1669, 10, 70,  324,  340, cargaMat, scene, 0x94a3b8, 0.4, { x: 40, y: -80, z: 40 });
+    addAABB(676, 1669, 10, 70, -180, -164, cargaMat, scene, 0x94a3b8, 0.4, { x: 40, y: -80, z: -40 });
+    addLevelingFoot(1172.5,  332, { x: 40, y: -80, z: 40 });
+    addLevelingFoot(1172.5, -172, { x: 40, y: -80, z: -40 });
+    // Поз. 12: Верхние стяжки под столешницу и Tip-On (993 × 100 × 16, Y = 702..718)
+    addAABB(676, 1669, 702, 718,  280, 380, cargaMat, scene, 0x94a3b8, 0.4, { x: 40, y: 60, z: 40 });
+    addAABB(676, 1669, 702, 718, -164, -64, cargaMat, scene, 0x94a3b8, 0.4, { x: 40, y: 60, z: -20 });
+    // Поз. 13: Центральная вертикальная перегородка (544 × 616 × 16, X = 1164.5..1180.5, Y = 86..702)
+    addAABB(1164.5, 1180.5, 86, 702, -164, 380, carcassMat, scene, 0x94a3b8, 0.4, cabExp);
+    // Поз. 14: 4 съемные полки (530 × 487 × 16, по 2 в левом и правом отсеках)
+    for (const yShelf of [281, 492]) {
+      addAABB( 676.75, 1163.75, yShelf, yShelf + 16, -164, 366, cargaMat, scene, 0x94a3b8, 0.4, { x: 10, y: 0, z: 80 });
+      addAABB(1181.25, 1668.25, yShelf, yShelf + 16, -164, 366, cargaMat, scene, 0x94a3b8, 0.4, { x: 70, y: 0, z: 80 });
+    }
+    // 2 толкателя Tip-On под передней стяжкой Поз. 12
+    addAABB(1144, 1160, 686, 702, 340, 380, pocketMat, scene, 0xfef08a, 0.8, { x: 40, y: 60, z: 40 });
+    addAABB(1185, 1201, 686, 702, 340, 380, pocketMat, scene, 0xfef08a, 0.8, { x: 40, y: 60, z: 40 });
+
+    // Поз. 15: Две распашные накладные двери Tip-On (644 × 509 × 16, Z = 382.5..398.5)
+    const leftDoorPivot = new THREE.Group();
+    leftDoorPivot.position.set(662, 0, 390.5);
+    scene.add(leftDoorPivot);
+    addAABB(0, 509, 70, 714, -8, 8, doorMat, leftDoorPivot, 0x38bdf8, 0.45);
+    explodeItems.push({ mesh: leftDoorPivot, base: { x: 662, y: 0, z: 390.5 }, vec: { x: 0, y: 0, z: 180 } });
+
+    const rightDoorPivot = new THREE.Group();
+    rightDoorPivot.position.set(1683, 0, 390.5);
+    scene.add(rightDoorPivot);
+    addAABB(-509, 0, 70, 714, -8, 8, doorMat, rightDoorPivot, 0x38bdf8, 0.45);
+    explodeItems.push({ mesh: rightDoorPivot, base: { x: 1683, y: 0, z: 390.5 }, vec: { x: 80, y: 0, z: 180 } });
 
     // =========================================================
     // 5. REMOVABLE SECTION 2 BEAMS M-2 (Bolted permanently to Top 2!)
@@ -887,6 +934,7 @@
     // 8. INTERACTIVE CONTROLS & CAMERA TRANSITIONS
     // =========================================================
     let isSection2Detached = false;
+    let areDoorsOpen = false;
     let areTopsVisible = true;
     let areWallsVisible = true;
     let showDims = true;
@@ -894,6 +942,7 @@
 
     let targetSec2Y = 0;
     let targetSec2Z = 0;
+    let targetDoorAngle = 0;
     let camAnim = null;
 
     function flyTo(pos, target) {
@@ -923,6 +972,24 @@
         icn.innerText = "▲";
         targetSec2Y = 0;
         targetSec2Z = 0;
+      }
+    };
+
+    window.toggleDoors = function() {
+      areDoorsOpen = !areDoorsOpen;
+      const btn = document.getElementById('btn-toggle-doors');
+      const txt = document.getElementById('btn-doors-text');
+      const icn = document.getElementById('btn-doors-icon');
+      if (areDoorsOpen) {
+        btn.classList.add('detached');
+        txt.innerText = "Закрыть двери тумбы";
+        icn.innerText = "◧";
+        targetDoorAngle = Math.PI * 100 / 180;
+      } else {
+        btn.classList.remove('detached');
+        txt.innerText = "Открыть двери тумбы (Tip-On)";
+        icn.innerText = "◫";
+        targetDoorAngle = 0;
       }
     };
 
@@ -972,6 +1039,7 @@
       topMat.color.setHex(d.top);
       carcassMat.color.setHex(d.carcass);
       cargaMat.color.setHex(d.carga);
+      doorMat.color.setHex(d.door);
     };
 
     const DEFAULT_OVERLAY_TITLE = document.getElementById('overlay-title').innerText;
@@ -1007,11 +1075,12 @@
         xray: false
       },
       5: {
-        title: "Узел 5: Правый стол (двойные царги + стальная траверса М-3)",
-        desc: "Две задние царги 993×160 мм держат продольную жесткость, а передняя сварная траверса М-3 (993 мм, фланцы 40×70 мм по 2 болта М6) связывает боковины спереди под столешницей.",
-        pos: [1150, 520, 1150],
-        target: [1170, 560, 0],
-        xray: true
+        title: "Узел 5: Правая тумба хранения (двери Tip-On, 4 полки, тех-ниша 180 мм)",
+        desc: "Центральная перегородка делит тумбу на 2 отсека по 488.5 мм под 4 съемные полки. Задняя стенка утоплена на Z=-180..-164 (обходится крепеж К-2 и создается ниша под кабели/БП). Траверса М-3 исключена.",
+        pos: [1220, 620, 1480],
+        target: [1172, 390, 180],
+        xray: true,
+        openDoors: true
       }
     };
 
@@ -1022,6 +1091,7 @@
       document.getElementById('overlay-title').innerText = v.title;
       document.getElementById('overlay-desc').innerText = v.desc;
       if (v.xray !== isXray) window.toggleXray();
+      if (v.openDoors && !areDoorsOpen) window.toggleDoors();
       flyTo(v.pos, v.target);
     };
 
@@ -1045,9 +1115,15 @@
         ['ЛДСП 16мм', '6-Л, 6-П, 3б', 'Боковины внутренние и правая', '755 x 708 x 16', '752 x 707', '3 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 755 — ПВХ 1мм'],
         ['ЛДСП 16мм', '8', 'Опора передняя вкладная крыла', '439 x 708 x 16', '437 x 707', '1 шт.', 'Правый 708 — ПВХ 2мм; низ 439 — ПВХ 1мм'],
         ['ЛДСП 16мм', '4', 'Царги задние двойные (верх + низ)', '993 x 160 x 16', '993 x 158', '4 шт.', 'Две длинные стороны 993 — ПВХ 1мм; торцы 160 без кромки'],
+        ['ЛДСП 16мм (Тумба)', '9', 'Задняя стенка тумбы (утоплена на 180 мм)', '993 x 632 x 16', '993 x 632', '1 шт.', 'Без кромки; стоит на Z=-180..-164 (обходит винты заднего К-2)'],
+        ['ЛДСП 16мм (Тумба)', '10', 'Дно тумбы вкладное (Y=70..86)', '993 x 560 x 16', '993 x 557', '1 шт.', 'Перед 993 — ПВХ 2мм; зад 993 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Тумба)', '11', 'Цоколь утопленный (перед + зад)', '993 x 60 x 16', '993 x 59', '2 шт.', 'Низ 993 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Тумба)', '12', 'Верхние стяжки под столешницу и Tip-On', '993 x 100 x 16', '993 x 98', '2 шт.', 'Обе длинные стороны 993 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Тумба)', '13', 'Центральная вертикальная перегородка', '544 x 616 x 16', '542 x 616', '1 шт.', 'Перед 616 — ПВХ 2мм; делит тумбу на 2 отсека по 488.5 мм'],
+        ['ЛДСП 16мм (Тумба)', '14', 'Полки съемные тумбы', '530 x 487 x 16', '527 x 485', '4 шт.', 'Перед 487 — ПВХ 2мм; 3 остальные стороны — ПВХ 1мм'],
+        ['ЛДСП 16мм (Тумба)', '15', 'Фасады распашных дверей Tip-On', '644 x 509 x 16', '640 x 505', '2 шт.', 'ПВХ 2мм по 4 сторонам; петли без пружины 110 град + Tip-On'],
         ['Металлокаркас', 'М-1', 'Замкнутая сварная рама левого Г-стола', '993 x 1224 (высота 20)', 'Труба 40x20x2: 993 + 2x1184 + 2x359', '1 шт.', 'Косынка 80x80x4 внутри; 4 уха 40x30x4; отв. d13/d5 и сбоку d13/d6.5'],
         ['Металлокаркас', 'М-2', 'Балки съемного блока Секции 2', '1306 x 40 x 20', 'Труба 40x20x2: 1306 мм', '2 шт.', '5 пар отв. d13/d6.5; 2 резьбовые бонки М6 в 15 мм от торцов; заглушки 40x20'],
-        ['Металлокаркас', 'М-3', 'Передняя сварная траверса Модуля 3', '993 x 40 x 20 (фланцы 40x70)', 'Труба 40x20x2: 993 мм', '1 шт.', 'Фланцы 40x70x4 по 2 отв. d6.5; 4 пары отв. d13/d5'],
         ['Металлокаркас', 'К-2', 'Сварные П-карманы ловители', '70 x 74 x 40 (просвет 44, t=4)', 'Спинка 70x74x4; полка 52x36x4; щечки 36x16x4', '4 шт.', 'Отв. d7 под барашек М6 по центру полки; заходная фаска 3x45; демпфер 2мм']
       ];
       const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
@@ -1055,7 +1131,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'table_specification.csv';
+      a.download = 'table_specification_variant_b.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1073,6 +1149,8 @@
 
       section2Assembly.position.y += (targetSec2Y - section2Assembly.position.y) * 0.09;
       section2Assembly.position.z += (targetSec2Z - section2Assembly.position.z) * 0.09;
+      leftDoorPivot.rotation.y += (-targetDoorAngle - leftDoorPivot.rotation.y) * 0.1;
+      rightDoorPivot.rotation.y += (targetDoorAngle - rightDoorPivot.rotation.y) * 0.1;
 
       if (camAnim) {
         camAnim.t = Math.min(1, camAnim.t + 0.045);
