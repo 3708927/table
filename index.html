@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Конструкторская 3D-модель стола — Вариант Б с тумбой (3420 × 2000 × 750 мм)</title>
+  <title>Конструкторская 3D-модель стола — Вариант В (3420 × 2000 × 750 мм)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -284,14 +284,14 @@
     <canvas id="canvas3d"></canvas>
     <div class="viewport-overlay">
       <div style="font-weight: 700; color: #fff; font-size: 0.92rem;" id="overlay-title">
-        Инженерная 3D-модель (Вариант Б): 3420 × 2000 × 750 мм (0 коллизий)
+        Инженерная 3D-модель (Вариант В): 3420 × 2000 × 750 мм (0 коллизий)
       </div>
       <div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4;" id="overlay-desc">
-        Цельная Г-столешница R50, съемный блок С2 на П-карманах К-2 и правая тумба на всю глубину (сплошная спинка ЛДСП 16 мм на линии кабель-канала 40 мм, 2 двери Tip-On, 4 полки).
+        Цельная Г-столешница R50, съемный блок С2 с замкнутой рамой М-2 на двойных боковинах со ступенькой 16 мм (6-У) и правая тумба хранения (сплошная спинка 708 мм, 2 двери Tip-On, 4 полки).
       </div>
       <div class="legend-row">
         <span><i class="dot" style="background:#0284c7;"></i>Сварная сталь 40×20</span>
-        <span><i class="dot" style="background:#f59e0b;"></i>П-карманы / Крепеж</span>
+        <span><i class="dot" style="background:#f59e0b;"></i>Уши М-2 / Tip-On</span>
         <span><i class="dot" style="background:#475569;"></i>Стены и плинтус 20×70</span>
       </div>
       <div style="font-size: 0.72rem; margin-top: 2px;">
@@ -302,7 +302,7 @@
 
   <div id="sidebar">
     <div class="sidebar-header">
-      <h1>Проект стола — Вариант Б</h1>
+      <h1>Проект стола — Вариант В</h1>
       <span class="badge-verified">ПРОВЕРЕНО: 0 КОЛЛИЗИЙ</span>
     </div>
 
@@ -316,14 +316,14 @@
         </div>
         <button class="btn-action-primary" id="btn-toggle-sec2" onclick="toggleSection2()">
           <span id="btn-icon">▲</span>
-          <span id="btn-text">Вынуть Секцию 2 из П-карманов</span>
+          <span id="btn-text">Поднять Секцию 2 со ступенек</span>
         </button>
         <button class="btn-action-primary" id="btn-toggle-doors" style="margin-top: 8px;" onclick="toggleDoors()">
           <span id="btn-doors-icon">◫</span>
           <span id="btn-doors-text">Открыть двери тумбы (Tip-On)</span>
         </button>
         <div style="font-size: 0.71rem; color: #94a3b8; margin-top: 7px; line-height: 1.35;">
-          Секция 2 (1316×800) вкладывается в 4 П-кармана К-2 в уровень 750.0 мм. Правый модуль — тумба с 2 распашными дверями без ручек (Tip-On), перегородкой и 4 полками.
+          Секция 2 (1316×800) с замкнутой рамой М-2 (1314×600) опирается по всей длине на деревянные ступеньки 16 мм накладок Поз. 6-У в уровень 750.0 мм. Правый модуль — тумба хранения.
         </div>
       </div>
 
@@ -351,11 +351,11 @@
 
         <div class="joint-item" onclick="focusNode(1, this)">
           <div class="joint-item-header">
-            <span>Узел 1: П-карманы К-2 съемной секции</span>
+            <span>Узел 1: Двойные боковины со ступенькой 6-У + рама М-2</span>
             <span style="color:#34d399;">750.0 мм</span>
           </div>
           <div class="joint-item-desc">
-            Полка кармана опущена на 22 мм (20 мм труба + 2 мм демпфер). Просвет между щечками 44 мм (под антискрип-ленту и покраску), снизу фиксирует барашек М6.
+            Внутренние накладки 6-У (755×688) создают сплошную ступеньку на отметке 698 мм. Замкнутая рама М-2 (1314×600) ложится сверху и фиксируется 4 барашками М6 через уши.
           </div>
         </div>
 
@@ -438,6 +438,7 @@
             <tr><td>3т</td><td>Столешница правая (32 мм)</td><td>1050 × 800</td><td>1</td></tr>
             <tr><td>3</td><td>Боковина левая цельная (16 мм)</td><td>1955 × 708</td><td>1</td></tr>
             <tr><td>6, 3б</td><td>Боковины столов (16 мм)</td><td>755 × 708</td><td>3</td></tr>
+            <tr><td>6-У</td><td>Накладки со ступенькой (16 мм)</td><td>755 × 688</td><td>2</td></tr>
             <tr><td>8</td><td>Опора передняя крыла (16 мм)</td><td>439 × 708</td><td>1</td></tr>
             <tr><td>4</td><td>Царги задние (только стол 1, 16 мм)</td><td>993 × 160</td><td>2</td></tr>
             <tr><td>9</td><td>Задняя стенка цельная (16 мм)</td><td>993 × 708</td><td>1</td></tr>
@@ -447,8 +448,7 @@
             <tr><td>14</td><td>Полки съемные на всю глубину (16)</td><td>710 × 487</td><td>4</td></tr>
             <tr><td>15</td><td>Фасады дверей Tip-On (16 мм)</td><td>644 × 509</td><td>2</td></tr>
             <tr class="steel-row"><td>М-1</td><td>Сварная рама левого Г-стола</td><td>993 × 1224 (40×20)</td><td>1</td></tr>
-            <tr class="steel-row"><td>М-2</td><td>Балки съемного блока С2</td><td>1306 (труба 40×20)</td><td>2</td></tr>
-            <tr class="steel-row"><td>К-2</td><td>Сварные П-карманы ловители</td><td>70 × 74 × 40 (просвет 44, t=4)</td><td>4</td></tr>
+            <tr class="steel-row"><td>М-2</td><td>Замкнутая вкладная рама С2</td><td>1314 × 600 (40×20)</td><td>1</td></tr>
           </tbody>
         </table>
         <button class="btn" id="btn-export-csv" style="width:100%; margin-top:10px;" onclick="exportSpecCSV()">Скачать ведомость (CSV для Excel)</button>
@@ -761,6 +761,15 @@
     addLevelingFoot(668, -280, { x: 30, y: 0, z: -40 });
     addLevelingFoot(668,  280, { x: 30, y: 0, z: -40 });
 
+    // Поз. 6-УЛ и 6-УП: Опорные накладки со ступенькой 16 мм к 6-Л и 6-П (755 × 688 × 16, верх ровно 698.0 мм!)
+    addAABB(-660, -644, 10, 698, -375, 380, carcassMat, scene, 0x38bdf8, 0.45, { x: -10, y: 0, z: -40 });
+    addLevelingFoot(-652, -200, { x: -10, y: 0, z: -40 });
+    addLevelingFoot(-652,  200, { x: -10, y: 0, z: -40 });
+
+    addAABB(644, 660, 10, 698, -375, 380, carcassMat, scene, 0x38bdf8, 0.45, { x: 10, y: 0, z: -40 });
+    addLevelingFoot(652, -200, { x: 10, y: 0, z: -40 });
+    addLevelingFoot(652,  200, { x: 10, y: 0, z: -40 });
+
     // Поз. 3б: Правая наружная боковина стола 3 (755 × 708 × 16, свес 25 мм справа)
     addAABB(1669, 1685, 10, 718, -375, 380, carcassMat, scene, 0x94a3b8, 0.4, { x: 160, y: 0, z: -40 });
     addLevelingFoot(1677, -280, { x: 160, y: 0, z: -40 });
@@ -848,32 +857,22 @@
     explodeItems.push({ mesh: rightDoorPivot, base: { x: 1683, y: 0, z: 390.5 }, vec: { x: 80, y: 0, z: 180 } });
 
     // =========================================================
-    // 5. REMOVABLE SECTION 2 BEAMS M-2 (Bolted permanently to Top 2!)
-    // Length = 1306 mm (X = -653..+653, 3mm clearance per side to U-pocket backplates!)
+    // 5. CLOSED WELDED DROP-IN FRAME M-2 (Variant C: 1314 × 600 × 20 mm)
+    // Rests directly on stepped 16mm inner walls Поз. 6-У (Y = 698.0 mm, 13mm bearing width per side)!
     // =========================================================
-    addAABB(-653, 653, 698, 718, -240, -200, steelMat, section2Assembly, 0xbae6fd, 0.85, { x: 0, y: 200, z: 0 });
-    addAABB(-653, 653, 698, 718,  200,  240, steelMat, section2Assembly, 0xbae6fd, 0.85, { x: 0, y: 200, z: 0 });
-
-    // =========================================================
-    // 6. 4 WELDED STEEL U-SADDLE POCKETS K-2 (on Inner Panels 6-Л and 6-П)
-    // Exact bearing height: steel shelf top Y = 696 + 2mm elastomer damper = 698.0 mm!
-    // =========================================================
-    for (const zc of [-220, 220]) {
-      // Left U-Pocket (at X = -660, 44mm inner clearance between cheeks)
-      addAABB(-660, -656, 638, 712, zc - 35, zc + 35, pocketMat, scene, 0xfef08a, 0.8); // Backplate 4mm
-      addAABB(-656, -620, 692, 696, zc - 26, zc + 26, pocketMat, scene, 0xfef08a, 0.8); // Lowered Shelf (52mm)
-      addAABB(-656, -620, 696, 698, zc - 22, zc + 22, damperMat, scene, 0x6ee7b7, 0.6); // 2mm Damper Pad
-      addAABB(-656, -620, 696, 712, zc - 26, zc - 22, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 1
-      addAABB(-656, -620, 696, 712, zc + 22, zc + 26, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 2
-      addBoltDot(-638, 686, zc, 'y'); // Hand Thumbscrew M6 underneath!
-
-      // Right U-Pocket (at X = +660, 44mm inner clearance between cheeks)
-      addAABB(656, 660, 638, 712, zc - 35, zc + 35, pocketMat, scene, 0xfef08a, 0.8);
-      addAABB(620, 656, 692, 696, zc - 26, zc + 26, pocketMat, scene, 0xfef08a, 0.8);
-      addAABB(620, 656, 696, 698, zc - 22, zc + 22, damperMat, scene, 0x6ee7b7, 0.6);
-      addAABB(620, 656, 696, 712, zc - 26, zc - 22, pocketMat, scene, 0xfef08a, 0.8);
-      addAABB(620, 656, 696, 712, zc + 22, zc + 26, pocketMat, scene, 0xfef08a, 0.8);
-      addBoltDot(638, 686, zc, 'y');
+    const m2Exp = { x: 0, y: 200, z: 0 };
+    // Передняя и задняя продольные балки (L = 1314 мм, X = -657..+657, Z = ±260..±300)
+    addAABB(-657, 657, 698, 718, -300, -260, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
+    addAABB(-657, 657, 698, 718,  260,  300, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
+    // Левая и правая боковые опорные перемычки на ступеньки 6-У (L = 520 мм, Z = -260..+260)
+    addAABB(-657, -617, 698, 718, -260, 260, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
+    addAABB( 617,  657, 698, 718, -260, 260, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
+    // 4 направляющих и фиксаторных уха вниз (40 × 30 × 4, Z = ±200, зазор 1 мм до щитов 6-У) + барашки М6
+    for (const zc of [-200, 200]) {
+      addAABB(-643, -639, 668, 698, zc - 20, zc + 20, pocketMat, section2Assembly, 0xfef08a, 0.85, m2Exp);
+      addBoltDot(-637, 683, zc, 'x', section2Assembly);
+      addAABB( 639,  643, 668, 698, zc - 20, zc + 20, pocketMat, section2Assembly, 0xfef08a, 0.85, m2Exp);
+      addBoltDot( 637, 683, zc, 'x', section2Assembly);
     }
 
     // =========================================================
@@ -954,13 +953,13 @@
       const icn = document.getElementById('btn-icon');
       if (isSection2Detached) {
         btn.classList.add('detached');
-        txt.innerText = "Опустить Секцию 2 обратно в П-карманы";
+        txt.innerText = "Опустить Секцию 2 на ступеньки";
         icn.innerText = "▼";
         targetSec2Y = 460;
         targetSec2Z = 350;
       } else {
         btn.classList.remove('detached');
-        txt.innerText = "Вынуть Секцию 2 из П-карманов";
+        txt.innerText = "Поднять Секцию 2 со ступенек";
         icn.innerText = "▲";
         targetSec2Y = 0;
         targetSec2Z = 0;
@@ -1039,10 +1038,10 @@
 
     const nodeViews = {
       1: {
-        title: "Узел 1: Сварные П-карманы К-2 и посадка Секции 2",
-        desc: "Полка П-кармана на высоте 696 мм + 2 мм демпфер = 698 мм. Просвет между щечками 44 мм (под ленту антискрип 1 мм и краску) выводит верх столешницы С2 ровно в 750.0 мм.",
-        pos: [-260, 620, 620],
-        target: [-645, 695, 220],
+        title: "Узел 1: Двойные боковины со ступенькой 6-У + замкнутая рама М-2",
+        desc: "Внутренние накладки Поз. 6-У (755×688 мм) образуют сплошную деревянную ступеньку на отметке 698.0 мм. Замкнутая сварная рама М-2 (1314×600×20 мм) ложится сверху по всей длине и фиксируется 4 барашками М6 через уши.",
+        pos: [-200, 640, 760],
+        target: [-645, 685, 160],
         xray: true
       },
       2: {
@@ -1105,6 +1104,7 @@
         ['ЛДСП 32мм (16+16)', '3т', 'Столешница правая (Модуль 3)', '1050 x 800 x 32', '1046 x 796', '2 слоя', 'Сращивание 16+16; кромка ПВХ 2.0x35(42) по 4 сторонам'],
         ['ЛДСП 16мм', '3', 'Боковина левая цельная (монолит)', '1955 x 708 x 16', '1952 x 707', '1 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 1955 — ПВХ 1мм'],
         ['ЛДСП 16мм', '6-Л, 6-П, 3б', 'Боковины внутренние и правая', '755 x 708 x 16', '752 x 707', '3 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 755 — ПВХ 1мм'],
+        ['ЛДСП 16мм', '6-У', 'Опорные накладки со ступенькой к 6-Л и 6-П', '755 x 688 x 16', '752 x 686', '2 шт.', 'Перед 688 — ПВХ 2мм; зад 688, ступенька и низ 755 — ПВХ 1мм'],
         ['ЛДСП 16мм', '8', 'Опора передняя вкладная крыла', '439 x 708 x 16', '437 x 707', '1 шт.', 'Правый 708 — ПВХ 2мм; низ 439 — ПВХ 1мм'],
         ['ЛДСП 16мм', '4', 'Царги задние двойные (только Модуль 1)', '993 x 160 x 16', '993 x 158', '2 шт.', 'Две длинные стороны 993 — ПВХ 1мм; торцы 160 без кромки'],
         ['ЛДСП 16мм (Тумба)', '9', 'Задняя стенка цельная во всю высоту (Z=-360..-344)', '993 x 708 x 16', '993 x 707', '1 шт.', 'Низ 993 — ПВХ 1мм; объединяет спинку и задний цоколь, кабель-канал 40 мм'],
@@ -1114,15 +1114,14 @@
         ['ЛДСП 16мм (Тумба)', '14', 'Полки съемные тумбы (на всю глубину)', '710 x 487 x 16', '707 x 485', '4 шт.', 'Перед 487 — ПВХ 2мм; 3 остальные стороны — ПВХ 1мм; шаг 200 мм'],
         ['ЛДСП 16мм (Тумба)', '15', 'Фасады распашных дверей Tip-On', '644 x 509 x 16', '640 x 505', '2 шт.', 'ПВХ 2мм по 4 сторонам; петли без пружины 110 град + Tip-On'],
         ['Металлокаркас', 'М-1', 'Замкнутая сварная рама левого Г-стола', '993 x 1224 (высота 20)', 'Труба 40x20x2: 993 + 2x1184 + 2x359', '1 шт.', 'Косынка 80x80x4 внутри; 4 уха 40x30x4; отв. d13/d5 и сбоку d13/d6.5'],
-        ['Металлокаркас', 'М-2', 'Балки съемного блока Секции 2', '1306 x 40 x 20', 'Труба 40x20x2: 1306 мм', '2 шт.', '5 пар отв. d13/d6.5; 2 резьбовые бонки М6 в 15 мм от торцов; заглушки 40x20'],
-        ['Металлокаркас', 'К-2', 'Сварные П-карманы ловители', '70 x 74 x 40 (просвет 44, t=4)', 'Спинка 70x74x4; полка 52x36x4; щечки 36x16x4', '4 шт.', 'Отв. d7 под барашек М6 по центру полки; заходная фаска 3x45; демпфер 2мм']
+        ['Металлокаркас', 'М-2', 'Замкнутая вкладная рама Секции 2', '1314 x 600 (высота 20)', 'Труба 40x20x2: 2x1314 + 2x520', '1 шт.', '10 пар отв. d13/d6.5; 4 уха 40x30x4 (d7) на Z=+-200 под барашки М6 (1286 мм по ушам)']
       ];
       const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'table_specification_variant_b.csv';
+      a.download = 'table_specification_variant_c.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
