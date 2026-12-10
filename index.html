@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Конструкторская 3D-модель стола — Вариант В (3420 × 2000 × 750 мм)</title>
+  <title>Конструкторская 3D-модель стола — Вариант Г: 100% ЛДСП (3420 × 2000 × 750 мм)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -284,14 +284,14 @@
     <canvas id="canvas3d"></canvas>
     <div class="viewport-overlay">
       <div style="font-weight: 700; color: #fff; font-size: 0.92rem;" id="overlay-title">
-        Инженерная 3D-модель (Вариант В): 3420 × 2000 × 750 мм (0 коллизий)
+        Инженерная 3D-модель (Вариант Г — 0% сварки): 3420 × 2000 × 750 мм (0 коллизий)
       </div>
       <div style="font-size: 0.75rem; color: #94a3b8; line-height: 1.4;" id="overlay-desc">
-        Цельная Г-столешница R50, съемный блок С2 с замкнутой рамой М-2 на двойных боковинах со ступенькой 16 мм (6-У) и правая тумба хранения (сплошная спинка 708 мм, 2 двери Tip-On, 4 полки).
+        100% ЛДСП без сварки: Г-стол ЧПУ + левая тумба на 4 ящика Tip-On и ребра на излом (80 мм), съемный блок С2 на деревянном подстолье и ступеньках 6-У, правая тумба (2 двери Tip-On, 4 полки).
       </div>
       <div class="legend-row">
-        <span><i class="dot" style="background:#0284c7;"></i>Сварная сталь 40×20</span>
-        <span><i class="dot" style="background:#f59e0b;"></i>Уши М-2 / Tip-On</span>
+        <span><i class="dot" style="background:#3b4252; border:1px solid #38bdf8;"></i>Ребра ЛДСП 80 мм</span>
+        <span><i class="dot" style="background:#f59e0b;"></i>Tip-On / Уголки</span>
         <span><i class="dot" style="background:#475569;"></i>Стены и плинтус 20×70</span>
       </div>
       <div style="font-size: 0.72rem; margin-top: 2px;">
@@ -302,28 +302,32 @@
 
   <div id="sidebar">
     <div class="sidebar-header">
-      <h1>Проект стола — Вариант В</h1>
-      <span class="badge-verified">ПРОВЕРЕНО: 0 КОЛЛИЗИЙ</span>
+      <h1>Проект стола — Вариант Г</h1>
+      <span class="badge-verified">0% СВАРКИ · 0 КОЛЛИЗИЙ</span>
     </div>
 
     <div class="sidebar-content">
 
-      <!-- Removable Section 2 Action -->
+      <!-- Removable Section 2 & Cabinets Action -->
       <div class="section-card" style="border-color: #2563eb;">
         <div class="section-title">
           <span>Интерактивные модули стола</span>
-          <span style="color: #38bdf8;">С2 + Тумба</span>
+          <span style="color: #38bdf8;">100% ЛДСП</span>
         </div>
         <button class="btn-action-primary" id="btn-toggle-sec2" onclick="toggleSection2()">
           <span id="btn-icon">▲</span>
           <span id="btn-text">Поднять Секцию 2 со ступенек</span>
         </button>
+        <button class="btn-action-primary" id="btn-toggle-drawers" style="margin-top: 8px;" onclick="toggleDrawers()">
+          <span id="btn-drawers-icon">▤</span>
+          <span id="btn-drawers-text">Выдвинуть 4 ящика левой тумбы (Tip-On)</span>
+        </button>
         <button class="btn-action-primary" id="btn-toggle-doors" style="margin-top: 8px;" onclick="toggleDoors()">
           <span id="btn-doors-icon">◫</span>
-          <span id="btn-doors-text">Открыть двери тумбы (Tip-On)</span>
+          <span id="btn-doors-text">Открыть двери правой тумбы (Tip-On)</span>
         </button>
         <div style="font-size: 0.71rem; color: #94a3b8; margin-top: 7px; line-height: 1.35;">
-          Секция 2 (1316×800) с замкнутой рамой М-2 (1314×600) опирается по всей длине на деревянные ступеньки 16 мм накладок Поз. 6-У в уровень 750.0 мм. Правый модуль — тумба хранения.
+          Ни одной сварной детали: подстолье С2 и каркас левого угла собраны из ребер ЛДСП 16×80 мм на излом, с краю крыла — тумба на 4 ящика Tip-On, справа — тумба с полками.
         </div>
       </div>
 
@@ -351,21 +355,21 @@
 
         <div class="joint-item" onclick="focusNode(1, this)">
           <div class="joint-item-header">
-            <span>Узел 1: Двойные боковины со ступенькой 6-У + рама М-2</span>
+            <span>Узел 1: Деревянное подстолье С2 (80 мм) на ступеньках 6-У</span>
             <span style="color:#34d399;">750.0 мм</span>
           </div>
           <div class="joint-item-desc">
-            Внутренние накладки 6-У (755×688) создают сплошную ступеньку на отметке 698 мм. Замкнутая рама М-2 (1314×600) ложится сверху и фиксируется 4 барашками М6 через уши.
+            Ступеньки Поз. 6-У (755×628) опущены на 80 мм (Y=638). Вкладной короб С2 из ребер ЛДСП 80 мм (Поз. 19–20) ложится сверху и фиксируется 4 уголками с барашками М6.
           </div>
         </div>
 
         <div class="joint-item" onclick="focusNode(2, this)">
           <div class="joint-item-header">
-            <span>Узел 2: Цельная Г-столешница R50 + сварная рама М-1</span>
-            <span style="color:#34d399;">Монолит ЧПУ</span>
+            <span>Узел 2: Левый угол (ребра 80 мм + тумба на 4 ящика)</span>
+            <span style="color:#34d399;">0% сварки</span>
           </div>
           <div class="joint-item-desc">
-            Единая Г-столешница 2000×1050×32 мм без единого шва с плавным радиусом R50 мм опирается на замкнутую сварную стальную раму М-1.
+            Ребра Поз. 16, 17, 18 (высота 80 мм стоя на излом) связывают цельную Г-столешницу с тумбой на 4 выдвижных ящика Tip-On (направляющие 400 мм) на конце крыла.
           </div>
         </div>
 
@@ -438,17 +442,18 @@
             <tr><td>3т</td><td>Столешница правая (32 мм)</td><td>1050 × 800</td><td>1</td></tr>
             <tr><td>3</td><td>Боковина левая цельная (16 мм)</td><td>1955 × 708</td><td>1</td></tr>
             <tr><td>6, 3б</td><td>Боковины столов (16 мм)</td><td>755 × 708</td><td>3</td></tr>
-            <tr><td>6-У</td><td>Накладки со ступенькой (16 мм)</td><td>755 × 688</td><td>2</td></tr>
-            <tr><td>8</td><td>Опора передняя крыла (16 мм)</td><td>439 × 708</td><td>1</td></tr>
+            <tr><td>6-У</td><td>Накладки со ступенькой (16 мм)</td><td>755 × 628</td><td>2</td></tr>
             <tr><td>4</td><td>Царги задние (только стол 1, 16 мм)</td><td>993 × 160</td><td>2</td></tr>
-            <tr><td>9</td><td>Задняя стенка цельная (16 мм)</td><td>993 × 708</td><td>1</td></tr>
-            <tr><td>10</td><td>Дно тумбы вкладное (16 мм)</td><td>993 × 724</td><td>1</td></tr>
-            <tr><td>11</td><td>Цоколь передний утопленный (16)</td><td>993 × 60</td><td>1</td></tr>
-            <tr><td>13</td><td>Перегородка до столешницы (16)</td><td>724 × 632</td><td>1</td></tr>
+            <tr><td>8-П, 8-З</td><td>Стенки левой тумбы (боков. / зад.)</td><td>450 / 423 × 708</td><td>2</td></tr>
+            <tr><td>8-Д, 8-Ц</td><td>Дно и цоколь левой тумбы</td><td>423 × 434 / 60</td><td>2</td></tr>
+            <tr><td>8-Ф</td><td>Фасады 4 ящиков Tip-On (16 мм)</td><td>451 × 158</td><td>4</td></tr>
+            <tr><td>8-Я</td><td>Короба 4 ящиков (бок / зад / дно)</td><td>400 / 365 × 115</td><td>20</td></tr>
+            <tr><td>9, 10, 11</td><td>Задняя стенка, дно и цоколь (право)</td><td>993 × 708 / 724 / 60</td><td>3</td></tr>
+            <tr><td>13</td><td>Перегородка до столешницы (право)</td><td>724 × 632</td><td>1</td></tr>
             <tr><td>14</td><td>Полки съемные на всю глубину (16)</td><td>710 × 487</td><td>4</td></tr>
-            <tr><td>15</td><td>Фасады дверей Tip-On (16 мм)</td><td>644 × 509</td><td>2</td></tr>
-            <tr class="steel-row"><td>М-1</td><td>Сварная рама левого Г-стола</td><td>993 × 1224 (40×20)</td><td>1</td></tr>
-            <tr class="steel-row"><td>М-2</td><td>Замкнутая вкладная рама С2</td><td>1314 × 600 (40×20)</td><td>1</td></tr>
+            <tr><td>15</td><td>Фасады дверей Tip-On (право, 16)</td><td>644 × 509</td><td>2</td></tr>
+            <tr class="steel-row"><td>16–18</td><td>Ребра на излом левого угла (80 мм)</td><td>993 / 814 / 423 × 80</td><td>3</td></tr>
+            <tr class="steel-row"><td>19–20</td><td>Подстолье ЛДСП Секции 2 (80 мм)</td><td>1314 / 488 × 80</td><td>4</td></tr>
           </tbody>
         </table>
         <button class="btn" id="btn-export-csv" style="width:100%; margin-top:10px;" onclick="exportSpecCSV()">Скачать ведомость (CSV для Excel)</button>
@@ -511,10 +516,10 @@
 
     // Materials
     const decors = {
-      graphite:       { top: 0x2f333d, carcass: 0x1d2028, carga: 0x242832, door: 0x353a46 },
-      craft_graphite: { top: 0xc29565, carcass: 0x1d2028, carga: 0x232730, door: 0xc29565 },
-      oak:            { top: 0xbc946a, carcass: 0x9e7852, carga: 0x8f6b47, door: 0xb58d64 },
-      white:          { top: 0xf1f5f9, carcass: 0x20242e, carga: 0x262b36, door: 0xe2e8f0 }
+      graphite:       { top: 0x2f333d, carcass: 0x1d2028, carga: 0x242832, door: 0x353a46, rib: 0x3b4252 },
+      craft_graphite: { top: 0xc29565, carcass: 0x1d2028, carga: 0x232730, door: 0xc29565, rib: 0x2d333f },
+      oak:            { top: 0xbc946a, carcass: 0x9e7852, carga: 0x8f6b47, door: 0xb58d64, rib: 0x8f6b47 },
+      white:          { top: 0xf1f5f9, carcass: 0x20242e, carga: 0x262b36, door: 0xe2e8f0, rib: 0x334155 }
     };
 
     const topMat = new THREE.MeshStandardMaterial({
@@ -537,6 +542,11 @@
     const doorMat = new THREE.MeshStandardMaterial({
       color: decors.graphite.door,
       roughness: 0.4,
+      metalness: 0.05
+    });
+    const ribMat = new THREE.MeshStandardMaterial({
+      color: decors.graphite.rib,
+      roughness: 0.48,
       metalness: 0.05
     });
     const joinColMat = new THREE.MeshStandardMaterial({
@@ -746,10 +756,46 @@
       addLevelingFoot(-1677, zFoot, { x: -160, y: 0, z: 20 });
     }
 
-    // Поз. 8: Передняя торцевая опора приставки (439 × 708 × 16, свес 20 мм спереди и 20 мм справа)
-    addAABB(-1669, -1230, 10, 718, 1564, 1580, carcassMat, scene, 0x94a3b8, 0.4, { x: -40, y: 0, z: 180 });
-    addLevelingFoot(-1580, 1572, { x: -40, y: 0, z: 180 });
-    addLevelingFoot(-1285, 1572, { x: -40, y: 0, z: 180 });
+    // Поз. 8-П, 8-З, 8-Д, 8-Ц, 8-Ф, 8-Я: Тумба левого крыла на 4 выдвижных ящика Tip-On (Z = 1130..1580, X = -1669..-1230)
+    // Поз. 8-П: Правая боковая стенка левой тумбы (450 × 708 × 16)
+    addAABB(-1246, -1230, 10, 718, 1130, 1580, carcassMat, scene, 0x94a3b8, 0.4, { x: -20, y: 0, z: 160 });
+    addLevelingFoot(-1238, 1190, { x: -20, y: 0, z: 160 });
+    addLevelingFoot(-1238, 1520, { x: -20, y: 0, z: 160 });
+    // Поз. 8-З: Цельная задняя стенка левой тумбы (423 × 708 × 16)
+    addAABB(-1669, -1246, 10, 718, 1130, 1146, carcassMat, scene, 0x94a3b8, 0.4, { x: -40, y: 0, z: 120 });
+    // Поз. 8-Д: Дно вкладное левой тумбы (423 × 434 × 16)
+    addAABB(-1669, -1246, 70, 86, 1146, 1580, carcassMat, scene, 0x94a3b8, 0.4, { x: -40, y: -40, z: 160 });
+    // Поз. 8-Ц: Передний утопленный цоколь (423 × 60 × 16)
+    addAABB(-1669, -1246, 10, 70, 1524, 1540, cargaMat, scene, 0x94a3b8, 0.4, { x: -40, y: -80, z: 180 });
+
+    // 4 выдвижных ящика на шариковых направляющих 400 мм Push-to-Open
+    const leftDrawerGroups = [];
+    const drawerOpenOffsets = [100, 170, 240, 310];
+    const drawerYStarts = [70, 232, 394, 556];
+    for (let i = 0; i < 4; i++) {
+      const y0 = drawerYStarts[i];
+      const wrap = new THREE.Group();
+      scene.add(wrap);
+      explodeItems.push({ mesh: wrap, base: { x: 0, y: 0, z: 0 }, vec: { x: -40, y: 0, z: 220 + i * 25 } });
+
+      const dg = new THREE.Group();
+      wrap.add(dg);
+      // Поз. 8-Ф: Фасад ящика (451 × 158 × 16)
+      addAABB(-1683, -1232, y0, y0 + 158, 1582.5, 1598.5, doorMat, dg, 0x38bdf8, 0.45);
+      // Поз. 8-ЯБ: Боковины короба (400 × 115 × 16)
+      addAABB(-1656, -1640, y0 + 16, y0 + 131, 1180, 1580, cargaMat, dg, 0x94a3b8, 0.4);
+      addAABB(-1275, -1259, y0 + 16, y0 + 131, 1180, 1580, cargaMat, dg, 0x94a3b8, 0.4);
+      // Поз. 8-ЯП: Перед и зад короба (365 × 115 × 16)
+      addAABB(-1640, -1275, y0 + 16, y0 + 131, 1564, 1580, cargaMat, dg, 0x94a3b8, 0.4);
+      addAABB(-1640, -1275, y0 + 16, y0 + 131, 1180, 1196, cargaMat, dg, 0x94a3b8, 0.4);
+      // Поз. 8-ЯД: Дно короба ЛДСП 16 мм (365 × 368 × 16)
+      addAABB(-1640, -1275, y0 + 16, y0 + 32, 1196, 1564, carcassMat, dg, 0x94a3b8, 0.35);
+      // Шариковые направляющие 400 мм (визуализация)
+      addAABB(-1669, -1656, y0 + 50, y0 + 95, 1180, 1575, metalFastenerMat, dg, 0xffffff, 0.3);
+      addAABB(-1259, -1246, y0 + 50, y0 + 95, 1180, 1575, metalFastenerMat, dg, 0xffffff, 0.3);
+
+      leftDrawerGroups.push({ group: dg, openZ: drawerOpenOffsets[i] });
+    }
 
     // Поз. 6-Л: Внутренняя боковина стола 1 (755 × 708 × 16)
     addAABB(-676, -660, 10, 718, -375, 380, carcassMat, scene, 0x94a3b8, 0.4, { x: -30, y: 0, z: -40 });
@@ -761,12 +807,12 @@
     addLevelingFoot(668, -280, { x: 30, y: 0, z: -40 });
     addLevelingFoot(668,  280, { x: 30, y: 0, z: -40 });
 
-    // Поз. 6-УЛ и 6-УП: Опорные накладки со ступенькой 16 мм к 6-Л и 6-П (755 × 688 × 16, верх ровно 698.0 мм!)
-    addAABB(-660, -644, 10, 698, -375, 380, carcassMat, scene, 0x38bdf8, 0.45, { x: -10, y: 0, z: -40 });
+    // Поз. 6-УЛ и 6-УП: Опорные накладки со ступенькой -80 мм под деревянное подстолье (755 × 628 × 16, верх ровно 638.0 мм!)
+    addAABB(-660, -644, 10, 638, -375, 380, carcassMat, scene, 0x38bdf8, 0.45, { x: -10, y: 0, z: -40 });
     addLevelingFoot(-652, -200, { x: -10, y: 0, z: -40 });
     addLevelingFoot(-652,  200, { x: -10, y: 0, z: -40 });
 
-    addAABB(644, 660, 10, 698, -375, 380, carcassMat, scene, 0x38bdf8, 0.45, { x: 10, y: 0, z: -40 });
+    addAABB(644, 660, 10, 638, -375, 380, carcassMat, scene, 0x38bdf8, 0.45, { x: 10, y: 0, z: -40 });
     addLevelingFoot(652, -200, { x: 10, y: 0, z: -40 });
     addLevelingFoot(652,  200, { x: 10, y: 0, z: -40 });
 
@@ -780,45 +826,15 @@
     addAABB(-1669, -676,  70, 230, -360, -344, cargaMat, scene, 0x94a3b8, 0.4, { x: -60, y: 0, z: -120 });
 
     // =========================================================
-    // 3. WELDED STEEL SUBFRAME M-1 (Concentric Flush Design, tube 40×20×2 flat, Y = 698..718)
-    // All outer faces align 0.0 mm flush with wood panels (Z=380, X=-1669, X=-1230, Z=1564)!
+    // 3. MODULE 1 ON-EDGE LDSP STIFFENING RIBS (Variant D: 0% welding, Y = 638..718, H = 80 mm)
     // =========================================================
-    const m1Exp = { x: -40, y: 100, z: 40 };
-    // 1) Главная поперечная траверса стола 1 (L = 993 мм, X = -1669..-676, Z = 340..380 — заподлицо с боковиной 6-Л!)
-    addAABB(-1669, -676, 698, 718, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-    addAABB(-1669, -1665, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-    addAABB( -680,  -676, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-
-    // 2) Левая продольная балка приставки вдоль стенки 3а (L = 1184 мм, X = -1669..-1629, Z = 380..1564)
-    addAABB(-1669, -1629, 698, 718, 380, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-
-    // 3) Правая продольная консольная балка приставки ЗАПОДЛИЦО с торцом опоры №8 (L = 1184 мм, X = -1270..-1230, Z = 380..1564)
-    addAABB(-1270, -1230, 698, 718, 380, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-
-    // 4) Передняя замыкающая поперечина вдоль опоры №8 (L = 359 мм, X = -1629..-1270, Z = 1524..1564)
-    addAABB(-1629, -1270, 698, 718, 1524, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-    addAABB(-1629, -1589, 668, 698, 1560, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-    addAABB(-1310, -1270, 668, 698, 1560, 1564, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-
-    // 5) Средняя поперечная связь внутри рамки (L = 359 мм, X = -1629..-1270, Z = 952..992)
-    addAABB(-1629, -1270, 698, 718, 952, 992, steelMat, scene, 0xbae6fd, 0.8, m1Exp);
-
-    // 6) Внутренняя треугольная стальная косынка 80×80×4 мм строго ВНУТРИ рамки (не выступает наружу!)
-    const gussetShape = new THREE.Shape();
-    gussetShape.moveTo(0, 0);
-    gussetShape.lineTo(-80, 0);
-    gussetShape.lineTo(0, 80);
-    gussetShape.closePath();
-    const gussetGeom = new THREE.ExtrudeGeometry(gussetShape, { depth: 4, bevelEnabled: false });
-    gussetGeom.rotateX(Math.PI / 2);
-    const gussetMesh = new THREE.Mesh(gussetGeom, steelMat);
-    gussetMesh.position.set(-1270, 702, 380);
-    gussetMesh.add(new THREE.LineSegments(
-      new THREE.EdgesGeometry(gussetGeom),
-      new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.8 })
-    ));
-    scene.add(gussetMesh);
-    explodeItems.push({ mesh: gussetMesh, base: { x: -1270, y: 702, z: 380 }, vec: m1Exp });
+    const m1RibExp = { x: -40, y: 100, z: 40 };
+    // Поз. 16: Поперечное ребро жесткости основного стола (993 × 80 × 16, Z = 300..316)
+    addAABB(-1669, -676, 638, 718, 300, 316, ribMat, scene, 0x38bdf8, 0.65, m1RibExp);
+    // Поз. 17: Продольное ребро крыла стоя на излом (814 × 80 × 16, X = -1246..-1230, Z = 316..1130)
+    addAABB(-1246, -1230, 638, 718, 316, 1130, ribMat, scene, 0x38bdf8, 0.65, m1RibExp);
+    // Поз. 18: Средняя поперечная перемычка крыла (423 × 80 × 16, Z = 720..736)
+    addAABB(-1669, -1246, 638, 718, 720, 736, ribMat, scene, 0x38bdf8, 0.65, m1RibExp);
 
     // =========================================================
     // 4. MODULE 3 STORAGE CABINET (Variant B: Single-piece 708mm back wall at Z=-360..-344, no top cleats, full-depth shelves)
@@ -857,22 +873,22 @@
     explodeItems.push({ mesh: rightDoorPivot, base: { x: 1683, y: 0, z: 390.5 }, vec: { x: 80, y: 0, z: 180 } });
 
     // =========================================================
-    // 5. CLOSED WELDED DROP-IN FRAME M-2 (Variant C: 1314 × 600 × 20 mm)
-    // Rests directly on stepped 16mm inner walls Поз. 6-У (Y = 698.0 mm, 13mm bearing width per side)!
+    // 5. SECTION 2 ON-EDGE LDSP SUBFRAME (Variant D: 80mm tall LDSP Поз. 19–20, Y = 638..718)
+    // Rests on stepped 16mm inner walls Поз. 6-У (Y = 638.0 mm, 13mm bearing width per side)!
     // =========================================================
-    const m2Exp = { x: 0, y: 200, z: 0 };
-    // Передняя и задняя продольные балки (L = 1314 мм, X = -657..+657, Z = ±260..±300)
-    addAABB(-657, 657, 698, 718, -300, -260, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
-    addAABB(-657, 657, 698, 718,  260,  300, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
-    // Левая и правая боковые опорные перемычки на ступеньки 6-У (L = 520 мм, Z = -260..+260)
-    addAABB(-657, -617, 698, 718, -260, 260, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
-    addAABB( 617,  657, 698, 718, -260, 260, steelMat, section2Assembly, 0xbae6fd, 0.85, m2Exp);
-    // 4 направляющих и фиксаторных уха вниз (40 × 30 × 4, Z = ±200, зазор 1 мм до щитов 6-У) + барашки М6
-    for (const zc of [-200, 200]) {
-      addAABB(-643, -639, 668, 698, zc - 20, zc + 20, pocketMat, section2Assembly, 0xfef08a, 0.85, m2Exp);
-      addBoltDot(-637, 683, zc, 'x', section2Assembly);
-      addAABB( 639,  643, 668, 698, zc - 20, zc + 20, pocketMat, section2Assembly, 0xfef08a, 0.85, m2Exp);
-      addBoltDot( 637, 683, zc, 'x', section2Assembly);
+    const s2RibExp = { x: 0, y: 200, z: 0 };
+    // Поз. 19: Продольные ребра подстолья Секции 2 (1314 × 80 × 16, Z = ±244..±260)
+    addAABB(-657, 657, 638, 718, -260, -244, ribMat, section2Assembly, 0x38bdf8, 0.65, s2RibExp);
+    addAABB(-657, 657, 638, 718,  244,  260, ribMat, section2Assembly, 0x38bdf8, 0.65, s2RibExp);
+    // Поз. 20: Боковые опорные ребра Секции 2 на ступеньки 6-У (488 × 80 × 16, X = ±641..±657)
+    addAABB(-657, -641, 638, 718, -244, 244, ribMat, section2Assembly, 0x38bdf8, 0.65, s2RibExp);
+    addAABB( 641,  657, 638, 718, -244, 244, ribMat, section2Assembly, 0x38bdf8, 0.65, s2RibExp);
+    // 4 усиленных уголка 30×30 с барашками М6 для фиксации к щитам 6-У (Z = ±180)
+    for (const zc of [-180, 180]) {
+      addAABB(-641, -638, 608, 638, zc - 15, zc + 15, pocketMat, section2Assembly, 0xfef08a, 0.85, s2RibExp);
+      addBoltDot(-636, 623, zc, 'x', section2Assembly);
+      addAABB( 638,  641, 608, 638, zc - 15, zc + 15, pocketMat, section2Assembly, 0xfef08a, 0.85, s2RibExp);
+      addBoltDot( 636, 623, zc, 'x', section2Assembly);
     }
 
     // =========================================================
@@ -925,6 +941,7 @@
     // 8. INTERACTIVE CONTROLS & CAMERA TRANSITIONS
     // =========================================================
     let isSection2Detached = false;
+    let areDrawersOpen = false;
     let areDoorsOpen = false;
     let areTopsVisible = true;
     let areWallsVisible = true;
@@ -963,6 +980,22 @@
         icn.innerText = "▲";
         targetSec2Y = 0;
         targetSec2Z = 0;
+      }
+    };
+
+    window.toggleDrawers = function() {
+      areDrawersOpen = !areDrawersOpen;
+      const btn = document.getElementById('btn-toggle-drawers');
+      const txt = document.getElementById('btn-drawers-text');
+      const icn = document.getElementById('btn-drawers-icon');
+      if (areDrawersOpen) {
+        btn.classList.add('detached');
+        txt.innerText = "Задвинуть ящики левой тумбы";
+        icn.innerText = "▥";
+      } else {
+        btn.classList.remove('detached');
+        txt.innerText = "Выдвинуть 4 ящика левой тумбы (Tip-On)";
+        icn.innerText = "▤";
       }
     };
 
@@ -1031,6 +1064,7 @@
       carcassMat.color.setHex(d.carcass);
       cargaMat.color.setHex(d.carga);
       doorMat.color.setHex(d.door);
+      ribMat.color.setHex(d.rib);
     };
 
     const DEFAULT_OVERLAY_TITLE = document.getElementById('overlay-title').innerText;
@@ -1038,18 +1072,19 @@
 
     const nodeViews = {
       1: {
-        title: "Узел 1: Двойные боковины со ступенькой 6-У + замкнутая рама М-2",
-        desc: "Внутренние накладки Поз. 6-У (755×688 мм) образуют сплошную деревянную ступеньку на отметке 698.0 мм. Замкнутая сварная рама М-2 (1314×600×20 мм) ложится сверху по всей длине и фиксируется 4 барашками М6 через уши.",
+        title: "Узел 1: Деревянное подстолье С2 (80 мм) на ступеньках 6-У",
+        desc: "Накладки Поз. 6-У (755×628 мм) создают ступеньку на отметке 638.0 мм. Вкладное подстолье С2 из ребер ЛДСП 80 мм (Поз. 19–20) ложится сверху и фиксируется 4 уголками с барашками М6.",
         pos: [-200, 640, 760],
-        target: [-645, 685, 160],
+        target: [-645, 650, 160],
         xray: true
       },
       2: {
-        title: "Узел 2: Цельная Г-столешница (R50) и замкнутая сварная рама М-1",
-        desc: "Столешница левого угла вырезана на ЧПУ единым Г-монолитом 2000×1050×32 мм с плавным внутренним радиусом R50 мм — ни одного шва на рабочей зоне. Снизу её поддерживает замкнутая стальная рама М-1.",
-        pos: [-780, 1100, 1350],
-        target: [-1250, 720, 480],
-        xray: true
+        title: "Узел 2: Левый угол — ребра ЛДСП 80 мм + тумба на 4 ящика Tip-On",
+        desc: "Ни одной сварной детали: ребра жесткости Поз. 16, 17, 18 (высота 80 мм стоя на излом) связывают Г-столешницу с 4-ящичной тумбой (направляющие 400 мм Push-to-Open) на конце крыла.",
+        pos: [-650, 880, 1950],
+        target: [-1350, 460, 950],
+        xray: true,
+        openDrawers: true
       },
       3: {
         title: "Узел 3: Цельная левая боковина 1955 × 708 × 16 мм",
@@ -1083,6 +1118,7 @@
       document.getElementById('overlay-desc').innerText = v.desc;
       if (v.xray !== isXray) window.toggleXray();
       if (v.openDoors && !areDoorsOpen) window.toggleDoors();
+      if (v.openDrawers && !areDrawersOpen) window.toggleDrawers();
       flyTo(v.pos, v.target);
     };
 
@@ -1104,24 +1140,34 @@
         ['ЛДСП 32мм (16+16)', '3т', 'Столешница правая (Модуль 3)', '1050 x 800 x 32', '1046 x 796', '2 слоя', 'Сращивание 16+16; кромка ПВХ 2.0x35(42) по 4 сторонам'],
         ['ЛДСП 16мм', '3', 'Боковина левая цельная (монолит)', '1955 x 708 x 16', '1952 x 707', '1 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 1955 — ПВХ 1мм'],
         ['ЛДСП 16мм', '6-Л, 6-П, 3б', 'Боковины внутренние и правая', '755 x 708 x 16', '752 x 707', '3 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 755 — ПВХ 1мм'],
-        ['ЛДСП 16мм', '6-У', 'Опорные накладки со ступенькой к 6-Л и 6-П', '755 x 688 x 16', '752 x 686', '2 шт.', 'Перед 688 — ПВХ 2мм; зад 688, ступенька и низ 755 — ПВХ 1мм'],
-        ['ЛДСП 16мм', '8', 'Опора передняя вкладная крыла', '439 x 708 x 16', '437 x 707', '1 шт.', 'Правый 708 — ПВХ 2мм; низ 439 — ПВХ 1мм'],
+        ['ЛДСП 16мм', '6-У', 'Опорные накладки со ступенькой (-80 мм)', '755 x 628 x 16', '752 x 626', '2 шт.', 'Перед 628 — ПВХ 2мм; зад 628, ступенька и низ 755 — ПВХ 1мм'],
         ['ЛДСП 16мм', '4', 'Царги задние двойные (только Модуль 1)', '993 x 160 x 16', '993 x 158', '2 шт.', 'Две длинные стороны 993 — ПВХ 1мм; торцы 160 без кромки'],
-        ['ЛДСП 16мм (Тумба)', '9', 'Задняя стенка цельная во всю высоту (Z=-360..-344)', '993 x 708 x 16', '993 x 707', '1 шт.', 'Низ 993 — ПВХ 1мм; объединяет спинку и задний цоколь, кабель-канал 40 мм'],
-        ['ЛДСП 16мм (Тумба)', '10', 'Дно тумбы вкладное (Y=70..86)', '993 x 724 x 16', '993 x 722', '1 шт.', 'Перед 993 — ПВХ 2мм; задний торец встык к Поз. 9 (Z=-344..+380)'],
-        ['ЛДСП 16мм (Тумба)', '11', 'Цоколь передний утопленный', '993 x 60 x 16', '993 x 59', '1 шт.', 'Низ 993 — ПВХ 1мм (под передним краем дна)'],
-        ['ЛДСП 16мм (Тумба)', '13', 'Центральная перегородка (до столешницы)', '724 x 632 x 16', '722 x 632', '1 шт.', 'Перед 632 — ПВХ 2мм; делит тумбу на 2 отсека по 488.5 мм'],
-        ['ЛДСП 16мм (Тумба)', '14', 'Полки съемные тумбы (на всю глубину)', '710 x 487 x 16', '707 x 485', '4 шт.', 'Перед 487 — ПВХ 2мм; 3 остальные стороны — ПВХ 1мм; шаг 200 мм'],
-        ['ЛДСП 16мм (Тумба)', '15', 'Фасады распашных дверей Tip-On', '644 x 509 x 16', '640 x 505', '2 шт.', 'ПВХ 2мм по 4 сторонам; петли без пружины 110 град + Tip-On'],
-        ['Металлокаркас', 'М-1', 'Замкнутая сварная рама левого Г-стола', '993 x 1224 (высота 20)', 'Труба 40x20x2: 993 + 2x1184 + 2x359', '1 шт.', 'Косынка 80x80x4 внутри; 4 уха 40x30x4; отв. d13/d5 и сбоку d13/d6.5'],
-        ['Металлокаркас', 'М-2', 'Замкнутая вкладная рама Секции 2', '1314 x 600 (высота 20)', 'Труба 40x20x2: 2x1314 + 2x520', '1 шт.', '10 пар отв. d13/d6.5; 4 уха 40x30x4 (d7) на Z=+-200 под барашки М6 (1286 мм по ушам)']
+        ['ЛДСП 16мм (Левая тумба)', '8-П', 'Правая стенка левой тумбы', '450 x 708 x 16', '447 x 707', '1 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 450 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Левая тумба)', '8-З', 'Задняя стенка левой тумбы', '423 x 708 x 16', '423 x 707', '1 шт.', 'Низ 423 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Левая тумба)', '8-Д', 'Дно вкладное левой тумбы', '423 x 434 x 16', '423 x 432', '1 шт.', 'Перед 423 — ПВХ 2мм'],
+        ['ЛДСП 16мм (Левая тумба)', '8-Ц', 'Передний цоколь левой тумбы', '423 x 60 x 16', '423 x 59', '1 шт.', 'Низ 423 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Левая тумба)', '8-Ф', 'Фасады 4 выдвижных ящиков Tip-On', '451 x 158 x 16', '447 x 154', '4 шт.', 'ПВХ 2мм по 4 сторонам; зазоры 4 мм'],
+        ['ЛДСП 16мм (Левая тумба)', '8-ЯБ', 'Боковины коробов ящиков', '400 x 115 x 16', '400 x 114', '8 шт.', 'Верх 400 — ПВХ 1мм; под направляющие 400 мм'],
+        ['ЛДСП 16мм (Левая тумба)', '8-ЯП', 'Передние и задние стенки коробов', '365 x 115 x 16', '365 x 114', '8 шт.', 'Верх 365 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Левая тумба)', '8-ЯД', 'Дно коробов ящиков (ЛДСП 16 мм)', '365 x 368 x 16', '365 x 368', '4 шт.', 'Без кромки'],
+        ['ЛДСП 16мм (Правая тумба)', '9', 'Задняя стенка цельная во всю высоту (Z=-360..-344)', '993 x 708 x 16', '993 x 707', '1 шт.', 'Низ 993 — ПВХ 1мм; кабель-канал 40 мм'],
+        ['ЛДСП 16мм (Правая тумба)', '10', 'Дно тумбы вкладное (Y=70..86)', '993 x 724 x 16', '993 x 722', '1 шт.', 'Перед 993 — ПВХ 2мм'],
+        ['ЛДСП 16мм (Правая тумба)', '11', 'Цоколь передний утопленный', '993 x 60 x 16', '993 x 59', '1 шт.', 'Низ 993 — ПВХ 1мм'],
+        ['ЛДСП 16мм (Правая тумба)', '13', 'Центральная перегородка (до столешницы)', '724 x 632 x 16', '722 x 632', '1 шт.', 'Перед 632 — ПВХ 2мм; отсеки 488.5 мм'],
+        ['ЛДСП 16мм (Правая тумба)', '14', 'Полки съемные тумбы (на всю глубину)', '710 x 487 x 16', '707 x 485', '4 шт.', 'Перед 487 — ПВХ 2мм; 3 остальные стороны — ПВХ 1мм; шаг 200 мм'],
+        ['ЛДСП 16мм (Правая тумба)', '15', 'Фасады распашных дверей Tip-On', '644 x 509 x 16', '640 x 505', '2 шт.', 'ПВХ 2мм по 4 сторонам; петли без пружины 110 град + Tip-On'],
+        ['Ребра ЛДСП 16мм', '16', 'Поперечное ребро Модуля 1 (стоя)', '993 x 80 x 16', '993 x 79', '1 шт.', 'Низ 993 — ПВХ 1мм'],
+        ['Ребра ЛДСП 16мм', '17', 'Продольное ребро крыла Модуля 1 (стоя)', '814 x 80 x 16', '814 x 79', '1 шт.', 'Низ 814 — ПВХ 1мм'],
+        ['Ребра ЛДСП 16мм', '18', 'Поперечная перемычка крыла (стоя)', '423 x 80 x 16', '423 x 79', '1 шт.', 'Низ 423 — ПВХ 1мм'],
+        ['Ребра ЛДСП 16мм', '19', 'Продольные ребра подстолья Секции 2 (стоя)', '1314 x 80 x 16', '1314 x 79', '2 шт.', 'Низ 1314 — ПВХ 1мм; опираются на ступеньки 6-У'],
+        ['Ребра ЛДСП 16мм', '20', 'Боковые опорные ребра Секции 2 (стоя)', '488 x 80 x 16', '488 x 79', '2 шт.', 'Низ 488 — ПВХ 1мм; распределяют нагрузку на 6-У']
       ];
       const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'table_specification_variant_c.csv';
+      a.download = 'table_specification_variant_d.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1141,6 +1187,10 @@
       section2Assembly.position.z += (targetSec2Z - section2Assembly.position.z) * 0.09;
       leftDoorPivot.rotation.y += (-targetDoorAngle - leftDoorPivot.rotation.y) * 0.1;
       rightDoorPivot.rotation.y += (targetDoorAngle - rightDoorPivot.rotation.y) * 0.1;
+      for (const d of leftDrawerGroups) {
+        const tz = areDrawersOpen ? d.openZ : 0;
+        d.group.position.z += (tz - d.group.position.z) * 0.1;
+      }
 
       if (camAnim) {
         camAnim.t = Math.min(1, camAnim.t + 0.045);
