@@ -339,6 +339,16 @@
           <button class="btn active" id="btn-walls" onclick="toggleWalls()">Стены и плинтусы</button>
           <button class="btn active" id="btn-dims" onclick="toggleDimensions()">Размерные линии</button>
           <button class="btn" id="btn-xray" onclick="toggleXray()">Рентген столешниц</button>
+          <button class="btn active" id="btn-fronts" onclick="toggleFronts()">Фасады и ящики</button>
+          <button class="btn" id="btn-drilling" onclick="toggleDrilling()">Присадка и крепежи</button>
+        </div>
+        <div id="drilling-legend" style="display: none; flex-wrap: wrap; gap: 6px 10px; font-size: 0.68rem; color: #cbd5e1; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border);">
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#ef4444;"></i>Конфирматы 7×50</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#22c55e;"></i>Шканты 8×30</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#f59e0b;"></i>Уголки 30×30 (35 шт.)</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#38bdf8;"></i>Футорки М6 / демпфер 3 мм</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#c084fc;"></i>Полки Ø5 / оси направл.</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#facc15;"></i>Петли Ø35 / опоры М8</span>
         </div>
         <div class="slider-row">
           <div class="slider-header">
@@ -591,9 +601,19 @@
       opacity: 0.65
     });
 
+    // Drilling & Fasteners Materials (DRILLING_MAP.md)
+    const confirmatMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3, metalness: 0.35 });
+    const dowelMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.45 });
+    const bracketDrillMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.28, metalness: 0.72 });
+    const m6DrillMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25, metalness: 0.55 });
+    const shelfPinMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, roughness: 0.3, metalness: 0.45 });
+    const hingeDrillMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28, metalness: 0.72 });
+    const damperStripMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.65, transparent: true, opacity: 0.85 });
+
     // Groups
     const stationaryTopsMeshes = [];
     const sec2TopMeshes = [];
+    const frontElements = [];
     const explodeItems = [];
 
     const wallsGroup = new THREE.Group();
@@ -601,6 +621,20 @@
 
     const section2Assembly = new THREE.Group();
     scene.add(section2Assembly);
+
+    const drillingGroup = new THREE.Group();
+    drillingGroup.visible = false;
+    scene.add(drillingGroup);
+
+    const sec2DrillingGroup = new THREE.Group();
+    sec2DrillingGroup.visible = false;
+    section2Assembly.add(sec2DrillingGroup);
+
+    const leftDoorDrillGroup = new THREE.Group();
+    leftDoorDrillGroup.visible = false;
+
+    const rightDoorDrillGroup = new THREE.Group();
+    rightDoorDrillGroup.visible = false;
 
     const dimensionObjects = [];
 
@@ -778,6 +812,7 @@
       const y0 = drawerYStarts[i];
       const wrap = new THREE.Group();
       scene.add(wrap);
+      frontElements.push(wrap);
       explodeItems.push({ mesh: wrap, base: { x: 0, y: 0, z: 0 }, vec: { x: 220 + i * 25, y: 0, z: 60 } });
 
       const dg = new THREE.Group();
@@ -865,12 +900,16 @@
     const leftDoorPivot = new THREE.Group();
     leftDoorPivot.position.set(662, 0, 390.5);
     scene.add(leftDoorPivot);
+    frontElements.push(leftDoorPivot);
+    leftDoorPivot.add(leftDoorDrillGroup);
     addAABB(0, 509, 70, 714, -8, 8, doorMat, leftDoorPivot, 0x38bdf8, 0.45);
     explodeItems.push({ mesh: leftDoorPivot, base: { x: 662, y: 0, z: 390.5 }, vec: { x: 0, y: 0, z: 180 } });
 
     const rightDoorPivot = new THREE.Group();
     rightDoorPivot.position.set(1683, 0, 390.5);
     scene.add(rightDoorPivot);
+    frontElements.push(rightDoorPivot);
+    rightDoorPivot.add(rightDoorDrillGroup);
     addAABB(-509, 0, 70, 714, -8, 8, doorMat, rightDoorPivot, 0x38bdf8, 0.45);
     explodeItems.push({ mesh: rightDoorPivot, base: { x: 1683, y: 0, z: 390.5 }, vec: { x: 80, y: 0, z: 180 } });
 
@@ -888,6 +927,221 @@
     for (const zc of [-200, 200]) {
       addBoltDot(-623, 678, zc, 'x', section2Assembly);
       addBoltDot( 623, 678, zc, 'x', section2Assembly);
+    }
+
+    // =========================================================
+    // 6. DRILLING & FASTENERS OVERLAY (DRILLING_MAP.md)
+    // =========================================================
+    function addCylAxis(x, y, z, r, len, axis, mat, parent = drillingGroup) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), mat);
+      if (axis === 'x') m.rotation.z = Math.PI / 2;
+      if (axis === 'z') m.rotation.x = Math.PI / 2;
+      m.position.set(x, y, z);
+      parent.add(m);
+      return m;
+    }
+
+    // Конфирмат 7×50: ось начинается от наружной пласти (face) внутрь детали по направлению dir (+1 или -1)
+    function addConfirmat(x, y, z, axis, dir = 1, parent = drillingGroup, len = 46) {
+      const cx = x + (axis === 'x' ? dir * (len / 2 - 1) : 0);
+      const cy = y + (axis === 'y' ? dir * (len / 2 - 1) : 0);
+      const cz = z + (axis === 'z' ? dir * (len / 2 - 1) : 0);
+      addCylAxis(cx, cy, cz, 4.0, len, axis, confirmatMat, parent);
+      const hx = x - (axis === 'x' ? dir * 1.2 : 0);
+      const hy = y - (axis === 'y' ? dir * 1.2 : 0);
+      const hz = z - (axis === 'z' ? dir * 1.2 : 0);
+      addCylAxis(hx, hy, hz, 6.2, 2.4, axis, confirmatMat, parent);
+    }
+
+    function addDowel(x, y, z, axis, parent = drillingGroup) {
+      addCylAxis(x, y, z, 4.4, 30, axis, dowelMat, parent);
+    }
+
+    // Уголок 30×30 мм под горизонтальной плоскостью yTop (vertDir = -1)
+    function addBracket30(wx, yTop, wz, axis, dir = 1, parent = drillingGroup) {
+      const w = 24, arm = 30, t = 3.2;
+      if (axis === 'x') {
+        const vx1 = dir > 0 ? wx : wx - t;
+        const vx2 = dir > 0 ? wx + t : wx;
+        const hx1 = dir > 0 ? wx : wx - arm;
+        const hx2 = dir > 0 ? wx + arm : wx;
+        addAABB(vx1, vx2, yTop - arm, yTop, wz - w / 2, wz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.7);
+        addAABB(hx1, hx2, yTop - t, yTop, wz - w / 2, wz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.7);
+      } else {
+        const vz1 = dir > 0 ? wz : wz - t;
+        const vz2 = dir > 0 ? wz + t : wz;
+        const hz1 = dir > 0 ? wz : wz - arm;
+        const hz2 = dir > 0 ? wz + arm : wz;
+        addAABB(wx - w / 2, wx + w / 2, yTop - arm, yTop, vz1, vz2, bracketDrillMat, parent, 0xfef08a, 0.7);
+        addAABB(wx - w / 2, wx + w / 2, yTop - t, yTop, hz1, hz2, bracketDrillMat, parent, 0xfef08a, 0.7);
+      }
+    }
+
+    function addFootMarker(x, z) {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(11, 17, 16), hingeDrillMat);
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(x, 11.2, z);
+      drillingGroup.add(ring);
+    }
+
+    function addInsertM6(faceX, y, z, dirToGap) {
+      addCylAxis(faceX - dirToGap * 6.75, y, z, 5.2, 13.5, 'x', m6DrillMat, drillingGroup);
+      addCylAxis(faceX + dirToGap * 0.8, y, z, 6.8, 1.8, 'x', m6DrillMat, drillingGroup);
+    }
+
+    function addShelfPin(x, y, z, dirX) {
+      addCylAxis(x - dirX * 4.5, y, z, 2.8, 9, 'x', shelfPinMat, drillingGroup);
+      addCylAxis(x + dirX * 6.0, y, z, 3.8, 12, 'x', shelfPinMat, drillingGroup);
+    }
+
+    function addHingePlate(x, y, z, dirX) {
+      const px1 = dirX > 0 ? x : x - 3;
+      const px2 = dirX > 0 ? x + 3 : x;
+      addAABB(px1, px2, y - 22, y + 22, z - 8, z + 8, hingeDrillMat, drillingGroup, 0xfef08a, 0.8);
+    }
+
+    function addHingeCup(x, y, z, parent) {
+      addCylAxis(x, y, z, 17.5, 4, 'z', hingeDrillMat, parent);
+    }
+
+    function addSlideLine(x1, x2, y, z) {
+      addAABB(x1, x2, y - 2.2, y + 2.2, z - 1.5, z + 1.5, shelfPinMat, drillingGroup, 0xe9d5ff, 0.85);
+    }
+
+    // 6.1. Маркеры 20 опор М8 (Y = 11 мм)
+    for (const zf of [-280, 320, 920, 1480]) addFootMarker(-1677, zf);
+    for (const xf of [-668, 668, 1677]) { addFootMarker(xf, -280); addFootMarker(xf, 280); }
+    for (const xf of [-652, 652]) { addFootMarker(xf, -200); addFootMarker(xf, 200); }
+    for (const xf of [-1580, -1285]) { addFootMarker(xf, 1572); addFootMarker(xf, 1240); }
+    addFootMarker(1172.5, -352);
+    addFootMarker(1172.5, 332);
+
+    // 6.2. Стяжка 6-Л+6-УЛ / 6-П+6-УП (саморезы 4×30) и 4 футорки М6×13
+    for (const zf of [-200, 200]) {
+      addInsertM6(-644, 678, zf, 1);
+      addInsertM6( 644, 678, zf, -1);
+    }
+    for (const yf of [50, 210, 410, 620]) {
+      for (const zf of [260, 0, -280]) {
+        if (yf === 620 && zf === 0) continue;
+        addCylAxis(-660, yf, zf, 3.0, 30, 'x', confirmatMat, drillingGroup);
+        addCylAxis( 660, yf, zf, 3.0, 30, 'x', confirmatMat, drillingGroup);
+      }
+    }
+
+    // 6.3. Модуль 1: царги 4, ребра 16–18 и 14 уголков под Поз. 1
+    for (const yf of [107, 193, 595, 681]) {
+      addConfirmat(-1685, yf, -352, 'x', 1);
+      addConfirmat( -660, yf, -352, 'x', -1);
+    }
+    // Поз. 16 (Z=292)
+    addConfirmat(-1685, 678, 292, 'x', 1);
+    addConfirmat( -660, 678, 292, 'x', -1);
+    addDowel(-1669, 658, 292, 'x'); addDowel(-1669, 698, 292, 'x');
+    addDowel( -676, 658, 292, 'x'); addDowel( -676, 698, 292, 'x');
+    // Поз. 17 (X=-1318)
+    addConfirmat(-1318, 678,  284, 'z', 1);
+    addConfirmat(-1318, 678, 1248, 'z', -1);
+    addDowel(-1318, 656,  300, 'z'); addDowel(-1318, 700,  300, 'z');
+    addDowel(-1318, 656, 1232, 'z'); addDowel(-1318, 700, 1232, 'z');
+    // Поз. 18 (Z=766)
+    addConfirmat(-1685, 678, 766, 'x', 1);
+    addConfirmat(-1310, 678, 766, 'x', -1);
+    addDowel(-1669, 656, 766, 'x'); addDowel(-1669, 700, 766, 'x');
+    addDowel(-1326, 656, 766, 'x'); addDowel(-1326, 700, 766, 'x');
+    // 14 уголков 30×30 Модуля 1 (под Поз. 1 на Y=718)
+    for (const xb of [-1500, -1172, -840]) addBracket30(xb, 718, 284, 'z', -1);
+    for (const zb of [450, 760, 1080]) addBracket30(-1326, 718, zb, 'x', -1);
+    addBracket30(-1500, 718, 758, 'z', -1);
+    for (const zb of [0, 520, 1000]) addBracket30(-1669, 718, zb, 'x', 1);
+    for (const zb of [-180, 140]) addBracket30(-676, 718, zb, 'x', -1);
+    addBracket30(-1450, 718, 1564, 'z', -1);
+    addBracket30(-1450, 718, 1248, 'z', 1);
+
+    // 6.4. Левая тумба (+X): каркас, цоколь и оси направляющих
+    for (const yf of [70, 270, 470, 670]) {
+      addConfirmat(-1685, yf, 1572, 'x', 1);
+      addConfirmat(-1685, yf, 1240, 'x', 1);
+    }
+    for (const xf of [-1310, -1450, -1590]) {
+      addConfirmat(xf, 78, 1580, 'z', -1);
+      addConfirmat(xf, 78, 1232, 'z', 1);
+    }
+    addConfirmat(-1685, 78, 1480, 'x', 1);
+    addConfirmat(-1685, 78, 1332, 'x', 1);
+    // Цоколь 8-Ц
+    addConfirmat(-1278, 40, 1232, 'z', 1);
+    addDowel(-1278, 40, 1564, 'z');
+    addBracket30(-1286, 70, 1320, 'x', -1);
+    addBracket30(-1286, 70, 1490, 'x', -1);
+    // 4 линии осей направляющих 400 мм (Y = 150, 312, 474, 636 мм)
+    for (const ys of [150, 312, 474, 636]) {
+      addSlideLine(-1630, -1232, ys, 1562.5);
+      addSlideLine(-1630, -1232, ys, 1249.5);
+    }
+
+    // 6.5. Модуль 3: правая тумба, полки Ø5 (вразбежку на Поз. 13), петли Ø35
+    for (const yf of [50, 230, 430, 670]) {
+      addConfirmat( 660, yf, -352, 'x', 1);
+      addConfirmat(1685, yf, -352, 'x', -1);
+    }
+    for (const zf of [280, 20, -240]) {
+      addConfirmat( 660, 78, zf, 'x', 1);
+      addConfirmat(1685, 78, zf, 'x', -1);
+    }
+    for (const xf of [856, 1056, 1289, 1489]) addConfirmat(xf, 78, -360, 'z', 1);
+    // Цоколь 11
+    addConfirmat(660, 40, 332, 'x', 1);
+    addDowel(1669, 40, 332, 'x');
+    for (const xb of [796, 1172.5, 1546]) addBracket30(xb, 70, 324, 'z', -1);
+    // Перегородка 13 (снизу через 10, сзади через 9)
+    for (const zf of [280, 20, -240]) addConfirmat(1172.5, 70, zf, 'y', 1);
+    for (const yf of [190, 400, 620]) addConfirmat(1172.5, yf, -360, 'z', 1);
+    // 6 уголков под Поз. 3т (Y = 718)
+    for (const zb of [-180, 160]) {
+      addBracket30( 676, 718, zb, 'x', 1);
+      addBracket30(1669, 718, zb, 'x', -1);
+    }
+    addBracket30(1164.5, 718, 0, 'x', -1);
+    addBracket30(1180.5, 718, 0, 'x', 1);
+    // Полкодержатели Ø5 мм (Y = 283.5, 499.5) — на Поз. 13 со смещением 32 мм между отсеками!
+    for (const yp of [283.5, 499.5]) {
+      addShelfPin( 676, yp,  300, 1); addShelfPin( 676, yp, -275, 1);
+      addShelfPin(1669, yp,  300, -1); addShelfPin(1669, yp, -275, -1);
+      addShelfPin(1164.5, yp, 300, -1); addShelfPin(1164.5, yp, -275, -1);
+      addShelfPin(1180.5, yp, 268,  1); addShelfPin(1180.5, yp, -243,  1);
+    }
+    // 6 ответных планок на боковинах + 6 чашек Ø35 на дверях Поз. 15
+    for (const yh of [180, 392, 604]) {
+      addHingePlate( 676, yh, 343, 1);
+      addHingePlate(1669, yh, 343, -1);
+      addHingeCup( 22, yh, -7, leftDoorDrillGroup);
+      addHingeCup(-22, yh, -7, rightDoorDrillGroup);
+    }
+
+    // 6.6. Секция 2 (внутри sec2DrillingGroup — поднимается вместе со Секцией 2!)
+    for (const sx of [-1, 1]) {
+      for (const sz of [-1, 1]) {
+        addConfirmat(sx * 633, 678, sz * 300, 'z', -sz, sec2DrillingGroup);
+        addDowel(sx * 633, 656, sz * 284, 'z', sec2DrillingGroup);
+        addDowel(sx * 633, 700, sz * 284, 'z', sec2DrillingGroup);
+      }
+      // Боковые демпферные полосы 3 мм на Поз. 20 (X = ±641..±644) и винты М6×30
+      addAABB(sx > 0 ? 641.2 : -643.8, sx > 0 ? 643.8 : -641.2, 639, 717, -280, 280, damperStripMat, sec2DrillingGroup, 0x22d3ee, 0.7);
+      for (const zc of [-200, 200]) {
+        addCylAxis(sx * 633, 678, zc, 4.2, 30, 'x', m6DrillMat, sec2DrillingGroup);
+      }
+      for (const zb of [-104, 104]) {
+        addBracket30(sx * 625, 718, zb, 'x', -sx, sec2DrillingGroup);
+      }
+    }
+    for (const xb of [-421, 0, 421]) {
+      addBracket30(xb, 718,  284, 'z', -1, sec2DrillingGroup);
+      addBracket30(xb, 718, -284, 'z',  1, sec2DrillingGroup);
+    }
+    for (const xd of [-480, -160, 160, 480]) {
+      addDowel(xd, 718,  292, 'y', sec2DrillingGroup);
+      addDowel(xd, 718, -292, 'y', sec2DrillingGroup);
     }
 
     // =========================================================
@@ -946,6 +1200,8 @@
     let areWallsVisible = true;
     let showDims = true;
     let isXray = false;
+    let areFrontsVisible = true;
+    let showDrilling = false;
 
     let targetSec2Y = 0;
     let targetSec2Z = 0;
@@ -1041,6 +1297,22 @@
       topMat.depthWrite = !isXray;
       if (isXray && !areTopsVisible) window.toggleTops();
       document.getElementById('btn-xray').classList.toggle('active', isXray);
+    };
+
+    window.toggleFronts = function() {
+      areFrontsVisible = !areFrontsVisible;
+      frontElements.forEach(el => el.visible = areFrontsVisible);
+      document.getElementById('btn-fronts').classList.toggle('active', areFrontsVisible);
+    };
+
+    window.toggleDrilling = function() {
+      showDrilling = !showDrilling;
+      drillingGroup.visible = showDrilling;
+      sec2DrillingGroup.visible = showDrilling;
+      leftDoorDrillGroup.visible = showDrilling;
+      rightDoorDrillGroup.visible = showDrilling;
+      document.getElementById('btn-drilling').classList.toggle('active', showDrilling);
+      document.getElementById('drilling-legend').style.display = showDrilling ? 'flex' : 'none';
     };
 
     window.setExplode = function(val) {
