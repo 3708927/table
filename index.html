@@ -351,7 +351,7 @@
             <span style="color:#34d399;">750.0 мм</span>
           </div>
           <div class="joint-item-desc">
-            Полка кармана опущена на 22 мм (20 мм труба + 2 мм демпфер). Боковые щечки сами центрируют секцию, снизу фиксирует барашек М6.
+            Полка кармана опущена на 22 мм (20 мм труба + 2 мм демпфер). Просвет между щечками 44 мм (под антискрип-ленту и покраску), снизу фиксирует барашек М6.
           </div>
         </div>
 
@@ -391,7 +391,7 @@
             <span style="color:#34d399;">Жесткий контур</span>
           </div>
           <div class="joint-item-desc">
-            Две задние царги 993×160 мм + передняя стальная траверса М-3 (993 мм) исключают диагональное скручивание боковин.
+            Две задние царги 993×160 мм + передняя стальная траверса М-3 (993 мм, фланцы 40×70 мм) исключают диагональное скручивание боковин.
           </div>
         </div>
       </div>
@@ -439,9 +439,10 @@
             <tr class="steel-row"><td>М-1</td><td>Сварная рама левого Г-стола</td><td>993 × 1224 (40×20)</td><td>1</td></tr>
             <tr class="steel-row"><td>М-2</td><td>Балки съемного блока С2</td><td>1306 (труба 40×20)</td><td>2</td></tr>
             <tr class="steel-row"><td>М-3</td><td>Траверса передняя стола 3</td><td>993 (труба 40×20)</td><td>1</td></tr>
-            <tr class="steel-row"><td>К-2</td><td>Сварные П-карманы ловители</td><td>70 × 74 × 40 (t=4)</td><td>4</td></tr>
+            <tr class="steel-row"><td>К-2</td><td>Сварные П-карманы ловители</td><td>70 × 74 × 40 (просвет 44, t=4)</td><td>4</td></tr>
           </tbody>
         </table>
+        <button class="btn" id="btn-export-csv" style="width:100%; margin-top:10px;" onclick="exportSpecCSV()">Скачать ведомость (CSV для Excel)</button>
       </div>
 
     </div>
@@ -800,11 +801,12 @@
 
     // =========================================================
     // 4. WELDED FRONT TIE-BEAM M-3 (Desk 3, L = 993 мм, Z = 340..380 — заподлицо с боковинами!)
+    // Flanges: 40 × 70 × 4 мм (Y = 628..698)
     // =========================================================
     const m3Exp = { x: 40, y: 100, z: 20 };
     addAABB( 676, 1669, 698, 718, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
-    addAABB( 676,  680, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
-    addAABB(1665, 1669, 668, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
+    addAABB( 676,  680, 628, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
+    addAABB(1665, 1669, 628, 698, 340, 380, steelMat, scene, 0xbae6fd, 0.8, m3Exp);
 
     // =========================================================
     // 5. REMOVABLE SECTION 2 BEAMS M-2 (Bolted permanently to Top 2!)
@@ -818,20 +820,20 @@
     // Exact bearing height: steel shelf top Y = 696 + 2mm elastomer damper = 698.0 mm!
     // =========================================================
     for (const zc of [-220, 220]) {
-      // Left U-Pocket (at X = -660)
+      // Left U-Pocket (at X = -660, 44mm inner clearance between cheeks)
       addAABB(-660, -656, 638, 712, zc - 35, zc + 35, pocketMat, scene, 0xfef08a, 0.8); // Backplate 4mm
-      addAABB(-656, -620, 692, 696, zc - 25, zc + 25, pocketMat, scene, 0xfef08a, 0.8); // Lowered Shelf
-      addAABB(-656, -620, 696, 698, zc - 21, zc + 21, damperMat, scene, 0x6ee7b7, 0.6); // 2mm Damper Pad
-      addAABB(-656, -620, 696, 712, zc - 25, zc - 21, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 1
-      addAABB(-656, -620, 696, 712, zc + 21, zc + 25, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 2
+      addAABB(-656, -620, 692, 696, zc - 26, zc + 26, pocketMat, scene, 0xfef08a, 0.8); // Lowered Shelf (52mm)
+      addAABB(-656, -620, 696, 698, zc - 22, zc + 22, damperMat, scene, 0x6ee7b7, 0.6); // 2mm Damper Pad
+      addAABB(-656, -620, 696, 712, zc - 26, zc - 22, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 1
+      addAABB(-656, -620, 696, 712, zc + 22, zc + 26, pocketMat, scene, 0xfef08a, 0.8); // Guide cheek 2
       addBoltDot(-638, 686, zc, 'y'); // Hand Thumbscrew M6 underneath!
 
-      // Right U-Pocket (at X = +660)
+      // Right U-Pocket (at X = +660, 44mm inner clearance between cheeks)
       addAABB(656, 660, 638, 712, zc - 35, zc + 35, pocketMat, scene, 0xfef08a, 0.8);
-      addAABB(620, 656, 692, 696, zc - 25, zc + 25, pocketMat, scene, 0xfef08a, 0.8);
-      addAABB(620, 656, 696, 698, zc - 21, zc + 21, damperMat, scene, 0x6ee7b7, 0.6);
-      addAABB(620, 656, 696, 712, zc - 25, zc - 21, pocketMat, scene, 0xfef08a, 0.8);
-      addAABB(620, 656, 696, 712, zc + 21, zc + 25, pocketMat, scene, 0xfef08a, 0.8);
+      addAABB(620, 656, 692, 696, zc - 26, zc + 26, pocketMat, scene, 0xfef08a, 0.8);
+      addAABB(620, 656, 696, 698, zc - 22, zc + 22, damperMat, scene, 0x6ee7b7, 0.6);
+      addAABB(620, 656, 696, 712, zc - 26, zc - 22, pocketMat, scene, 0xfef08a, 0.8);
+      addAABB(620, 656, 696, 712, zc + 22, zc + 26, pocketMat, scene, 0xfef08a, 0.8);
       addBoltDot(638, 686, zc, 'y');
     }
 
@@ -972,10 +974,13 @@
       cargaMat.color.setHex(d.carga);
     };
 
+    const DEFAULT_OVERLAY_TITLE = document.getElementById('overlay-title').innerText;
+    const DEFAULT_OVERLAY_DESC = document.getElementById('overlay-desc').innerText;
+
     const nodeViews = {
       1: {
         title: "Узел 1: Сварные П-карманы К-2 и посадка Секции 2",
-        desc: "Полка П-кармана находится на высоте 696 мм + 2 мм зеленый эластомерный демпфер = 698 мм. Стальная балка 40×20 (высота 20 мм) ложится на демпфер без пересечений, выводя верх столешницы С2 ровно в 750.0 мм.",
+        desc: "Полка П-кармана на высоте 696 мм + 2 мм демпфер = 698 мм. Просвет между щечками 44 мм (под ленту антискрип 1 мм и краску) выводит верх столешницы С2 ровно в 750.0 мм.",
         pos: [-260, 620, 620],
         target: [-645, 695, 220],
         xray: true
@@ -1003,7 +1008,7 @@
       },
       5: {
         title: "Узел 5: Правый стол (двойные царги + стальная траверса М-3)",
-        desc: "Две задние царги 993×160 мм держат продольную жесткость, а передняя сварная траверса М-3 (993 мм) связывает боковины спереди под столешницей.",
+        desc: "Две задние царги 993×160 мм держат продольную жесткость, а передняя сварная траверса М-3 (993 мм, фланцы 40×70 мм по 2 болта М6) связывает боковины спереди под столешницей.",
         pos: [1150, 520, 1150],
         target: [1170, 560, 0],
         xray: true
@@ -1022,10 +1027,39 @@
 
     window.setCameraPreset = function(mode) {
       document.querySelectorAll('.joint-item').forEach(i => i.classList.remove('active'));
+      document.getElementById('overlay-title').innerText = DEFAULT_OVERLAY_TITLE;
+      document.getElementById('overlay-desc').innerText = DEFAULT_OVERLAY_DESC;
       if (mode === 'iso') flyTo([1900, 2100, 3500], [-200, 380, 450]);
       else if (mode === 'top') flyTo([-100, 5200, 550], [-100, 0, 549]);
       else if (mode === 'bottom') flyTo([-300, -550, 1300], [-500, 700, 450]);
       else if (mode === 'front') flyTo([0, 760, 4300], [0, 420, 400]);
+    };
+
+    window.exportSpecCSV = function() {
+      const rows = [
+        ['Раздел', 'Поз.', 'Наименование', 'Чистовой размер (мм)', 'Пильный / ЧПУ размер (мм)', 'Кол-во', 'Материал / Кромка / Примечание'],
+        ['ЛДСП 32мм (16+16)', '1', 'Г-столешница левая цельная (ЧПУ)', '2000 x 1050 x 32 (полка 800, крыло 500, R50)', '1996 x 1046 (полка 796, крыло 496, R52)', '2 слоя', 'Сращивание 16+16; кромка ПВХ 2.0x35(42) по всему контуру вкл. R50'],
+        ['ЛДСП 32мм (16+16)', '2', 'Столешница центр (Съемная С2)', '1316 x 800 x 32', '1312 x 796', '2 слоя', 'Сращивание 16+16; кромка ПВХ 2.0x35(42) по 4 сторонам'],
+        ['ЛДСП 32мм (16+16)', '3т', 'Столешница правая (Модуль 3)', '1050 x 800 x 32', '1046 x 796', '2 слоя', 'Сращивание 16+16; кромка ПВХ 2.0x35(42) по 4 сторонам'],
+        ['ЛДСП 16мм', '3', 'Боковина левая цельная (монолит)', '1955 x 708 x 16', '1952 x 707', '1 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 1955 — ПВХ 1мм'],
+        ['ЛДСП 16мм', '6-Л, 6-П, 3б', 'Боковины внутренние и правая', '755 x 708 x 16', '752 x 707', '3 шт.', 'Перед 708 — ПВХ 2мм; зад 708 и низ 755 — ПВХ 1мм'],
+        ['ЛДСП 16мм', '8', 'Опора передняя вкладная крыла', '439 x 708 x 16', '437 x 707', '1 шт.', 'Правый 708 — ПВХ 2мм; низ 439 — ПВХ 1мм'],
+        ['ЛДСП 16мм', '4', 'Царги задние двойные (верх + низ)', '993 x 160 x 16', '993 x 158', '4 шт.', 'Две длинные стороны 993 — ПВХ 1мм; торцы 160 без кромки'],
+        ['Металлокаркас', 'М-1', 'Замкнутая сварная рама левого Г-стола', '993 x 1224 (высота 20)', 'Труба 40x20x2: 993 + 2x1184 + 2x359', '1 шт.', 'Косынка 80x80x4 внутри; 4 уха 40x30x4; отв. d13/d5 и сбоку d13/d6.5'],
+        ['Металлокаркас', 'М-2', 'Балки съемного блока Секции 2', '1306 x 40 x 20', 'Труба 40x20x2: 1306 мм', '2 шт.', '5 пар отв. d13/d6.5; 2 резьбовые бонки М6 в 15 мм от торцов; заглушки 40x20'],
+        ['Металлокаркас', 'М-3', 'Передняя сварная траверса Модуля 3', '993 x 40 x 20 (фланцы 40x70)', 'Труба 40x20x2: 993 мм', '1 шт.', 'Фланцы 40x70x4 по 2 отв. d6.5; 4 пары отв. d13/d5'],
+        ['Металлокаркас', 'К-2', 'Сварные П-карманы ловители', '70 x 74 x 40 (просвет 44, t=4)', 'Спинка 70x74x4; полка 52x36x4; щечки 36x16x4', '4 шт.', 'Отв. d7 под барашек М6 по центру полки; заходная фаска 3x45; демпфер 2мм']
+      ];
+      const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'table_specification.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     };
 
     window.addEventListener('resize', () => {
