@@ -408,14 +408,14 @@
   <header id="app-topbar">
     <div class="brand">
       <span class="brand-title">Угловой стол 3420 × 2000 × 750 мм</span>
-      <span class="brand-pill">5 листов 2750×1830 · 80 деталей · Офлайн</span>
+      <span class="brand-pill">5 листов 2750×1830 · 70 деталей · Офлайн</span>
     </div>
     <nav class="main-tabs" role="tablist">
       <button class="nav-tab active" id="nav-3d" onclick="openMainTab('tab-3d', this)">1. 3D-модель</button>
       <button class="nav-tab" id="nav-overview" onclick="openMainTab('tab-overview', this)">2. Обзор и 2D-план</button>
       <button class="nav-tab" id="nav-cutlist" onclick="openMainTab('tab-cutlist', this)">3. Раскрой (5 листов)</button>
       <button class="nav-tab" id="nav-drilling" onclick="openMainTab('tab-drilling', this)">4. Присадка и «Лего»</button>
-      <button class="nav-tab" id="nav-shopping" onclick="openMainTab('tab-shopping', this)">5. Покупки <span id="nav-shop-badge" style="color:#6ee7b7;">0/23</span></button>
+      <button class="nav-tab" id="nav-shopping" onclick="openMainTab('tab-shopping', this)">5. Покупки <span id="nav-shop-badge" style="color:#6ee7b7;">0/25</span></button>
       <button class="nav-tab" id="nav-review" onclick="openMainTab('tab-review', this)">6. В цех / PDF</button>
     </nav>
     <div class="top-actions">
@@ -496,9 +496,9 @@
           <button class="btn" id="btn-drilling" onclick="toggleDrilling()">Присадка и крепежи</button>
         </div>
         <div id="drilling-legend" style="display: none; flex-wrap: wrap; gap: 6px 10px; font-size: 0.68rem; color: #cbd5e1; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border);">
-          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#ef4444;"></i>Конфирматы 7×50 (40 шт.)</span>
-          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#22c55e;"></i>Шканты 8×30</span>
-          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#f59e0b;"></i>Уголки 30×30 (78 шт.)</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#ef4444;"></i>Конфирматы 7×50 (44 шт.)</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#22c55e;"></i>Шканты 8×30 (56 шт.)</span>
+          <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#f59e0b;"></i>Уголки 30×30 (64) + 90×40 (14) + 40×40 (14)</span>
           <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#38bdf8;"></i>Футорки М6 / демпфер 3 мм</span>
           <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#c084fc;"></i>Полки Ø5 / оси направл.</span>
           <span style="display:flex;align-items:center;gap:4px;"><i class="dot" style="background:#facc15;"></i>Петли Ø35 / 17 опор М6</span>
@@ -568,11 +568,11 @@
 
         <div class="joint-item" onclick="focusNode(6, this)">
           <div class="joint-item-header">
-            <span>Узел 6: П-короб 150 мм (4 блока по 3 поста, LED верх + низ)</span>
-            <span style="color:#fbbf24;">3 стены · 120 мм</span>
+            <span>Узел 6: П-короб 150 мм (перевязка углов, без 23-В)</span>
+            <span style="color:#fbbf24;">90×40 + 40×40</span>
           </div>
           <div class="joint-item-desc">
-            Короб 70×150 мм со съемной полочкой 120 мм (козырек 50 мм). Полость 54 мм под 4 блока по 3 поста (розетки 220V и выключатели у центра) и 2-зонная LED-подсветка (на стенке 21-* и подстолье).
+            Стенки 21-К/Б продлены до задней стены (Т-стык на 4 скрытых конфирматах, паз 30×30 под кабель) и перевязаны крышками 22-Л/П (1050 мм). Вместо 23-В — сквозной канал 54 мм на 14 уголках 90×40 и 14 уголках 40×40 вверху.
           </div>
         </div>
       </div>
@@ -628,9 +628,9 @@
             <tr><td>15</td><td>Фасады дверей Tip-On (право, 16)</td><td>644 × 509</td><td>2</td></tr>
             <tr class="rib-row"><td>16–18</td><td>Ребра на излом левого угла (80 мм, 100 мм)</td><td>993 / 932 / 343 × 80</td><td>3</td></tr>
             <tr class="rib-row"><td>19–20</td><td>Подвесное подстолье Секции 2 (80 мм)</td><td>1282 / 568 × 80</td><td>4</td></tr>
-            <tr><td>21</td><td>Стенки П-короба 150 мм (бок / зад)</td><td>1930 / 1316 / 980 / 730 × 134</td><td>5</td></tr>
-            <tr><td>22</td><td>Съемная крышка-полочка короба (120 мм)</td><td>2000 / 1316 / 930 / 800 × 120</td><td>5</td></tr>
-            <tr><td>23</td><td>Торцы (23-Т) и опоры короба (23-В)</td><td>70 / 54 × 134</td><td>12</td></tr>
+            <tr><td>21</td><td>Стенки П-короба 150 мм (Т-стык углов)</td><td>1984 / 1316 / 980 / 784 × 134</td><td>5</td></tr>
+            <tr><td>22</td><td>Крышка-полочка (перевязка 1050)</td><td>1880 / 1316 / 1050 / 680 × 120</td><td>5</td></tr>
+            <tr><td>23-Т</td><td>Видовые торцы короба (без 23-В)</td><td>70 × 134</td><td>2</td></tr>
           </tbody>
         </table>
         <button class="btn" id="btn-export-csv" style="width:100%; margin-top:10px;" onclick="exportSpecCSV()">Скачать ведомость (CSV для Excel)</button>
@@ -703,12 +703,12 @@
           <rect x="662" y="382" width="509" height="16" fill="#34d399" opacity="0.55"/>
           <rect x="1174" y="382" width="509" height="16" fill="#34d399" opacity="0.55"/>
 
-          <!-- 3-Wall Perimeter Box & 120mm Mini-Shelf (50mm overhang) -->
-          <rect x="-1710" y="-400" width="120" height="2000" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="3"/>
-          <rect x="-1590" y="-400" width="930" height="120" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="3"/>
+          <!-- 3-Wall Perimeter Box & 120mm Mini-Shelf (50mm overhang, corner-interlocking lids) -->
+          <rect x="-1710" y="-280" width="120" height="1880" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="3"/>
+          <rect x="-1710" y="-400" width="1050" height="120" fill="rgba(251,191,36,0.24)" stroke="#fbbf24" stroke-width="3"/>
           <rect x="-658" y="-400" width="1316" height="120" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="3"/>
-          <rect x="660" y="-400" width="930" height="120" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="3"/>
-          <rect x="1590" y="-400" width="120" height="800" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="3"/>
+          <rect x="660" y="-400" width="1050" height="120" fill="rgba(251,191,36,0.24)" stroke="#fbbf24" stroke-width="3"/>
+          <rect x="1590" y="-280" width="120" height="680" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="3"/>
           <!-- 4x Triple-Gang Outlet & Switch Markers (clean unbroken tabletops) -->
           <rect x="-1648" y="1225" width="28" height="230" fill="#f59e0b"/>
           <rect x="-1005" y="-338" width="230" height="28" fill="#f59e0b"/>
@@ -758,7 +758,7 @@
           <li><strong>Левая тумба с выдвижением внутрь комнаты (<code>+X</code>):</strong> 4 ящика <code>Tip-On</code> (направляющие <code>400 мм</code>) на конце левого крыла с чистыми боковинами <code>8 / 8-В</code> без видимых конфирматов (дно <code>8-Д</code> и цоколь <code>8-Ц</code> на скрытых уголках <code>30×30</code> снизу).</li>
           <li><strong>Съемный центр (<code>Секция 2</code>) на монолитных опорах <code>32 мм</code>:</strong> склеенные щиты <code>6-Л (6-Л+6-УЛ)</code> и <code>6-П (6-П+6-УП)</code> с единой широкой кромкой <code>ПВХ 2.0×35(42)</code> напрямую держат края столешницы <code>Поз. 2</code>, а замкнутое подстолье <code>19–20</code> висит внутри проема <code>1288 мм</code> (зазор <code>3 мм</code> + демпфер) и крепится <code>4</code> барашками <code>М6 × 30</code>.</li>
           <li><strong>Правая тумба для хранения:</strong> цельная спинка <code>993 × 708 мм</code>, перегородка <code>Поз. 13</code> + <strong>поперечина под ней <code>11-Ц</code></strong> (разгружает центр дна <code>10</code>), <code>2</code> съемные полки посередине (<code>4</code> отсека по <code>308 мм</code>), <code>2</code> двери <code>Tip-On</code> на <code>4</code> петлях без пружины.</li>
-          <li><strong>П-короб <code>150 мм</code> с полочкой <code>120 мм</code> и 2-зонной LED:</strong> полость <code>54 мм</code> с <code>4</code> тройными блоками (<code>21-К</code> у края крыла, <code>21-Л/П</code> у центра С2 с выключателями, <code>21-Б</code> справа), вылет полочки <code>50 мм</code> скрывает верхний профиль <code>45°</code>, плюс вторая зона LED под ребрами подстолья <code>16, 17, 19</code>.</li>
+          <li><strong>П-короб <code>150 мм</code> с перевязкой углов и без перемычек:</strong> боковые стенки <code>21-К/Б</code> доведены до задней стены (Т-стык на <code>4</code> скрытых конфирматах, пазы <code>30×30</code> под провод), сверху перевязаны крышками <code>22-Л/П</code> (<code>1050 мм</code>). Без <code>23-В</code> (<code>70</code> деталей) — на <code>14</code> уголках <code>90×40</code> снизу + <code>14</code> перевернутых <code>40×40</code> вверху, внутри полностью сквозной кабель-канал <code>54 мм</code>.</li>
           <li><strong>Плинтус и чистые столешницы:</strong> отступ боковин от стен <code>25 мм</code> (под плинтус <code>20 × 70 мм</code>), кабель-канал сзади <code>40 мм</code>, столешницы <code>32 мм</code> без сквозных отверстий.</li>
         </ul>
       </div>
@@ -771,7 +771,7 @@
           <li><strong>Шаг 2 (каркасы М1 и М3 со скрытым крепежом):</strong> собрать М1 (<code>3, 4, 6-Л, 8, 8-В, 8-Д, 8-Ц, 16–18</code>) и М3 (<code>6-П, 3б, 9, 10, 11, 13, 11-Ц</code>). К <code>6-Л / 6-П</code> узлы <code>4, 16, 9, 10, 11</code> крепить на шканты <code>8×30</code> + скрытые уголки <code>30×30</code>; дно <code>8-Д</code> и цоколь <code>8-Ц</code> — на скрытые уголки <code>30×30</code> снизу. В Модуле 3 <strong>сначала</strong> прикрутить <code>Поз. 13</code> снизу через <code>10</code> (<code>3</code> конфирмата <code>7×50</code> впотай!), и только <strong>потом</strong> поставить поперечину <code>11-Ц</code> под <code>13</code>.</li>
           <li><strong>Шаг 3 (столешницы и фурнитура М1/М3):</strong> закрепить <code>Поз. 1</code> и <code>Поз. 3т</code>, поставить направляющие <code>Push-to-Open</code> (короб <code>8-ЯП</code> на <code>+3 мм</code> за торец <code>+X</code>, передние <code>5×40</code> дна <code>8-ЯД</code> впотай!), ящики, <code>2</code> полки <code>14</code> посередине и двери <code>15</code> на <code>4</code> петли + <code>Tip-On</code>.</li>
           <li><strong>Шаг 4 (съемный центр С2):</strong> прикрутить рамку <code>19–20</code> к <code>Поз. 2</code> (отступ <code>100 / 17 мм</code>), наклеить фетр <code>2.0 мм</code> на <code>20</code>, вдвоем опустить С2 сверху на <code>6-Л / 6-П</code> и затянуть <code>4</code> барашка <code>М6 × 30</code>.</li>
-          <li><strong>Шаг 5 (П-короб и 2-зонная LED):</strong> врезать <code>12 × Ø68</code> в <code>21-К/Л/П/Б</code> (лапки <code>≥ 16 мм</code>), собрать <code>21+23</code> на шкантах (в С2 пазы в <code>23-В</code> открыты снизу!), закрепить уголками <code>30×30</code>, поставить <code>2</code> БП <code>24V</code>, приклеить профиль <code>45°</code> на <strong>стенку <code>21-*</code></strong> (не на крышку!) и под ребра <code>16, 17, 19</code> (с <code>DC</code> на С2), надеть крышки <code>22</code> на <code>16</code> шкантов вне зон <code>Ø68</code>.</li>
+          <li><strong>Шаг 5 (П-короб с перевязкой углов и 2-зонная LED):</strong> врезать <code>12 × Ø68</code> в <code>21-К/Л/П/Б</code> (лапки <code>≥ 16 мм</code>) и пазы <code>30×30</code> в <code>21-К/Б</code> (у <code>Z=-400</code>), стянуть Т-углы <code>4</code> скрытыми <code>7×50</code>, поставить <code>23-Т</code> на <code>4</code> уголка <code>30×30</code>, закрепить стенки <code>14</code> высокими уголками <code>90×40</code> и поставить <code>14</code> уголков <code>40×40</code> вверху (<code>Y=884</code>), уложить <code>2</code> БП <code>24V</code>, приклеить профиль <code>45°</code> на <strong>стенку <code>21-*</code></strong> и под ребра <code>16, 17, 19</code> (с <code>DC</code> на С2), надеть крышки <code>22</code> (<code>22-Л/П=1050</code>) на <code>16</code> сухих шкантов.</li>
         </ol>
       </div>
     </div>
@@ -780,7 +780,7 @@
   <!-- TAB 2: CUTLIST & CNC -->
   <section id="tab-cutlist" class="main-pane doc-pane"><div class="doc-container">
     <div class="card">
-      <h2>Полная спецификация деталей (80 заготовок из 5 листов <code>2750 × 1830 × 16 мм</code>)</h2>
+      <h2>Полная спецификация деталей (70 заготовок из 5 листов <code>2750 × 1830 × 16 мм</code>)</h2>
       <div class="info-box">
         <strong>Пильные (ЧПУ) размеры</strong> уже уменьшены на толщину кромки ПВХ (<code>-2 мм</code> на сторону с ПВХ <code>2 мм</code>, <code>-1 мм</code> на сторону с ПВХ <code>1 мм</code>).
       </div>
@@ -817,23 +817,22 @@
             <tr><td><strong>18</strong></td><td>Перемычка крыла (стоя)</td><td><code>343 × 80</code></td><td><code>343 × 79</code></td><td>1</td><td>Низ <code>343</code> — ПВХ 1мм (<code>Z=+758..+774</code>)</td></tr>
             <tr><td><strong>19</strong></td><td>Продольные ребра Секции 2 (стоя)</td><td><code>1282 × 80</code></td><td><code>1282 × 79</code></td><td>2</td><td>Низ <code>1282</code> — ПВХ 1мм (<code>Z=±284..±300</code>)</td></tr>
             <tr><td><strong>20</strong></td><td>Торцевые ребра Секции 2 (стоя)</td><td><code>568 × 80</code></td><td><code>568 × 79</code></td><td>2</td><td>Низ <code>568</code> — ПВХ 1мм</td></tr>
-            <tr><td><strong>21-К</strong></td><td>Стенка П-короба левая</td><td><code>1930 × 134</code></td><td><code>1930 × 133</code></td><td>1</td><td>Верх <code>1930</code> — ПВХ 1мм (врезка <code>Ø68</code>)</td></tr>
-            <tr><td><strong>21-Л, 21-П</strong></td><td>Стенки П-короба задние (М1 и М3)</td><td><code>980 × 134</code></td><td><code>979 × 133</code></td><td>2</td><td>Верх, стык С2 — ПВХ 1мм (врезка <code>Ø68</code>)</td></tr>
+            <tr><td><strong>21-К</strong></td><td>Стенка П-короба левая (Т-стык угла, паз <code>30×30</code>)</td><td><code>1984 × 134</code></td><td><code>1984 × 133</code></td><td>1</td><td>Верх <code>1984</code> — ПВХ 1мм (врезка <code>Ø68</code>, до <code>Z=-400</code>)</td></tr>
+            <tr><td><strong>21-Л, 21-П</strong></td><td>Стенки П-короба задние (Т-стык к <code>21-К/Б</code>)</td><td><code>980 × 134</code></td><td><code>979 × 133</code></td><td>2</td><td>Верх, стык С2 — ПВХ 1мм (врезка <code>Ø68</code>)</td></tr>
             <tr><td><strong>21-Ц</strong></td><td>Стенка короба центр (С2 под окном)</td><td><code>1316 × 134</code></td><td><code>1314 × 133</code></td><td>1</td><td>Верх, оба торца — ПВХ 1мм (без электрики)</td></tr>
-            <tr><td><strong>21-Б</strong></td><td>Стенка П-короба правая (врезка <code>Ø68</code>)</td><td><code>730 × 134</code></td><td><code>730 × 133</code></td><td>1</td><td>Верх <code>730</code> — ПВХ 1мм</td></tr>
-            <tr><td><strong>22-К</strong></td><td>Крышка-полочка съемная левая (вылет 50)</td><td><code>2000 × 120</code></td><td><code>1997 × 117</code></td><td>1</td><td>Перед/перед 120 — <strong>ПВХ 2мм</strong>; зад/угол — ПВХ 1мм</td></tr>
-            <tr><td><strong>22-Л, 22-П</strong></td><td>Крышки-полочки задние (М1 и М3)</td><td><code>930 × 120</code></td><td><code>929 × 117</code></td><td>2</td><td>Перед — <strong>ПВХ 2мм</strong>; зад к стене/стык — ПВХ 1мм</td></tr>
+            <tr><td><strong>21-Б</strong></td><td>Стенка П-короба правая (Т-стык угла, паз <code>30×30</code>)</td><td><code>784 × 134</code></td><td><code>784 × 133</code></td><td>1</td><td>Верх <code>784</code> — ПВХ 1мм (врезка <code>Ø68</code>, до <code>Z=-400</code>)</td></tr>
+            <tr><td><strong>22-К</strong></td><td>Крышка-полочка левая (стык <code>Z=-280</code>, вылет 50)</td><td><code>1880 × 120</code></td><td><code>1877 × 117</code></td><td>1</td><td>Перед/перед 120 — <strong>ПВХ 2мм</strong>; зад/стык к <code>22-Л</code> — ПВХ 1мм</td></tr>
+            <tr><td><strong>22-Л, 22-П</strong></td><td>Крышки задние (перевязка до стен 1050)</td><td><code>1050 × 120</code></td><td><code>1048 × 117</code></td><td>2</td><td>Перед — <strong>ПВХ 2мм</strong>; зад к стене/торцы — ПВХ 1мм</td></tr>
             <tr><td><strong>22-Ц</strong></td><td>Крышка-полочка центр (С2)</td><td><code>1316 × 120</code></td><td><code>1314 × 117</code></td><td>1</td><td>Перед — <strong>ПВХ 2мм</strong>; зад/торцы — ПВХ 1мм</td></tr>
-            <tr><td><strong>22-Б</strong></td><td>Крышка-полочка правая</td><td><code>800 × 120</code></td><td><code>797 × 117</code></td><td>1</td><td>Перед/перед 120 — <strong>ПВХ 2мм</strong>; зад/угол — ПВХ 1мм</td></tr>
-            <tr><td><strong>23-Т</strong></td><td>Видовые торцы П-короба</td><td><code>70 × 134</code></td><td><code>67 × 133</code></td><td>2</td><td>Лиц. <code>134</code> — <strong>ПВХ 2мм</strong>; зад/верх — ПВХ 1мм</td></tr>
-            <tr><td><strong>23-В</strong></td><td>Внутренние опоры полости короба</td><td><code>54 × 134</code></td><td><code>54 × 133</code></td><td>10</td><td>Верх <code>54</code> — ПВХ 1мм (в С2 пазы открыты снизу)</td></tr>
+            <tr><td><strong>22-Б</strong></td><td>Крышка-полочка правая (стык <code>Z=-280</code>)</td><td><code>680 × 120</code></td><td><code>677 × 117</code></td><td>1</td><td>Перед/перед 120 — <strong>ПВХ 2мм</strong>; зад/стык к <code>22-П</code> — ПВХ 1мм</td></tr>
+            <tr><td><strong>23-Т</strong></td><td>Видовые торцы П-короба (на <code>30×30</code>)</td><td><code>70 × 134</code></td><td><code>67 × 133</code></td><td>2</td><td>Лиц. <code>134</code> — <strong>ПВХ 2мм</strong>; зад/верх — ПВХ 1мм</td></tr>
           </tbody>
         </table>
       </div>
       <div class="kpi-row" style="margin-top:12px;">
         <span class="kpi">ПВХ 2.0×35(42): ~15.4 м (заказ 18 м)</span>
         <span class="kpi">ПВХ 2.0×19: ~20.9 м (заказ 25 м)</span>
-        <span class="kpi">ПВХ 1.0×19: ~47.0 м (заказ 55 м)</span>
+        <span class="kpi">ПВХ 1.0×19: ~46.6 м (заказ 55 м)</span>
       </div>
     </div>
 
@@ -886,7 +885,7 @@
             <tr><td><strong>Правая тумба (<code>9, 10, 11, 11-Ц, 13, 14, 15</code>)</strong></td><td><code>7×50</code>, <code>8×30</code>, <code>30×30</code>, <code>Ø5</code>, <code>110°</code></td><td>К <code>6-П</code> (32 мм): шканты <code>8×30</code> + <code>7</code> скрытых уголков; поперечина <strong><code>11-Ц</code></strong> под <code>13</code>: <code>4</code> уголка к <code>10</code> + <code>2</code> к <code>9/11</code>; полки <strong><code>y_loc = 381.5 мм</code></strong>; 4 петли <code>110°</code> без пружины (<code>110/534</code>) + <code>Tip-On</code></td><td>Центр дна <code>10</code> опирается на <code>11-Ц</code>; отверстия на <code>13</code> вразбежку (80/655 и 112/623)</td></tr>
             <tr><td><strong>Секция 2 (<code>19–20</code>)</strong></td><td><code>7×50</code>, <code>М6×30</code>, <code>30×30</code></td><td>В <code>Поз. 20</code>: <code>Ø7.0 мм</code> в <code>40 мм</code> от верха, <code>84 мм</code> от углов (шаг <code>400</code>). Под <code>Поз. 2</code>: отступ <code>100</code> (перед/зад) и <code>17</code> (бока) + <code>10</code> уголков <code>30×30</code></td><td>На внешние пласти <code>Поз. 20</code> наклеить фетр <code>2.0 мм</code> (зазор <code>1 мм</code> для опускания)</td></tr>
             <tr><td><strong>Склейка <code>32 мм</code></strong></td><td>ПВА D3 + <code>4×30</code></td><td>Снизу через <code>Ø4.5</code> с зенковкой: <code>40 мм</code> от кромок и фрезы <code>R50</code>, шаг <code>200–250 мм</code> по периметру, <code>300×300</code> в поле (<code>~90 шт.</code>)</td><td>Длина строго <code>30 мм</code> — без пробоя верха</td></tr>
-            <tr><td><strong>П-короб (<code>21–23</code>) и LED</strong></td><td><code>30×30</code>, <code>8×30</code>, <code>Ø68</code></td><td><code>18</code> уголков <code>30×30</code> (<code>9+3+6</code>); <code>23-В</code> на <code>20</code> клей-шкантов; <code>16</code> сухих шкантов крышек (<code>58 мм</code> от переда) разнесены в обход <code>Ø68</code>; <code>12</code> подрозетников <code>Ø68×45</code> (<code>Y=67</code>): <code>21-К</code> (<code>Z=1340</code>), <code>21-Л</code> (<code>X=-890</code>), <code>21-П</code> (<code>X=+890</code>), <code>21-Б</code> (<code>Z=185</code>, <code>23-В</code> на <code>-86..-70</code>)</td><td>Профиль <code>45°</code> клеить на <strong>стенку <code>21-*</code></strong> (не на крышку!); в С2 пазы <code>23-В</code> открыты снизу</td></tr>
+            <tr><td><strong>П-короб (<code>21, 22, 23-Т</code>) и LED</strong></td><td><code>90×40</code>, <code>40×40</code>, <code>7×50</code>, <code>8×30</code>, <code>Ø68</code></td><td>Углы: <code>4</code> скрытых <code>7×50</code> (<code>X=±1656, Z=-338, Y=785/850</code>) + паз <code>30×30</code> в <code>21-К/Б</code> (<code>Z=-400</code>); <code>14</code> уголков <code>90×40</code> снизу + <code>14</code> уголков <code>40×40</code> на <code>Y=884</code>; <code>23-Т</code> на <code>4</code> <code>30×30</code>; <code>16</code> сухих шкантов крышек; <code>12 × Ø68</code></td><td>Перемычек <code>23-В</code> нет — сквозная полость <code>54 мм</code>; крышки <code>22-Л/П=1050</code> перевязаны до стен; LED на <strong>стенку <code>21-*</code></strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -896,7 +895,7 @@
   <!-- TAB 4: SHOPPING LIST -->
   <section id="tab-shopping" class="main-pane doc-pane"><div class="doc-container">
     <div class="shop-bar no-print">
-      <div class="shop-progress" id="shop-counter">Отмечено: 0 из 23</div>
+      <div class="shop-progress" id="shop-counter">Отмечено: 0 из 25</div>
       <button class="btn" onclick="resetShoppingChecks()">Сбросить отметки</button>
     </div>
     <div class="card">
@@ -927,9 +926,9 @@
         <h2>Чек-лист для согласования с цехом распила</h2>
         <ul>
           <li><strong>Промер ниши <code>3420 мм</code>:</strong> до запуска пилы промерить фактическое расстояние между стенами на высоте <code>750 / 900 мм</code> в 3 точках (итоговая ширина <code>1050 + 2 + 1316 + 2 + 1050 = 3420 мм</code>).</li>
-          <li><strong>Формат листа:</strong> подтвердить наличие формата <strong><code>2750 × 1830 × 16 мм</code></strong> (все 80 деталей умещаются ровно в 5 листов без разворота текстуры; на 2-м листе свободен кусок <code>720 × 983 мм</code>, с 5-го остается целый кусок <code>2720 × 1026 мм</code>).</li>
+          <li><strong>Формат листа:</strong> подтвердить наличие формата <strong><code>2750 × 1830 × 16 мм</code></strong> (все 70 деталей умещаются ровно в 5 листов без разворота текстуры; на 2-м листе свободен кусок <code>720 × 983 мм</code>, с 5-го остается целый кусок <code>2720 × 1026 мм</code>).</li>
           <li><strong>Направляющие до запуска пилы:</strong> подтвердить толщину закупленных шариковых направляющих <code>400 мм Push-to-Open H45</code> (<code>12.7–13.0 мм</code> на сторону). Если толщина окажется другой — скорректируем ширину <code>8-ЯП</code> и <code>8-ЯД</code> (<code>258 мм</code>) до распила.</li>
-          <li><strong>Склейка монолитов <code>6-Л</code> и <code>6-П</code> (<code>32 мм</code>):</strong> щиты <code>6-Л+6-УЛ</code> и <code>6-П+6-УП</code> (<code>755 × 708</code>) склеиваются в цеху до <code>32 мм</code> и кромятся спереди единой лентой <code>ПВХ 2.0 × 35 (42) мм</code>; остальные вертикальные щиты <code>3, 3б, 8, 8-В, 9</code> строго <strong><code>708 мм</code></strong>; стенки короба <code>21, 23</code> — <strong><code>134 мм</code></strong>; крышки <code>22</code> — <strong><code>120 мм</code></strong>.</li>
+          <li><strong>Склейка монолитов <code>6-Л</code> и <code>6-П</code> (<code>32 мм</code>) и П-короб:</strong> щиты <code>6-Л+6-УЛ</code> и <code>6-П+6-УП</code> (<code>755 × 708</code>) склеиваются под прессом до <code>32 мм</code>; стенки короба <code>21, 23-Т</code> — <strong><code>134 мм</code></strong> (<code>21-К=1984</code>, <code>21-Б=784</code> с кабель-пазами <code>30×30</code> у <code>Z=-400</code>); крышки <code>22</code> — <strong><code>120 мм</code></strong> (<code>22-Л/П=1050</code>, <code>22-К=1880</code>, <code>22-Б=680</code>).</li>
           <li><strong>Сращивание и ЧПУ <code>Поз. 1</code>:</strong> склейка <code>16+16 = 32 мм</code>, радиус <code>R50</code> без заломов кромки <code>ПВХ 2.0 × 35 (42) мм</code>.</li>
           <li><strong>Последовательность кромки:</strong> ПВХ <code>2 мм</code> на все лицевые и открытые торцы (вкл. <code>4</code> стороны фасадов <code>8-Ф</code> и <code>15</code>, перед полочек <code>22</code>, торцы <code>23-Т</code>), ПВХ <code>1 мм</code> на технические.</li>
         </ul>
@@ -2755,41 +2754,55 @@
       }
     }
 
-    // Модуль 1 (левая + задняя): Поз. 21-К, 21-Л, 23-Т #1, 4 × 23-В
-    addAABB(-1656, -1640, 750, 884, -346, 1584, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
+    // Угловая стенка П-короба 150 мм с нижним задним кабель-пазом 30×30 мм (ExtrudeGeometry)
+    function addNotchedBoxWallX(x1, x2, zBack, zFront, mat, parent = backsplashGroup, edgeHex = 0x38bdf8, edgeOp = 0.45) {
+      const sh = new THREE.Shape();
+      sh.moveTo(zBack, 780);
+      sh.lineTo(zBack + 30, 780);
+      sh.lineTo(zBack + 30, 750);
+      sh.lineTo(zFront, 750);
+      sh.lineTo(zFront, 884);
+      sh.lineTo(zBack, 884);
+      sh.closePath();
+      const geom = new THREE.ExtrudeGeometry(sh, { depth: x2 - x1, bevelEnabled: false });
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.rotation.y = -Math.PI / 2;
+      mesh.position.set(x2, 0, 0);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(geom, 15),
+        new THREE.LineBasicMaterial({ color: edgeHex, transparent: true, opacity: edgeOp })
+      ));
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // Модуль 1 (левая + задняя): Поз. 21-К (1984 мм до Z=-400 с пазом 30×30), 21-Л (980 мм Т-стык), 23-Т #1 (без 23-В!)
+    addNotchedBoxWallX(-1656, -1640, -400, 1584, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
     addAABB(-1640,  -660, 750, 884, -346, -330, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
     addAABB(-1710, -1640, 750, 884, 1584, 1600, carcassMat, backsplashGroup, 0x38bdf8, 0.55);
-    addAABB( -676,  -660, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
-    addAABB(-1158, -1142, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
-    addAABB(-1710, -1656, 750, 884,  200,  216, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
-    addAABB(-1710, -1656, 750, 884,  900,  916, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
 
-    // Модуль 3 (задняя + правая): Поз. 21-П, 21-Б, 23-Т #2, 3 × 23-В (опора сдвинута к -86..-70 под новый тройной блок)
+    // Модуль 3 (задняя + правая): Поз. 21-П (980 мм Т-стык), 21-Б (784 мм до Z=-400 с пазом 30×30), 23-Т #2 (без 23-В!)
     addAABB( 660, 1640, 750, 884, -346, -330, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
-    addAABB(1640, 1656, 750, 884, -346,  384, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
+    addNotchedBoxWallX(1640, 1656, -400, 384, carcassMat, backsplashGroup, 0x38bdf8, 0.45);
     addAABB(1640, 1710, 750, 884,  384,  400, carcassMat, backsplashGroup, 0x38bdf8, 0.55);
-    addAABB( 660,  676, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
-    addAABB(1142, 1158, 750, 884, -400, -346, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
-    addAABB(1656, 1710, 750, 884,  -86,  -70, cargaMat, backsplashGroup, 0x94a3b8, 0.4);
 
-    // Секция 2 (съемный центр): Поз. 21-Ц + 3 × 23-В
+    // Секция 2 (съемный центр): Поз. 21-Ц (без внутренних перемычек 23-В)
     addAABB(-658,  658, 750, 884, -346, -330, carcassMat, sec2BacksplashGroup, 0xfbbf24, 0.55);
-    addAABB(-658, -642, 750, 884, -400, -346, cargaMat, sec2BacksplashGroup, 0x94a3b8, 0.4);
-    addAABB(  -8,    8, 750, 884, -400, -346, cargaMat, sec2BacksplashGroup, 0x94a3b8, 0.4);
-    addAABB( 642,  658, 750, 884, -400, -346, cargaMat, sec2BacksplashGroup, 0x94a3b8, 0.4);
 
-    // Съемные крышки-полочки Поз. 22 шириной 120 мм (Y = 884..900, выступ +50 мм под LED-профиль 45°)
+    // Съемные крышки-полочки Поз. 22 шириной 120 мм с перевязкой швов (22-Л/П = 1050 мм до боковых стен)
     function addBacksplashLid(x1, x2, z1, z2, parent, edgeHex = 0x38bdf8) {
       const g = new THREE.Group();
       addAABB(x1, x2, 884, 900, z1, z2, topMat, g, edgeHex, 0.65);
       parent.add(g);
       lidGroups.push(g);
     }
-    addBacksplashLid(-1710, -1590, -400, 1600, backsplashGroup);
-    addBacksplashLid(-1590,  -660, -400, -280, backsplashGroup);
+    addBacksplashLid(-1710, -1590, -280, 1600, backsplashGroup);
+    addBacksplashLid(-1710,  -660, -400, -280, backsplashGroup);
     addBacksplashLid( -658,   658, -400, -280, sec2BacksplashGroup, 0xfbbf24);
-    addBacksplashLid(  660,  1590, -400, -280, backsplashGroup);
-    addBacksplashLid( 1590,  1710, -400,  400, backsplashGroup);
+    addBacksplashLid(  660,  1710, -400, -280, backsplashGroup);
+    addBacksplashLid( 1590,  1710, -280,  400, backsplashGroup);
 
     // 4 тройных блока розеток и выключателей света (сплошные столешницы без кабель-вырезов)
     addOutletUnit(   0, 1340, 'x+', ['socket', 'socket', 'socket']);
@@ -2818,8 +2831,13 @@
       parent.add(pl);
     }
 
-    // Присадка короба (18 уголков 30×30 внутри полости 54 мм + 16 сухих шкантов крышки 22)
-    function addBoxBracket(bx, bz, axis, dir, parent = drillingGroup) {
+    // Присадка короба (4 угловых 7×50 + 14 высоких 90×40 + 14 верхних 40×40 + 4×30×30 на 23-Т + 16 сухих шкантов)
+    for (const yc of [785, 850]) {
+      addConfirmat(-1656, yc, -338, 'x',  1);
+      addConfirmat( 1656, yc, -338, 'x', -1);
+    }
+
+    function addBoxBracket30(bx, bz, axis, dir, parent = drillingGroup) {
       const w = 24, arm = 30, t = 3.2;
       if (axis === 'x') {
         const vx1 = dir > 0 ? bx : bx - t, vx2 = dir > 0 ? bx + t : bx;
@@ -2833,19 +2851,63 @@
         addAABB(bx - w / 2, bx + w / 2, 750, 753.2, hz1, hz2, bracketDrillMat, parent, 0xfef08a, 0.7);
       }
     }
-    for (const zb of [0, 420, 820, 1140]) addBoxBracket(-1656, zb, 'x', -1);
-    for (const xb of [-1480, -1080, -720]) addBoxBracket(xb, -346, 'z', -1);
-    for (const xb of [-540, 0, 540]) addBoxBracket(xb, -346, 'z', -1, sec2DrillingGroup);
-    for (const xb of [720, 1080, 1480]) addBoxBracket(xb, -346, 'z', -1);
-    for (const zb of [-180, 340]) addBoxBracket(1656, zb, 'x', 1);
-    addBoxBracket(-1682, 1584, 'z', -1);
-    addBoxBracket( 1682,  384, 'z', -1);
-    addBoxBracket(-1682, -346, 'z', -1);
-    for (const zd of [-240, 260, 820, 1525]) addDowel(-1648, 884, zd, 'y');
-    for (const xd of [-1540, -1240, -715]) addDowel(xd, 884, -338, 'y');
+
+    function addBoxBracketTall90(bx, bz, axis, dir, parent = drillingGroup) {
+      const w = 28, h = 90, arm = 40, t = 3.2;
+      if (axis === 'x') {
+        const vx1 = dir > 0 ? bx : bx - t, vx2 = dir > 0 ? bx + t : bx;
+        const hx1 = dir > 0 ? bx : bx - arm, hx2 = dir > 0 ? bx + arm : bx;
+        addAABB(vx1, vx2, 750, 750 + h, bz - w / 2, bz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.75);
+        addAABB(hx1, hx2, 750, 753.2, bz - w / 2, bz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.75);
+      } else {
+        const vz1 = dir > 0 ? bz : bz - t, vz2 = dir > 0 ? bz + t : bz;
+        const hz1 = dir > 0 ? bz : bz - arm, hz2 = dir > 0 ? bz + arm : bz;
+        addAABB(bx - w / 2, bx + w / 2, 750, 750 + h, vz1, vz2, bracketDrillMat, parent, 0xfef08a, 0.75);
+        addAABB(bx - w / 2, bx + w / 2, 750, 753.2, hz1, hz2, bracketDrillMat, parent, 0xfef08a, 0.75);
+      }
+    }
+
+    function addBoxTopBracket40(bx, bz, axis, dir, parent = drillingGroup) {
+      const w = 24, arm = 40, t = 3.2;
+      if (axis === 'x') {
+        const vx1 = dir > 0 ? bx : bx - t, vx2 = dir > 0 ? bx + t : bx;
+        const hx1 = dir > 0 ? bx : bx - arm, hx2 = dir > 0 ? bx + arm : bx;
+        addAABB(vx1, vx2, 884 - arm, 884, bz - w / 2, bz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.75);
+        addAABB(hx1, hx2, 884 - t, 884, bz - w / 2, bz + w / 2, bracketDrillMat, parent, 0xfef08a, 0.75);
+      } else {
+        const vz1 = dir > 0 ? bz : bz - t, vz2 = dir > 0 ? bz + t : bz;
+        const hz1 = dir > 0 ? bz : bz - arm, hz2 = dir > 0 ? bz + arm : bz;
+        addAABB(bx - w / 2, bx + w / 2, 884 - arm, 884, vz1, vz2, bracketDrillMat, parent, 0xfef08a, 0.75);
+        addAABB(bx - w / 2, bx + w / 2, 884 - t, 884, hz1, hz2, bracketDrillMat, parent, 0xfef08a, 0.75);
+      }
+    }
+
+    // 14 высоких уголков 90×40 (опора стенок 21-* к столешницам внутри полости 54 мм)
+    for (const zb of [-220, 180, 640, 1100]) addBoxBracketTall90(-1656, zb, 'x', -1);
+    for (const xb of [-1460, -1120, -700]) addBoxBracketTall90(xb, -346, 'z', -1);
+    for (const xb of [-540, 0, 540]) addBoxBracketTall90(xb, -346, 'z', -1, sec2DrillingGroup);
+    for (const xb of [700, 1120, 1460]) addBoxBracketTall90(xb, -346, 'z', -1);
+    addBoxBracketTall90(1656, -180, 'x', 1);
+
+    // 14 перевернутых уголков 40×40 вверху стенок 21-* (опора заднего края съемной крышки 22 на Y=884)
+    for (const zt of [-40, 380, 820, 1160]) addBoxTopBracket40(-1656, zt, 'x', -1);
+    for (const xt of [-1320, -685]) addBoxTopBracket40(xt, -346, 'z', -1);
+    for (const xt of [-560, -180, 180, 560]) addBoxTopBracket40(xt, -346, 'z', -1, sec2DrillingGroup);
+    for (const xt of [685, 1320]) addBoxTopBracket40(xt, -346, 'z', -1);
+    for (const zt of [-290, -110]) addBoxTopBracket40(1656, zt, 'x', 1);
+
+    // 4 уголка 30×30 для 2 видовых торцов 23-Т (снизу к столешнице и сбоку к стенке 21-К/Б)
+    addBoxBracket30(-1682, 1584, 'z', -1);
+    addBoxBracket30( 1682,  384, 'z', -1);
+    addCornerBracketXZ(-1656, 825, 1584, -1, -1);
+    addCornerBracketXZ( 1656, 825,  384,  1, -1);
+
+    // 16 сухих шкантов крышки Поз. 22 (в т.ч. в нахлест 22-Л/П на углы 21-К/Б)
+    for (const zd of [-370, -180, 320, 880, 1525]) addDowel(-1648, 884, zd, 'y');
+    for (const xd of [-1240, -730]) addDowel(xd, 884, -338, 'y');
     for (const xd of [-480, 0, 480]) addDowel(xd, 884, -338, 'y', sec2DrillingGroup);
-    for (const xd of [715, 1240, 1540]) addDowel(xd, 884, -338, 'y');
-    for (const zd of [-240, -10, 345]) addDowel(1648, 884, zd, 'y');
+    for (const xd of [730, 1240]) addDowel(xd, 884, -338, 'y');
+    for (const zd of [-370, -210, -30, 345]) addDowel(1648, 884, zd, 'y');
 
     // =========================================================
     // 7. DIMENSION ANNOTATIONS (perpendicular ticks, 2 tiers, zero wall/door overlap)
@@ -3145,8 +3207,8 @@
         openDoors: true
       },
       6: {
-        title: "Узел 6: П-короб 150 мм (4×3 поста, полочка 120 мм, LED верх + низ)",
-        desc: "Короб глубиной 70 мм со съемной полочкой 120 мм (козырек 50 мм). В полости 54 мм — 4 блока по 3 поста (розетки 220V и выключатели света у центра С2) и 2-зонная LED-подсветка.",
+        title: "Узел 6: П-короб 150 мм (перевязка углов, без 23-В)",
+        desc: "Стенки 21-К/Б продлены до Z=-400 (Т-стык на 4 скрытых конфирматах + кабель-паз 30×30) и перевязаны крышками 22-Л/П (1050 мм). Сквозной канал 54 мм без перемычек 23-В на уголках 90×40 (снизу) и 40×40 (вверху).",
         pos: [-820, 1180, 420],
         target: [-1480, 820, -180],
         xray: false,
@@ -3207,16 +3269,15 @@
         ['Ребра ЛДСП 16мм', '18', 'Поперечная перемычка крыла (стоя)', '343 x 80 x 16', '343 x 79', '1 шт.', 'Низ 343 — ПВХ 1мм (Z=+758..+774)'],
         ['Ребра ЛДСП 16мм', '19', 'Продольные ребра подвесного подстолья С2 (100 мм)', '1282 x 80 x 16', '1282 x 79', '2 шт.', 'Низ 1282 — ПВХ 1мм; висят внутри проема 6-Л / 6-П; спереди LED'],
         ['Ребра ЛДСП 16мм', '20', 'Торцевые ребра подвесного подстолья С2', '568 x 80 x 16', '568 x 79', '2 шт.', 'Низ 568 — ПВХ 1мм; 4 барашка М6x30 в футорки 6-Л / 6-П'],
-        ['Короб с полочкой 150мм', '21-К', 'Лицевая стенка короба левая (Z=-346..+1584)', '1930 x 134 x 16', '1930 x 133', '1 шт.', 'Верх 1930 — ПВХ 1мм; тройной блок Ø68 у края (Z=1340)'],
-        ['Короб с полочкой 150мм', '21-Л, 21-П', 'Лицевые стенки короба задние (М1 и М3)', '980 x 134 x 16', '979 x 133', '2 шт.', 'Верх и стык — ПВХ 1мм; тройные блоки Ø68 у центра (X=±890)'],
+        ['Короб с полочкой 150мм', '21-К', 'Лицевая стенка короба левая (Z=-400..+1584, паз 30x30)', '1984 x 134 x 16', '1984 x 133', '1 шт.', 'Верх 1984 — ПВХ 1мм; Т-стык угла, тройной блок Ø68 (Z=1340)'],
+        ['Короб с полочкой 150мм', '21-Л, 21-П', 'Лицевые стенки короба задние (Т-стык к 21-К/Б)', '980 x 134 x 16', '979 x 133', '2 шт.', 'Верх и стык — ПВХ 1мм; тройные блоки Ø68 у центра (X=±890)'],
         ['Короб с полочкой 150мм', '21-Ц', 'Лицевая стенка короба центр (Съемная С2)', '1316 x 134 x 16', '1314 x 133', '1 шт.', 'Верх и оба стыка — ПВХ 1мм; без электрики'],
-        ['Короб с полочкой 150мм', '21-Б', 'Лицевая стенка короба правая (Z=-346..+384)', '730 x 134 x 16', '730 x 133', '1 шт.', 'Верх 730 — ПВХ 1мм; тройной блок Ø68 у края (Z=185)'],
-        ['Короб с полочкой 150мм', '22-К', 'Крышка-полочка съемная левая (120 мм)', '2000 x 120 x 16', '1997 x 117', '1 шт.', 'Перед 2000 и 120 — ПВХ 2мм; зад 2000 и угол 120 — ПВХ 1мм'],
-        ['Короб с полочкой 150мм', '22-Л, 22-П', 'Крышки-полочки съемные задние (М1 и М3)', '930 x 120 x 16', '929 x 117', '2 шт.', 'Перед 930 — ПВХ 2мм; зад 930 и стык С2 — ПВХ 1мм'],
+        ['Короб с полочкой 150мм', '21-Б', 'Лицевая стенка короба правая (Z=-400..+384, паз 30x30)', '784 x 134 x 16', '784 x 133', '1 шт.', 'Верх 784 — ПВХ 1мм; Т-стык угла, тройной блок Ø68 (Z=185)'],
+        ['Короб с полочкой 150мм', '22-К', 'Крышка-полочка съемная левая (стык Z=-280)', '1880 x 120 x 16', '1877 x 117', '1 шт.', 'Перед 1880 и 120 — ПВХ 2мм; зад 1880 и стык 120 — ПВХ 1мм'],
+        ['Короб с полочкой 150мм', '22-Л, 22-П', 'Крышки-полочки задние (перевязка до стен)', '1050 x 120 x 16', '1048 x 117', '2 шт.', 'Перед 1050 — ПВХ 2мм; зад 1050 и оба торца — ПВХ 1мм'],
         ['Короб с полочкой 150мм', '22-Ц', 'Крышка-полочка съемная центр (С2)', '1316 x 120 x 16', '1314 x 117', '1 шт.', 'Перед 1316 — ПВХ 2мм; зад 1316 и оба торца — ПВХ 1мм'],
-        ['Короб с полочкой 150мм', '22-Б', 'Крышка-полочка съемная правая (120 мм)', '800 x 120 x 16', '797 x 117', '1 шт.', 'Перед 800 и 120 — ПВХ 2мм; зад 800 и угол 120 — ПВХ 1мм'],
-        ['Короб с полочкой 150мм', '23-Т', 'Видовые торцы короба (левое крыло и право)', '70 x 134 x 16', '67 x 133', '2 шт.', 'Лицевой торец 134 — ПВХ 2мм; зад 134 и верх 70 — ПВХ 1мм'],
-        ['Короб с полочкой 150мм', '23-В', 'Внутренние опоры-заглушки полости короба', '54 x 134 x 16', '54 x 133', '10 шт.', 'Верх 54 — ПВХ 1мм; пазы под кабель (в С2 открыты снизу)']
+        ['Короб с полочкой 150мм', '22-Б', 'Крышка-полочка съемная правая (стык Z=-280)', '680 x 120 x 16', '677 x 117', '1 шт.', 'Перед 680 и 120 — ПВХ 2мм; зад 680 и стык 120 — ПВХ 1мм'],
+        ['Короб с полочкой 150мм', '23-Т', 'Видовые торцы короба (левое крыло и право)', '70 x 134 x 16', '67 x 133', '2 шт.', 'Лицевой торец 134 — ПВХ 2мм; зад 134 и верх 70 — ПВХ 1мм']
       ];
       const csv = '\uFEFF' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -3352,30 +3413,20 @@
       ]
     },
     {
-      title: 'Лист 5 (22 детали · П-короб 150 мм · остаток 2720×1026)',
+      title: 'Лист 5 (12 деталей · П-короб 150 мм · остаток 2720×1026)',
       rects: [
-        { x: 0, y: 0, w: 1930, h: 133, name: '21-К (1930×133)', c: '#0e7490' },
-        { x: 1934, y: 0, w: 730, h: 133, name: '21-Б (730×133)', c: '#0e7490' },
+        { x: 0, y: 0, w: 1984, h: 133, name: '21-К (1984×133)', c: '#0e7490' },
+        { x: 1988, y: 0, w: 67, h: 133, name: '23-Т', c: '#047857' },
+        { x: 2059, y: 0, w: 67, h: 133, name: '23-Т', c: '#047857' },
         { x: 0, y: 137, w: 1314, h: 133, name: '21-Ц (1314×133)', c: '#0284c7' },
         { x: 1318, y: 137, w: 979, h: 133, name: '21-Л (979×133)', c: '#0e7490' },
         { x: 0, y: 274, w: 979, h: 133, name: '21-П (979×133)', c: '#0e7490' },
-        { x: 983, y: 274, w: 67, h: 133, name: '23-Т', c: '#047857' },
-        { x: 1054, y: 274, w: 67, h: 133, name: '23-Т', c: '#047857' },
-        { x: 1125, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1183, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1241, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1299, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1357, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1415, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1473, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1531, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1589, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 1647, y: 274, w: 54, h: 133, name: '23В', c: '#475569' },
-        { x: 0, y: 411, w: 1997, h: 117, name: '22-К (1997×117)', c: '#0369a1' },
+        { x: 983, y: 274, w: 784, h: 133, name: '21-Б (784×133)', c: '#0e7490' },
+        { x: 0, y: 411, w: 1877, h: 117, name: '22-К (1877×117)', c: '#0369a1' },
+        { x: 1881, y: 411, w: 677, h: 117, name: '22-Б (677×117)', c: '#0369a1' },
         { x: 0, y: 532, w: 1314, h: 117, name: '22-Ц (1314×117)', c: '#0284c7' },
-        { x: 1318, y: 532, w: 929, h: 117, name: '22-Л (929×117)', c: '#0369a1' },
-        { x: 0, y: 653, w: 929, h: 117, name: '22-П (929×117)', c: '#0369a1' },
-        { x: 933, y: 653, w: 797, h: 117, name: '22-Б (797×117)', c: '#0369a1' }
+        { x: 1318, y: 532, w: 1048, h: 117, name: '22-Л (1048×117)', c: '#0369a1' },
+        { x: 0, y: 653, w: 1048, h: 117, name: '22-П (1048×117)', c: '#0369a1' }
       ]
     }
   ];
@@ -3409,23 +3460,25 @@
 
   // Interactive Shopping Checklist
   const shoppingItems = [
-    { id: 'ldsp', name: 'ЛДСП 2750 × 1830 × 16 мм (E1, направленный декор)', qty: '5 листов (80 деталей)', desc: 'Egger / Kronospan / Swiss Krono / Lamarty. 4 листа под стол + 5-й на П-короб с полочкой 120 мм (остаток 2720×1026).' },
+    { id: 'ldsp', name: 'ЛДСП 2750 × 1830 × 16 мм (E1, направленный декор)', qty: '5 листов (70 деталей)', desc: 'Egger / Kronospan / Swiss Krono / Lamarty. 4 листа под стол + 5-й на П-короб с перевязкой углов (остаток 2720×1026).' },
     { id: 'pvc35', name: 'Кромка ПВХ 2.0 × 35 (42) мм', qty: '18 м.п. (расчет: ~15.4 м)', desc: 'Rehau / Dollken / Polkemic. На торцы склеенных столешниц 32 мм (вкл. R50) и монолитных опор 6-Л, 6-П (32 мм).' },
     { id: 'pvc2', name: 'Кромка ПВХ 2.0 × 19 мм', qty: '25 м.п. (расчет: ~20.9 м)', desc: 'Rehau / Dollken / Polkemic. Лицевые торцы 3, 3б, 8, 9, полки 14, фасады 8-Ф/15, полочки 22, торцы 23-Т.' },
-    { id: 'pvc1', name: 'Кромка ПВХ 1.0 × 19 мм', qty: '55 м.п. (расчет: ~47.0 м)', desc: 'Rehau / Dollken / Polkemic. Задние/нижние торцы, царги 4, короба, цоколь 11-Ц, низ ребер, детали короба 21–23.' },
+    { id: 'pvc1', name: 'Кромка ПВХ 1.0 × 19 мм', qty: '55 м.п. (расчет: ~46.6 м)', desc: 'Rehau / Dollken / Polkemic. Задние/нижние торцы, царги 4, короба, цоколь 11-Ц, низ ребер, детали короба 21, 22, 23-Т.' },
     { id: 'slides', name: 'Направляющие шариковые 400 мм Push-to-Open (боковые, H45)', qty: '4 пары', desc: 'GTV Versalite Plus / Samet / Boyard / DTC. Толщина 12.7–13.0 мм на сторону (НЕ скрытого монтажа и БЕЗ доводчика!).' },
     { id: 'hinges', name: 'Петли накладные 110° Ø35 мм СТРОГО БЕЗ ПРУЖИНЫ + планки H=0', qty: '4 шт. (по 2 на дверь)', desc: 'Blum CLIP top 70T3550.TL + 173L6100 (KIS.UZ / Ozon), Samet Star Push Open (Eman), GTV, Boyard. 2 петли исключают коллизию со средней полкой.' },
     { id: 'tipon', name: 'Толкатели Tip-On (короткие, магнитные) + накладные держатели', qty: '2 к-та', desc: 'Blum TIP-ON 956.1004 + держатель 956.1201, или аналоги Samet / GTV / Boyard (под крепление снизу Поз. 3т).' },
     { id: 'feet', name: 'Опоры мебельные регулируемые М6 (вкручиваемые) + футорки Ø8', qty: '20 шт. (расчет: 17)', desc: 'Пятка КОМПАКТНАЯ ≤ Ø 25 мм (мимо плинтуса 20 мм!), высота в закрученном виде <= 10 мм. На 6-Л/6-П 32 мм — по центру 16 мм + 1 под 11-Ц.' },
-    { id: 'conf7', name: 'Конфирмат 7 × 50 мм + заглушки в цвет ЛДСП', qty: '50 шт. (расчет: 40)', desc: 'Каркасы М1/М3 по 3/3б, царги 4 к 3, стыки ребер 16–20 (на 8/8-В и 6-Л/6-П видимые убраны).' },
+    { id: 'conf7', name: 'Конфирмат 7 × 50 мм + заглушки в цвет ЛДСП', qty: '55 шт. (расчет: 44)', desc: 'Каркасы М1/М3 по 3/3б, царги 4 к 3, ребра 16–20 и 4 скрытых Т-стыка углов короба 21-К/Л и 21-Б/П.' },
     { id: 'conf5', name: 'Конфирмат 5 × 40 мм (для коробов ящиков)', qty: '80 шт. (расчет: 72)', desc: 'Короба 4 выдвижных ящиков (8-ЯБ, 8-ЯП, 8-ЯД). Передние 2 шт. дна 8-ЯД зенковать впотай!' },
-    { id: 'dowel', name: 'Шканты березовые рифленые 8 × 30 мм', qty: '90 шт. (расчет: 76)', desc: 'Узлы в 6-Л/6-П (11), ребра и С2 (29), опоры 23-В (20) на клей + съемные крышки 22 (16 насухо).' },
-    { id: 'brackets', name: 'Уголок монтажный усиленный 30 × 30 мм (толщ. 1.5–2 мм)', qty: '85 шт. (расчет: 78)', desc: 'Модуль 1 (29, скрыто под 8-Д/8-Ц и 6-Л), Секция 2 (10), Модуль 3 (21, вкл. 11-Ц и 6-П), П-короб 21–23 (18).' },
+    { id: 'dowel', name: 'Шканты березовые рифленые 8 × 30 мм', qty: '70 шт. (расчет: 56)', desc: 'Узлы 6-Л/6-П (11), ребра 16–20 и С2 (29) на клей + съемные крышки 22 (16 насухо).' },
+    { id: 'brackets', name: 'Уголок монтажный усиленный 30 × 30 мм (толщ. 1.5–2 мм)', qty: '70 шт. (расчет: 64)', desc: 'Модуль 1 (29), Секция 2 (10), Модуль 3 (21, вкл. 11-Ц), видовые торцы короба 23-Т (4).' },
+    { id: 'brackets90', name: 'Уголок несимметричный усиленный 90 × 40 × 2 мм (или 100 × 40)', qty: '16 шт. (расчет: 14)', desc: 'Крепление стенок короба 21-* к столешницам 32 мм внутри полости 54 мм (7 М1 + 3 С2 + 4 М3); плечо 40 мм строго <= 54 мм!' },
+    { id: 'brackets40', name: 'Уголок монтажный 40 × 40 × 2 мм (опора заднего края крышек 22)', qty: '16 шт. (расчет: 14)', desc: 'Ставится перевернутым вверху стенок 21-* (Y = 884) полкой к стене — держит задний край крышек 22 (не крутить в крышку!).' },
     { id: 'm6', name: 'Винт-барашек М6 × 30 + шайба DIN 9021 + футорка М6 × 13', qty: '6 к-тов (расчет: 4)', desc: 'Разъемная фиксация подвесного подстолья Секции 2 в монолитных щитах 6-Л / 6-П (32 мм).' },
     { id: 'damper', name: 'Самоклеящаяся лента фетр / EVA толщиной 2.0 мм', qty: '1.5 м', desc: 'Накладка на внешние стороны Поз. 20 (остается 1 мм хода при опускании С2 сверху; не поролон!).' },
     { id: 's430', name: 'Саморез 4 × 30 мм (потай + 16 шт. с прессшайбой на фасады 8-Ф)', qty: '130 шт. (расчет: 106)', desc: 'Склейка столешниц 32 мм (~90, не нужны при цеховом прессе) + фасады 8-Ф с прессшайбой (16). Опоры 6-Л/6-П клеятся на ПВА D3 под прессом без саморезов!' },
-    { id: 's425', name: 'Саморез 4 × 25 мм (универсальный желтый цинк)', qty: '140 шт. (расчет: 120)', desc: 'Уголки в столешницы 32 мм, монолиты 6-Л/6-П (32 мм) и внутрь П-короба.' },
-    { id: 's416', name: 'Саморез 4 × 16 мм (+ 3.5 × 16 для петель, направл. и Tip-On)', qty: '300 шт. (расчет: 260)', desc: 'Уголки в ЛДСП 16 мм (200 + 60 П-короб), направляющие, петли и держатели Tip-On.' },
+    { id: 's425', name: 'Саморез 4 × 25 мм (универсальный желтый цинк)', qty: '150 шт. (расчет: 132)', desc: 'Уголки в столешницы 32 мм и монолиты 6-Л/6-П (100) + основание короба 90×40 и 23-Т (32).' },
+    { id: 's416', name: 'Саморез 4 × 16 мм (+ 3.5 × 16 для петель, направл. и Tip-On)', qty: '320 шт. (расчет: 282)', desc: 'Уголки в ЛДСП 16 мм (200 + 82 в короб 21-*/23-Т), направляющие, петли и держатели Tip-On.' },
     { id: 'pins', name: 'Полкодержатели металлические Ø 5 мм', qty: '12 шт. (расчет: 8)', desc: '2 съемные полки Поз. 14 посередине (4 отсека по 308 мм) в правой тумбе.' },
     { id: 'glue', name: 'Клей ПВА D3 (1–1.5 кг) + шпатель 2 мм + сверла + коронка Ø68', qty: '1 к-т', desc: 'Kleiberit 303.0 / Titebond II–III; конфирматное 7×50, Форстнера Ø35, стопоры 9/12/13.5 мм, коронка Ø68.' },
     { id: 'elec_box', name: 'Негорючие подрозетники для полых стен Ø 68 × 45 мм (лапки ≥ 16 мм) + ВВГнг-LS + WAGO', qty: '14 шт. (расч. 12) + 15 м + 20 клемм', desc: 'Schneider / IEK / DKC (850°C), проверить лапки под ЛДСП 16 мм!' },
